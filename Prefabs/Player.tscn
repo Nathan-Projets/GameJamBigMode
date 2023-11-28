@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://cn2gyetm7gflg"]
+
+[ext_resource type="Script" path="res://Prefabs/Player.gd" id="1_d5fg1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_57rmy"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rl0gx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0d7kg"]
+albedo_color = Color(0.258824, 0.54902, 0.988235, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8sp74"]
+
+[node name="Player" type="CharacterBody3D"]
+collision_mask = 6
+script = ExtResource("1_d5fg1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_57rmy")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="CharacterMesh" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_rl0gx")
+skeleton = NodePath("../..")
+
+[node name="Glasses" type="MeshInstance3D" parent="Pivot"]
+transform = Transform3D(-1.40195e-08, 0, -1.09918, 0, 0.303435, 0, 0.320728, 0, -4.80468e-08, 0, 1.413, -0.418377)
+material_overlay = SubResource("StandardMaterial3D_0d7kg")
+mesh = SubResource("BoxMesh_8sp74")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.21444, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.992546, 0.121869, 0, -0.121869, 0.992546, 0, 1.53341, 4.586)
