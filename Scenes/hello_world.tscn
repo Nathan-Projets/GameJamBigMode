@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5upyf5wk30m7"]
+
+[ext_resource type="Texture2D" uid="uid://clhghs42qqscq" path="res://icon.svg" id="1_bi72m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0nkw"]
+albedo_texture = ExtResource("1_bi72m")
+
+[sub_resource type="BoxMesh" id="BoxMesh_jkawh"]
+
+[node name="HelloWorld" type="Node3D"]
+
+[node name="CubeMesh" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_i0nkw")
+mesh = SubResource("BoxMesh_jkawh")
