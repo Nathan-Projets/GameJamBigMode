@@ -1,14 +1,127 @@
-[gd_scene load_steps=4 format=3 uid="uid://b5upyf5wk30m7"]
+[gd_scene load_steps=13 format=3 uid="uid://b5upyf5wk30m7"]
 
-[ext_resource type="Texture2D" uid="uid://clhghs42qqscq" path="res://icon.svg" id="1_bi72m"]
+[ext_resource type="Material" uid="uid://dhbq10vib03k8" path="res://Assets/Materials/yellow.tres" id="1_pi8w3"]
+[ext_resource type="PackedScene" uid="uid://cn2gyetm7gflg" path="res://Prefabs/Player.tscn" id="1_qt1bk"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0nkw"]
-albedo_texture = ExtResource("1_bi72m")
+[sub_resource type="BoxShape3D" id="BoxShape3D_w7ky8"]
+size = Vector3(30, 2, 30)
 
-[sub_resource type="BoxMesh" id="BoxMesh_jkawh"]
+[sub_resource type="BoxMesh" id="BoxMesh_trrd1"]
+size = Vector3(30, 2, 30)
 
-[node name="HelloWorld" type="Node3D"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_w44gw"]
+size = Vector3(0.5, 3, 10)
 
-[node name="CubeMesh" type="MeshInstance3D" parent="."]
-material_override = SubResource("StandardMaterial3D_i0nkw")
-mesh = SubResource("BoxMesh_jkawh")
+[sub_resource type="BoxMesh" id="BoxMesh_kvr6i"]
+material = ExtResource("1_pi8w3")
+size = Vector3(0.5, 3, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6kc1"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mwnal"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ljf8y"]
+size = Vector3(1, 0.5, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1i2te"]
+size = Vector3(1, 0.5, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wgtck"]
+size = Vector3(1.5, 0.5, 12)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rsw3u"]
+size = Vector3(1.5, 0.5, 12)
+
+[node name="World" type="Node3D"]
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Ground"]
+shape = SubResource("BoxShape3D_w7ky8")
+
+[node name="CubeMesh" type="MeshInstance3D" parent="Environment/Ground"]
+mesh = SubResource("BoxMesh_trrd1")
+
+[node name="Wall" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.5, 0)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall"]
+shape = SubResource("BoxShape3D_w44gw")
+
+[node name="CubeMesh" type="MeshInstance3D" parent="Environment/Wall"]
+mesh = SubResource("BoxMesh_kvr6i")
+
+[node name="Wall2" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -9, 1.5, -6)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Wall2"]
+shape = SubResource("BoxShape3D_w44gw")
+
+[node name="CubeMesh" type="MeshInstance3D" parent="Environment/Wall2"]
+mesh = SubResource("BoxMesh_kvr6i")
+
+[node name="Obstacle" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.5, 9)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Obstacle"]
+shape = SubResource("BoxShape3D_d6kc1")
+
+[node name="CubeMesh" type="MeshInstance3D" parent="Environment/Obstacle"]
+material_override = ExtResource("1_pi8w3")
+mesh = SubResource("BoxMesh_mwnal")
+
+[node name="Obstacle2" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.922, 3, 3.429)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Obstacle2"]
+shape = SubResource("BoxShape3D_ljf8y")
+
+[node name="CubeMesh" type="MeshInstance3D" parent="Environment/Obstacle2"]
+material_override = ExtResource("1_pi8w3")
+mesh = SubResource("BoxMesh_1i2te")
+
+[node name="Obstacle3" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 4.5, 7)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Obstacle3"]
+shape = SubResource("BoxShape3D_d6kc1")
+
+[node name="CubeMesh" type="MeshInstance3D" parent="Environment/Obstacle3"]
+material_override = ExtResource("1_pi8w3")
+mesh = SubResource("BoxMesh_mwnal")
+
+[node name="Slope" type="StaticBody3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 10, 1.29375, 0)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Slope"]
+shape = SubResource("BoxShape3D_wgtck")
+
+[node name="CubeMesh" type="MeshInstance3D" parent="Environment/Slope"]
+material_override = ExtResource("1_pi8w3")
+mesh = SubResource("BoxMesh_rsw3u")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.268315, 0.963331, 0, -0.963331, -0.268315, 1, 14.6329, -11)
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("1_qt1bk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
