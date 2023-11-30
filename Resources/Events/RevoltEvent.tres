@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Event" load_steps=3 format=3 uid="uid://tr3ipeg5xq76"]
+
+[ext_resource type="Script" path="res://Resources/Events/Event.gd" id="1_63noc"]
+[ext_resource type="Resource" uid="uid://dg6l8od6sqlrw" path="res://Resources/Conditions/TrustCitizenCondition.tres" id="1_d7nom"]
+
+[resource]
+script = ExtResource("1_63noc")
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_d7nom")])

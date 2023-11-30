@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Faction" load_steps=3 format=3 uid="uid://itm0cnnm3pq3"]
+
+[ext_resource type="Script" path="res://Resources/Factions/Faction.gd" id="1_7xm6y"]
+[ext_resource type="Resource" uid="uid://tr3ipeg5xq76" path="res://Resources/Events/RevoltEvent.tres" id="1_ux38x"]
+
+[resource]
+script = ExtResource("1_7xm6y")
+name = "Citizen"
+events = Array[Resource("res://Resources/Events/Event.gd")]([ExtResource("1_ux38x")])

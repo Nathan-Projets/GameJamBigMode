@@ -1,8 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://c1wr22deebqf3"]
+[gd_scene load_steps=14 format=3 uid="uid://c1wr22deebqf3"]
 
+[ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
 [ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="2_0ikhw"]
 [ext_resource type="PackedScene" uid="uid://dopk7o775cgg2" path="res://Prefabs/guard.tscn" id="3_taxbf"]
 [ext_resource type="PackedScene" uid="uid://bkxx47a06wt1o" path="res://Prefabs/throne_room.tscn" id="3_tvloa"]
+[ext_resource type="PackedScene" uid="uid://odmfvlgmllvv" path="res://UI/HUD_Quests.tscn" id="5_7heho"]
+[ext_resource type="Curve3D" uid="uid://h7puylnui8yo" path="res://Assets/Curves/door_to_parlor_curve.tres" id="5_c5vy5"]
+[ext_resource type="PackedScene" uid="uid://bd3itdxuwe126" path="res://Prefabs/spawner.tscn" id="9_npscp"]
 
 [sub_resource type="Gradient" id="Gradient_kfge6"]
 offsets = PackedFloat32Array(0, 0.226721, 0.744939, 1)
@@ -59,6 +63,7 @@ adjustment_color_correction = SubResource("GradientTexture1D_nfyg3")
 size = Vector3(70, 2, 176)
 
 [node name="World" type="Node3D"]
+script = ExtResource("1_yelt7")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_7tcmt")
@@ -103,5 +108,14 @@ transform = Transform3D(-0.0523359, 0, -0.99863, 0, 1, 0, 0.99863, 0, -0.0523359
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 0, 250)
 light_energy = 0.381
+
+[node name="HUD_Quests" parent="." instance=ExtResource("5_7heho")]
+visible = false
+
+[node name="Spawner" parent="." instance=ExtResource("9_npscp")]
+curve = ExtResource("5_c5vy5")
+
+[connection signal="choice_decided" from="HUD_Quests" to="." method="_on_hud_quests_choice_decided"]
+[connection signal="citizen_arrived_parlor" from="Spawner" to="." method="_on_citizen_citizen_arrived_parlor"]
 
 [editable path="Player"]
