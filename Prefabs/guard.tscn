@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3 uid="uid://dopk7o775cgg2"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_s5w8e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8qpia"]
+albedo_color = Color(0.227451, 0.227451, 0.227451, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8mkws"]
+material = SubResource("StandardMaterial3D_8qpia")
+
+[sub_resource type="SphereMesh" id="SphereMesh_oetif"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bf4bl"]
+albedo_color = Color(0.678431, 0.411765, 0.368627, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8df4k"]
+material = SubResource("StandardMaterial3D_bf4bl")
+top_radius = 0.25
+bottom_radius = 0.25
+height = 2.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uj8fv"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qc51h"]
+material = SubResource("StandardMaterial3D_uj8fv")
+top_radius = 0.0
+bottom_radius = 0.1
+height = 0.5
+
+[node name="Guard" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_s5w8e")
+
+[node name="Hat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.55, 0, 0, 0, 0.968, 0, 1.78995, 0)
+mesh = SubResource("BoxMesh_8mkws")
+
+[node name="Hand" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.893364, 1.28428, 0.185979)
+mesh = SubResource("SphereMesh_oetif")
+
+[node name="Spear" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.161379, 0, 0, 0, 1, 0, 0, 0, 0.209829, 0.922567, 1.28428, 0.185979)
+mesh = SubResource("CylinderMesh_8df4k")
+
+[node name="Tip" type="MeshInstance3D" parent="Spear"]
+transform = Transform3D(6.19659, 0, 0, 0, 1, 0, 0, 0, 4.76578, 0, 1.06813, 0)
+mesh = SubResource("CylinderMesh_qc51h")
+skeleton = NodePath("../..")

@@ -1,0 +1,107 @@
+[gd_scene load_steps=10 format=3 uid="uid://c1wr22deebqf3"]
+
+[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="2_0ikhw"]
+[ext_resource type="PackedScene" uid="uid://dopk7o775cgg2" path="res://Prefabs/guard.tscn" id="3_taxbf"]
+[ext_resource type="PackedScene" uid="uid://bkxx47a06wt1o" path="res://Prefabs/throne_room.tscn" id="3_tvloa"]
+
+[sub_resource type="Gradient" id="Gradient_kfge6"]
+offsets = PackedFloat32Array(0, 0.226721, 0.744939, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.214575, 0.214575, 0.214575, 1, 0.776174, 0.776174, 0.776174, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nfyg3"]
+gradient = SubResource("Gradient_kfge6")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n5vil"]
+sky_top_color = Color(0.27451, 0.435294, 0.568627, 1)
+sky_horizon_color = Color(0.647059, 0.654902, 0.670588, 1)
+sky_curve = 0.0388224
+
+[sub_resource type="Sky" id="Sky_avyul"]
+sky_material = SubResource("ProceduralSkyMaterial_n5vil")
+
+[sub_resource type="Environment" id="Environment_7tcmt"]
+background_mode = 2
+sky = SubResource("Sky_avyul")
+ambient_light_sky_contribution = 0.28
+ambient_light_energy = 0.0
+tonemap_mode = 2
+ssao_enabled = true
+ssao_intensity = 2.38
+ssao_light_affect = 1.0
+ssil_enabled = true
+ssil_radius = 2.0
+sdfgi_min_cell_size = 0.0390625
+sdfgi_cascade0_distance = 2.5
+sdfgi_max_distance = 40.0
+sdfgi_energy = 0.3
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/4 = 1.0
+glow_levels/6 = 1.0
+glow_levels/7 = 1.0
+glow_normalized = true
+glow_intensity = 0.1
+glow_blend_mode = 1
+fog_enabled = true
+fog_light_color = Color(0.580392, 0.568627, 0.611765, 1)
+fog_light_energy = 0.48
+fog_sun_scatter = 0.04
+fog_density = 0.004
+fog_sky_affect = 0.0
+volumetric_fog_density = 0.005
+volumetric_fog_albedo = Color(0.921569, 0.937255, 1, 1)
+volumetric_fog_length = 494.01
+adjustment_enabled = true
+adjustment_color_correction = SubResource("GradientTexture1D_nfyg3")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c3kmo"]
+size = Vector3(70, 2, 176)
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_7tcmt")
+
+[node name="throne_room" parent="." instance=ExtResource("3_tvloa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16, 17)
+
+[node name="Ground" type="StaticBody3D" parent="throne_room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.2191, 0)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="throne_room/Ground"]
+shape = SubResource("BoxShape3D_c3kmo")
+
+[node name="Player" parent="." instance=ExtResource("2_0ikhw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.01784, -26.7983)
+
+[node name="Guards" type="Node3D" parent="."]
+
+[node name="Guard" parent="Guards" instance=ExtResource("3_taxbf")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, 1.28839, -22.2954)
+
+[node name="Guard2" parent="Guards" instance=ExtResource("3_taxbf")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, 0.713966, -20.0065)
+
+[node name="Guard3" parent="Guards" instance=ExtResource("3_taxbf")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, 0.0968175, -17.4179)
+
+[node name="Guard4" parent="Guards" instance=ExtResource("3_taxbf")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 1.28839, -22.2954)
+
+[node name="Guard5" parent="Guards" instance=ExtResource("3_taxbf")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 0.713966, -20.0065)
+
+[node name="Guard6" parent="Guards" instance=ExtResource("3_taxbf")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 0.0968175, -17.4179)
+
+[node name="Lights" type="Node3D" parent="."]
+transform = Transform3D(-0.0523359, 0, -0.99863, 0, 1, 0, 0.99863, 0, -0.0523359, 0, 0, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 0, 250)
+light_energy = 0.381
+
+[editable path="Player"]

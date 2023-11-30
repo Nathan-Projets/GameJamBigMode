@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://bkxx47a06wt1o"]
+
+[ext_resource type="PackedScene" uid="uid://oka8fy13wkx6" path="res://Assets/Meshes/throne_room.glb" id="1_bmwat"]
+
+[node name="throne_room" instance=ExtResource("1_bmwat")]
