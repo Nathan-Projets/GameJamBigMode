@@ -1,7 +1,27 @@
-[gd_scene load_steps=13 format=3 uid="uid://b5upyf5wk30m7"]
+[gd_scene load_steps=20 format=3 uid="uid://b5upyf5wk30m7"]
 
 [ext_resource type="Material" uid="uid://dhbq10vib03k8" path="res://Assets/Materials/yellow.tres" id="1_pi8w3"]
 [ext_resource type="PackedScene" uid="uid://cn2gyetm7gflg" path="res://Prefabs/Player.tscn" id="1_qt1bk"]
+[ext_resource type="PackedScene" uid="uid://oka8fy13wkx6" path="res://Assets/Meshes/throne_room.glb" id="3_a7dch"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6wuyj"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_qd00m"]
+sky_material = SubResource("ProceduralSkyMaterial_6wuyj")
+
+[sub_resource type="Environment" id="Environment_4hb3y"]
+background_color = Color(1, 1, 1, 1)
+sky = SubResource("Sky_qd00m")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.17
+tonemap_mode = 2
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w7ky8"]
 size = Vector3(30, 2, 30)
@@ -34,7 +54,20 @@ size = Vector3(1.5, 0.5, 12)
 [sub_resource type="BoxMesh" id="BoxMesh_rsw3u"]
 size = Vector3(1.5, 0.5, 12)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d66ot"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.29
+
+[sub_resource type="BoxMesh" id="BoxMesh_71gyq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eq1s1"]
+size = Vector3(64.0135, 33.307, 180.951)
+
 [node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4hb3y")
 
 [node name="Environment" type="Node3D" parent="."]
 
@@ -101,6 +134,7 @@ collision_layer = 4
 collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Obstacle3"]
+visible = false
 shape = SubResource("BoxShape3D_d6kc1")
 
 [node name="CubeMesh" type="MeshInstance3D" parent="Environment/Obstacle3"]
@@ -119,9 +153,24 @@ shape = SubResource("BoxShape3D_wgtck")
 material_override = ExtResource("1_pi8w3")
 mesh = SubResource("BoxMesh_rsw3u")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -0.268315, 0.963331, 0, -0.963331, -0.268315, 1, 14.6329, -11)
-shadow_enabled = true
-
 [node name="Player" parent="." instance=ExtResource("1_qt1bk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="throne_room" parent="." instance=ExtResource("3_a7dch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.30385, -18.1325, 8.98424)
+
+[node name="CubeMesh" type="MeshInstance3D" parent="throne_room"]
+transform = Transform3D(68.0639, 0, 0, 0, 4.33164, 0, 0, 0, 153.235, 0, 72.2793, 0)
+material_override = SubResource("StandardMaterial3D_d66ot")
+mesh = SubResource("BoxMesh_71gyq")
+
+[node name="Ground" type="StaticBody3D" parent="throne_room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="throne_room/Ground"]
+shape = SubResource("BoxShape3D_eq1s1")
+
+[node name="CubeMesh" type="MeshInstance3D" parent="throne_room/Ground"]
+mesh = SubResource("BoxMesh_trrd1")
