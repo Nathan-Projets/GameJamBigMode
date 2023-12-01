@@ -1,8 +1,12 @@
-[gd_resource type="Resource" script_class="Indicators" load_steps=3 format=3 uid="uid://cp3sy0orkcvi2"]
+[gd_resource type="Resource" script_class="Indicators" load_steps=7 format=3 uid="uid://cp3sy0orkcvi2"]
 
-[ext_resource type="Resource" uid="uid://ddit60d10sqml" path="res://Resources/Indicators/Trust.tres" id="1_2la66"]
 [ext_resource type="Script" path="res://Resources/Indicators/Indicators.gd" id="1_8n0dl"]
+[ext_resource type="Resource" uid="uid://ddit60d10sqml" path="res://Resources/Indicators/CitizenTrust.tres" id="1_ynsk8"]
+[ext_resource type="Resource" uid="uid://bnppm63nft2a8" path="res://Resources/Indicators/ChurchInfluence.tres" id="2_iikr0"]
+[ext_resource type="Resource" uid="uid://bkwskhlu0l7wu" path="res://Resources/Indicators/Gold.tres" id="3_dmjqn"]
+[ext_resource type="Resource" uid="uid://dveq7mr87wqce" path="res://Resources/Indicators/MageGuildTrust.tres" id="4_k8yvw"]
+[ext_resource type="Resource" uid="uid://c7655dik3sopc" path="res://Resources/Indicators/MilitaryTrust.tres" id="5_4j6kb"]
 
 [resource]
 script = ExtResource("1_8n0dl")
-indicators = Array[Resource("res://Resources/Indicators/Indicator.gd")]([ExtResource("1_2la66")])
+indicators = Array[Resource("res://Resources/Indicators/Indicator.gd")]([ExtResource("3_dmjqn"), ExtResource("1_ynsk8"), ExtResource("2_iikr0"), ExtResource("4_k8yvw"), ExtResource("5_4j6kb")])

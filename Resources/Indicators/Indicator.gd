@@ -2,10 +2,20 @@ extends Resource
 
 class_name Indicator
 
+enum INDICATOR {
+	NUMBER,
+	RANGE
+}
+
 @export_group("Properties")
 @export var name: String
-@export_range(0, 100) var value: float
+@export var type: INDICATOR
+@export var value: float
+@export var icon: Texture2D
 
 func _set_indicator(amount: float):
-	value = clamp(value + amount, 0, 100)
-	emit_changed()
+	if type == INDICATOR.RANGE:
+		value = clamp(value + amount, 0, 100)
+		emit_changed()
+	elif type == INDICATOR.NUMBER:
+		value = clamp(value + amount, 0, INF)

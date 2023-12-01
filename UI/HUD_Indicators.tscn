@@ -5,12 +5,25 @@
 [node name="HUD_Indicators" type="CanvasLayer"]
 script = ExtResource("1_js5de")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="influences" type="VBoxContainer" parent="."]
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_left = 31.0
 offset_top = 31.0
 offset_right = 31.0
 offset_bottom = -32.0
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="currencies" type="VBoxContainer" parent="."]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -131.0
+offset_top = 31.0
+offset_right = -131.0
+offset_bottom = -32.0
+grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 15

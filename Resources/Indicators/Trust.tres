@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="Indicator" load_steps=2 format=3 uid="uid://ddit60d10sqml"]
-
-[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_k4y80"]
-
-[resource]
-script = ExtResource("1_k4y80")
-name = "Trust"
-value = 50.0

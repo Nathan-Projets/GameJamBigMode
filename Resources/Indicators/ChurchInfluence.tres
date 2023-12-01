@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://bnppm63nft2a8"]
+
+[ext_resource type="Texture2D" uid="uid://dm01lwpay24lr" path="res://Assets/Sprites/church-icon.png" id="1_7bmbx"]
+[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_8m35g"]
+
+[resource]
+script = ExtResource("1_8m35g")
+name = "Church influence"
+type = 1
+value = 50.0
+icon = ExtResource("1_7bmbx")

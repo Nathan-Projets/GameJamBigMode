@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://dveq7mr87wqce"]
+
+[ext_resource type="Texture2D" uid="uid://dgc8k88vnrw1s" path="res://Assets/Sprites/mage-icon.png" id="1_orshu"]
+[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_qn51t"]
+
+[resource]
+script = ExtResource("1_qn51t")
+name = "Mage Guild trust"
+type = 1
+value = 50.0
+icon = ExtResource("1_orshu")

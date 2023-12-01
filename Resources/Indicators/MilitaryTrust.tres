@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://c7655dik3sopc"]
+
+[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_06te3"]
+[ext_resource type="Texture2D" uid="uid://cjokpx0diwya" path="res://Assets/Sprites/military-icon.png" id="1_7e8ec"]
+
+[resource]
+script = ExtResource("1_06te3")
+name = "Military trust"
+type = 1
+value = 50.0
+icon = ExtResource("1_7e8ec")

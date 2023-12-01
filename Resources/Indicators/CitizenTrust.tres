@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://ddit60d10sqml"]
+
+[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_fiuyr"]
+[ext_resource type="Texture2D" uid="uid://ejwnoxyonenj" path="res://Assets/Sprites/citizen-indicator-icon.png" id="1_jnd12"]
+
+[resource]
+script = ExtResource("1_fiuyr")
+name = "Trust"
+type = 1
+value = 50.0
+icon = ExtResource("1_jnd12")
