@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://ThatNogoFontCasual.ttf" type="DynamicFontData" id=1]
+[ext_resource path="res://main_screen.png" type="Texture" id=2]
+
+[sub_resource type="DynamicFont" id=1]
+size = 120
+font_data = ExtResource( 1 )
+
+[sub_resource type="DynamicFont" id=2]
+size = 100
+font_data = ExtResource( 1 )
+
+[node name="Main_screen" type="Node2D"]
+
+[node name="MainScreen" type="Sprite" parent="."]
+position = Vector2( 513, 296.5 )
+scale = Vector2( 1.2809, 1.10275 )
+texture = ExtResource( 2 )
+
+[node name="Button" type="Button" parent="."]
+margin_left = 37.0
+margin_top = 250.0
+margin_right = 314.0
+margin_bottom = 377.0
+custom_fonts/font = SubResource( 1 )
+text = "Play"
+
+[node name="Label" type="Label" parent="."]
+margin_right = 450.0
+margin_bottom = 130.0
+custom_fonts/font = SubResource( 2 )
+text = "Game Name"
+align = 1
+valign = 1
