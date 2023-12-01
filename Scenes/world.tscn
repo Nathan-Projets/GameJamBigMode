@@ -1,7 +1,7 @@
-[gd_scene load_steps=14 format=3 uid="uid://c1wr22deebqf3"]
+[gd_scene load_steps=12 format=3 uid="uid://c1wr22deebqf3"]
 
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
-[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="2_0ikhw"]
+[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/Player.tscn" id="2_0ikhw"]
 [ext_resource type="PackedScene" uid="uid://dopk7o775cgg2" path="res://Prefabs/guard.tscn" id="3_taxbf"]
 [ext_resource type="PackedScene" uid="uid://bkxx47a06wt1o" path="res://Prefabs/throne_room.tscn" id="3_tvloa"]
 [ext_resource type="PackedScene" uid="uid://odmfvlgmllvv" path="res://UI/HUD_Quests.tscn" id="5_7heho"]
@@ -15,30 +15,21 @@ colors = PackedColorArray(0, 0, 0, 1, 0.214575, 0.214575, 0.214575, 1, 0.776174,
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_nfyg3"]
 gradient = SubResource("Gradient_kfge6")
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_n5vil"]
-sky_top_color = Color(0.27451, 0.435294, 0.568627, 1)
-sky_horizon_color = Color(0.647059, 0.654902, 0.670588, 1)
-sky_curve = 0.0388224
-
-[sub_resource type="Sky" id="Sky_avyul"]
-sky_material = SubResource("ProceduralSkyMaterial_n5vil")
-
 [sub_resource type="Environment" id="Environment_7tcmt"]
-background_mode = 2
-sky = SubResource("Sky_avyul")
-ambient_light_sky_contribution = 0.28
-ambient_light_energy = 0.0
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.415686, 0.415686, 0.415686, 1)
 tonemap_mode = 2
-ssao_enabled = true
 ssao_intensity = 2.38
 ssao_light_affect = 1.0
-ssil_enabled = true
-ssil_radius = 2.0
+ssil_radius = 1.81
+ssil_intensity = 2.88
+sdfgi_use_occlusion = true
+sdfgi_cascades = 8
 sdfgi_min_cell_size = 0.0390625
 sdfgi_cascade0_distance = 2.5
-sdfgi_max_distance = 40.0
-sdfgi_energy = 0.3
-glow_enabled = true
+sdfgi_max_distance = 640.0
+sdfgi_energy = 1.08
 glow_levels/1 = 1.0
 glow_levels/2 = 1.0
 glow_levels/4 = 1.0
@@ -47,7 +38,6 @@ glow_levels/7 = 1.0
 glow_normalized = true
 glow_intensity = 0.1
 glow_blend_mode = 1
-fog_enabled = true
 fog_light_color = Color(0.580392, 0.568627, 0.611765, 1)
 fog_light_energy = 0.48
 fog_sun_scatter = 0.04
@@ -55,8 +45,10 @@ fog_density = 0.004
 fog_sky_affect = 0.0
 volumetric_fog_density = 0.005
 volumetric_fog_albedo = Color(0.921569, 0.937255, 1, 1)
+volumetric_fog_emission = Color(0.709804, 0.709804, 0.709804, 1)
+volumetric_fog_gi_inject = 2.34
 volumetric_fog_length = 494.01
-adjustment_enabled = true
+volumetric_fog_ambient_inject = 8.89
 adjustment_color_correction = SubResource("GradientTexture1D_nfyg3")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_c3kmo"]
@@ -65,8 +57,25 @@ size = Vector3(70, 2, 176)
 [node name="World" type="Node3D"]
 script = ExtResource("1_yelt7")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="Lights" type="Node3D" parent="."]
+transform = Transform3D(-0.0523359, 0, -0.99863, 0, 1, 0, 0.99863, 0, -0.0523359, 0, 0, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(0.991504, 0, 0.130076, 0, 1, 0, -0.130076, 0, 0.991504, 236.111, 0, -15.0195)
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lights"]
 environment = SubResource("Environment_7tcmt")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(0.0503959, -0.730874, 0.680649, 0.023935, 0.682204, 0.73077, -0.998442, -0.0205365, 0.0518737, 122.987, 38.3257, -8.1896)
+light_energy = 100.0
+light_volumetric_fog_energy = 2.195
+light_size = 0.31
+shadow_enabled = true
+shadow_bias = 10.0
+spot_range = 4096.0
+spot_angle = 27.41
 
 [node name="throne_room" parent="." instance=ExtResource("3_tvloa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16, 17)
@@ -101,13 +110,6 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 0.7
 
 [node name="Guard6" parent="Guards" instance=ExtResource("3_taxbf")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 0.0968175, -17.4179)
-
-[node name="Lights" type="Node3D" parent="."]
-transform = Transform3D(-0.0523359, 0, -0.99863, 0, 1, 0, 0.99863, 0, -0.0523359, 0, 0, 0)
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 250, 0, 250)
-light_energy = 0.381
 
 [node name="HUD_Quests" parent="." instance=ExtResource("5_7heho")]
 visible = false

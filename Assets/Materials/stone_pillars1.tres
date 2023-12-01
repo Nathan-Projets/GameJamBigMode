@@ -1,0 +1,29 @@
+[gd_resource type="StandardMaterial3D" load_steps=6 format=3 uid="uid://oo87fuwq8g71"]
+
+[ext_resource type="Texture2D" uid="uid://d0ymjjpmp6jji" path="res://Assets/Materials/stone_pillars1_albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cviai7w227vos" path="res://Assets/Materials/stone_pillars1_orm.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://daewbq4uafnn3" path="res://Assets/Materials/stone_pillars1_normal.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://csjaw7fq3uj71" path="res://Assets/Materials/stone_pillars1_heightmap.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://ct52bik2p7j5p" path="res://Assets/Materials/stone_pillars1_emission.png" id="5"]
+
+[resource]
+albedo_texture = ExtResource("1")
+metallic_texture = ExtResource("2")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2")
+roughness_texture_channel = 1
+emission_enabled = true
+emission_texture = ExtResource("5")
+normal_enabled = true
+normal_texture = ExtResource("3")
+ao_enabled = true
+ao_texture = ExtResource("2")
+heightmap_enabled = true
+heightmap_deep_parallax = true
+heightmap_min_layers = 8
+heightmap_max_layers = 32
+heightmap_texture = ExtResource("4")
+uv1_scale = Vector3(0.06, 0.06, 0.06)
+uv1_offset = Vector3(0.32, 0.13, 0.19)
+uv1_triplanar = true
+uv1_world_triplanar = true
