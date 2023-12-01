@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="Choice" load_steps=3 format=3 uid="uid://d213mh1j1wvcx"]
-
-[ext_resource type="Script" path="res://Resources/Choices/Choice.gd" id="1_0ksq1"]
-[ext_resource type="Resource" uid="uid://dxpoa50goyei0" path="res://Resources/Consequences/CitizenHelp.tres" id="1_cwgjh"]
-
-[resource]
-script = ExtResource("1_0ksq1")
-description = "Help him"
-consequences = Array[Resource("res://Resources/Consequences/Consequence.gd")]([ExtResource("1_cwgjh")])

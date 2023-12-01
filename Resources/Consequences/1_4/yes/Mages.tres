@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Consequence" load_steps=3 format=3 uid="uid://rher5i7jvors"]
+
+[ext_resource type="Resource" uid="uid://db8mek4dt457r" path="res://Resources/Indicators/Mages.tres" id="1_vbd0i"]
+[ext_resource type="Script" path="res://Resources/Consequences/Consequence.gd" id="2_t1mor"]
+
+[resource]
+script = ExtResource("2_t1mor")
+indicator = ExtResource("1_vbd0i")
+amount = 20.0
+function = ""

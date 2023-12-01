@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Consequence" load_steps=3 format=3 uid="uid://dpb71va8ym45c"]
+
+[ext_resource type="Resource" uid="uid://cf1l6cc2muesn" path="res://Resources/Indicators/DarkGuildTrust.tres" id="1_5q8ty"]
+[ext_resource type="Script" path="res://Resources/Consequences/Consequence.gd" id="2_c20ej"]
+
+[resource]
+script = ExtResource("2_c20ej")
+indicator = ExtResource("1_5q8ty")
+amount = -15.0
+function = ""

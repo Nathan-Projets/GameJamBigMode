@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Consequence" load_steps=3 format=3 uid="uid://b3adnl6ppiwde"]
+
+[ext_resource type="Resource" uid="uid://bbob4xvdo4by1" path="res://Resources/Indicators/Family.tres" id="1_ylrfb"]
+[ext_resource type="Script" path="res://Resources/Consequences/Consequence.gd" id="2_hc5io"]
+
+[resource]
+script = ExtResource("2_hc5io")
+indicator = ExtResource("1_ylrfb")
+amount = 1.0
+function = ""

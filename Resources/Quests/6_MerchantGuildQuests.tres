@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quests" load_steps=4 format=3 uid="uid://bll3w2beweu5o"]
+
+[ext_resource type="Resource" uid="uid://6ya4bvh47q05" path="res://Resources/Quests/6_1.tres" id="1_a7pan"]
+[ext_resource type="Resource" uid="uid://cwt8ihmi4mg5g" path="res://Resources/Factions/Merchant.tres" id="1_v4gyp"]
+[ext_resource type="Script" path="res://Resources/Quests/Quests.gd" id="2_nruwl"]
+
+[resource]
+script = ExtResource("2_nruwl")
+quests = Array[Resource("res://Resources/Quests/Quest.gd")]([ExtResource("1_a7pan")])
+faction = ExtResource("1_v4gyp")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Consequence" load_steps=3 format=3 uid="uid://bec65vtyf4s5i"]
+
+[ext_resource type="Resource" uid="uid://bnppm63nft2a8" path="res://Resources/Indicators/ChurchInfluence.tres" id="1_ow1ro"]
+[ext_resource type="Script" path="res://Resources/Consequences/Consequence.gd" id="2_qho2j"]
+
+[resource]
+script = ExtResource("2_qho2j")
+indicator = ExtResource("1_ow1ro")
+amount = -10.0
+function = ""

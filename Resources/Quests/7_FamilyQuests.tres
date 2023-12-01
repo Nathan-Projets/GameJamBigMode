@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Quests" load_steps=5 format=3 uid="uid://oag6cnlg5t16"]
+
+[ext_resource type="Resource" uid="uid://cguuc0u853l3e" path="res://Resources/Quests/7_1.tres" id="1_dg4x3"]
+[ext_resource type="Resource" uid="uid://8cq5vc8wsvv2" path="res://Resources/Factions/Family.tres" id="1_lbkk6"]
+[ext_resource type="Resource" uid="uid://b13ps18jquhol" path="res://Resources/Quests/7_2.tres" id="2_bxx01"]
+[ext_resource type="Script" path="res://Resources/Quests/Quests.gd" id="3_t43qb"]
+
+[resource]
+script = ExtResource("3_t43qb")
+quests = Array[Resource("res://Resources/Quests/Quest.gd")]([ExtResource("1_dg4x3"), ExtResource("2_bxx01")])
+faction = ExtResource("1_lbkk6")

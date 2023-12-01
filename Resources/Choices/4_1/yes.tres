@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Choice" load_steps=4 format=3 uid="uid://c3mspoje7mkw2"]
+
+[ext_resource type="Script" path="res://Resources/Choices/Choice.gd" id="1_xbjjk"]
+[ext_resource type="Resource" uid="uid://cgd6y8iqkpjjh" path="res://Resources/Consequences/4_1/yes/CitizenTrust.tres" id="1_yjy3e"]
+[ext_resource type="Resource" uid="uid://bmmrxp05pr7ob" path="res://Resources/Consequences/4_1/yes/Gold.tres" id="2_rb6gs"]
+
+[resource]
+script = ExtResource("1_xbjjk")
+description = "Give food"
+consequences = Array[Resource("res://Resources/Consequences/Consequence.gd")]([ExtResource("1_yjy3e"), ExtResource("2_rb6gs")])

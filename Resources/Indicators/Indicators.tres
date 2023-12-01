@@ -1,12 +1,18 @@
-[gd_resource type="Resource" script_class="Indicators" load_steps=7 format=3 uid="uid://cp3sy0orkcvi2"]
+[gd_resource type="Resource" script_class="Indicators" load_steps=13 format=3 uid="uid://cp3sy0orkcvi2"]
 
 [ext_resource type="Script" path="res://Resources/Indicators/Indicators.gd" id="1_8n0dl"]
 [ext_resource type="Resource" uid="uid://ddit60d10sqml" path="res://Resources/Indicators/CitizenTrust.tres" id="1_ynsk8"]
 [ext_resource type="Resource" uid="uid://bnppm63nft2a8" path="res://Resources/Indicators/ChurchInfluence.tres" id="2_iikr0"]
+[ext_resource type="Resource" uid="uid://c7tgh5jqtq2pu" path="res://Resources/Indicators/Citizens.tres" id="2_kv7ex"]
 [ext_resource type="Resource" uid="uid://bkwskhlu0l7wu" path="res://Resources/Indicators/Gold.tres" id="3_dmjqn"]
+[ext_resource type="Resource" uid="uid://cf1l6cc2muesn" path="res://Resources/Indicators/DarkGuildTrust.tres" id="4_ha0ut"]
 [ext_resource type="Resource" uid="uid://dveq7mr87wqce" path="res://Resources/Indicators/MageGuildTrust.tres" id="4_k8yvw"]
 [ext_resource type="Resource" uid="uid://c7655dik3sopc" path="res://Resources/Indicators/MilitaryTrust.tres" id="5_4j6kb"]
+[ext_resource type="Resource" uid="uid://bbob4xvdo4by1" path="res://Resources/Indicators/Family.tres" id="5_niaa3"]
+[ext_resource type="Resource" uid="uid://b6ls0lfweq2a8" path="res://Resources/Indicators/Generals.tres" id="6_tgcdr"]
+[ext_resource type="Resource" uid="uid://db8mek4dt457r" path="res://Resources/Indicators/Mages.tres" id="9_addl4"]
+[ext_resource type="Resource" uid="uid://bgbq5g1n34jea" path="res://Resources/Indicators/Merchants.tres" id="10_xl3pg"]
 
 [resource]
 script = ExtResource("1_8n0dl")
-indicators = Array[Resource("res://Resources/Indicators/Indicator.gd")]([ExtResource("3_dmjqn"), ExtResource("1_ynsk8"), ExtResource("2_iikr0"), ExtResource("4_k8yvw"), ExtResource("5_4j6kb")])
+indicators = Array[Resource("res://Resources/Indicators/Indicator.gd")]([ExtResource("2_iikr0"), ExtResource("2_kv7ex"), ExtResource("1_ynsk8"), ExtResource("4_ha0ut"), ExtResource("5_niaa3"), ExtResource("6_tgcdr"), ExtResource("3_dmjqn"), ExtResource("4_k8yvw"), ExtResource("9_addl4"), ExtResource("10_xl3pg"), ExtResource("5_4j6kb")])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://cf1l6cc2muesn"]
+
+[ext_resource type="Texture2D" uid="uid://cr8j4ief0nya7" path="res://Assets/Sprites/darkguild-indicator.png" id="1_28jfs"]
+[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_onopi"]
+
+[resource]
+script = ExtResource("1_onopi")
+name = "Dark Guild trust"
+type = 1
+value = 50.0
+icon = ExtResource("1_28jfs")

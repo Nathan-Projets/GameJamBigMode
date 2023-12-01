@@ -41,6 +41,7 @@ offset_bottom = 13.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Begone"
-autowrap_mode = 1
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]

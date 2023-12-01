@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Choice" load_steps=5 format=3 uid="uid://dcapa1bgjqjhm"]
+
+[ext_resource type="Resource" uid="uid://brb70fkwblnq7" path="res://Resources/Consequences/1_4/no/Citizens.tres" id="1_fasqu"]
+[ext_resource type="Script" path="res://Resources/Choices/Choice.gd" id="1_mn8pp"]
+[ext_resource type="Resource" uid="uid://1kdchp0fm2b8" path="res://Resources/Consequences/1_4/no/CitizenTrust.tres" id="2_lbejy"]
+[ext_resource type="Resource" uid="uid://jv8y0cgkswtf" path="res://Resources/Consequences/1_4/no/Mages.tres" id="3_qtg0f"]
+
+[resource]
+script = ExtResource("1_mn8pp")
+description = "No"
+consequences = Array[Resource("res://Resources/Consequences/Consequence.gd")]([ExtResource("1_fasqu"), ExtResource("2_lbejy"), ExtResource("3_qtg0f")])

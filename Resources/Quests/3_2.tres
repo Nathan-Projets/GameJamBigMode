@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=4 format=3 uid="uid://brdqu5jg2q5fj"]
+
+[ext_resource type="Script" path="res://Resources/Quests/Quest.gd" id="1_7jexg"]
+[ext_resource type="Resource" uid="uid://cobfrsnjc04f" path="res://Resources/Choices/3_2/yes.tres" id="1_ok0ud"]
+[ext_resource type="Resource" uid="uid://d4a0iak4afq2m" path="res://Resources/Choices/3_2/no.tres" id="2_1stcs"]
+
+[resource]
+script = ExtResource("1_7jexg")
+description = "The army academy wants more funds. Do you let them have it?"
+choices = Array[Resource("res://Resources/Choices/Choice.gd")]([ExtResource("1_ok0ud"), ExtResource("2_1stcs")])

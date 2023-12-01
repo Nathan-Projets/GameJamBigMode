@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=4 format=3 uid="uid://cguuc0u853l3e"]
+
+[ext_resource type="Resource" uid="uid://dywst2um5e75q" path="res://Resources/Choices/7_1/yes.tres" id="1_hkoje"]
+[ext_resource type="Script" path="res://Resources/Quests/Quest.gd" id="1_wnuwu"]
+[ext_resource type="Resource" uid="uid://b62df0wwo0gl3" path="res://Resources/Choices/7_1/no.tres" id="2_ks83m"]
+
+[resource]
+script = ExtResource("1_wnuwu")
+description = "Your brother is not satisfied with the money he is given. Give him more?"
+choices = Array[Resource("res://Resources/Choices/Choice.gd")]([ExtResource("1_hkoje"), ExtResource("2_ks83m")])

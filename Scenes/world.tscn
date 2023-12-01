@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://c1wr22deebqf3"]
+[gd_scene load_steps=27 format=3 uid="uid://c1wr22deebqf3"]
 
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
 [ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="2_0ikhw"]
@@ -9,8 +9,15 @@
 [ext_resource type="Curve3D" uid="uid://h7puylnui8yo" path="res://Assets/Curves/door_to_parlor_curve.tres" id="5_c5vy5"]
 [ext_resource type="Resource" uid="uid://i48hg2hpkst4" path="res://Resources/Factions/Factions.tres" id="8_jnbga"]
 [ext_resource type="PackedScene" uid="uid://c35gaufnkjwjn" path="res://UI/HUD_Indicators.tscn" id="9_c6jdg"]
+[ext_resource type="Resource" uid="uid://djma0vkddqyn1" path="res://Resources/Quests/1_MageQuests.tres" id="9_lh44q"]
 [ext_resource type="PackedScene" uid="uid://bd3itdxuwe126" path="res://Prefabs/spawner.tscn" id="9_npscp"]
+[ext_resource type="Resource" uid="uid://dcjik8q1xqa02" path="res://Resources/Quests/2_ChurchQuests.tres" id="10_v52ph"]
 [ext_resource type="PackedScene" uid="uid://bb1opfh3sgv2" path="res://UI/hud_game_over.tscn" id="11_jxco7"]
+[ext_resource type="Resource" uid="uid://d20ftebav0txl" path="res://Resources/Quests/3_MilitaryQuests.tres" id="11_mqibd"]
+[ext_resource type="Resource" uid="uid://bv2pycl2jc1yd" path="res://Resources/Quests/4_CitizenQuests.tres" id="12_2h8hf"]
+[ext_resource type="Resource" uid="uid://da2s5cv1vw27r" path="res://Resources/Quests/5_DarkGuildQuests.tres" id="13_u5syn"]
+[ext_resource type="Resource" uid="uid://bll3w2beweu5o" path="res://Resources/Quests/6_MerchantGuildQuests.tres" id="14_d5en4"]
+[ext_resource type="Resource" uid="uid://oag6cnlg5t16" path="res://Resources/Quests/7_FamilyQuests.tres" id="15_e5tpc"]
 
 [sub_resource type="Gradient" id="Gradient_kfge6"]
 offsets = PackedFloat32Array(0, 0.226721, 0.744939, 1)
@@ -61,6 +68,21 @@ size = Vector3(70, 2, 176)
 [sub_resource type="BoxMesh" id="BoxMesh_mnjxn"]
 size = Vector3(70, 2, 176)
 
+[sub_resource type="Animation" id="Animation_rqhfh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUD_GameOver:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
 [sub_resource type="Animation" id="Animation_nkxas"]
 resource_name = "revolt"
 length = 2.0
@@ -89,21 +111,6 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
-}
-
-[sub_resource type="Animation" id="Animation_rqhfh"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("HUD_GameOver:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dujw4"]
@@ -155,6 +162,9 @@ mesh = SubResource("BoxMesh_mnjxn")
 [node name="Player" parent="." instance=ExtResource("2_0ikhw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
 
+[node name="Player" parent="Player" instance=ExtResource("2_0ikhw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
+
 [node name="Guards" type="Node3D" parent="."]
 
 [node name="Guard" parent="Guards" instance=ExtResource("3_taxbf")]
@@ -177,9 +187,11 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 0.0
 
 [node name="Spawner" parent="." instance=ExtResource("9_npscp")]
 curve = ExtResource("5_c5vy5")
+quests_categories = Array[Resource("res://Resources/Quests/Quests.gd")]([ExtResource("9_lh44q"), ExtResource("10_v52ph"), ExtResource("11_mqibd"), ExtResource("12_2h8hf"), ExtResource("13_u5syn"), ExtResource("14_d5en4"), ExtResource("15_e5tpc")])
 factions = ExtResource("8_jnbga")
 
 [node name="HUD_Quests" parent="." instance=ExtResource("5_7heho")]
+layer = 2
 visible = false
 
 [node name="HUD_Indicators" parent="." instance=ExtResource("9_c6jdg")]
@@ -196,3 +208,4 @@ libraries = {
 [connection signal="choice_decided" from="HUD_Quests" to="." method="_on_hud_quests_choice_decided"]
 
 [editable path="Player"]
+[editable path="Player/Player"]

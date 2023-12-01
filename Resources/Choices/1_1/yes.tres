@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Choice" load_steps=6 format=3 uid="uid://cdh6kymuol0m4"]
+
+[ext_resource type="Script" path="res://Resources/Choices/Choice.gd" id="1_8koek"]
+[ext_resource type="Resource" uid="uid://d3gq84r56vvql" path="res://Resources/Consequences/1_1/yes/Church.tres" id="1_bu80d"]
+[ext_resource type="Resource" uid="uid://cjr35jr84xv4u" path="res://Resources/Consequences/1_1/yes/Citizens.tres" id="2_lgaw5"]
+[ext_resource type="Resource" uid="uid://dtloocw02v886" path="res://Resources/Consequences/1_1/yes/Gold.tres" id="3_7jvoe"]
+[ext_resource type="Resource" uid="uid://dev0k1aeajk5b" path="res://Resources/Consequences/1_1/yes/MageTrust.tres" id="4_4u2ud"]
+
+[resource]
+script = ExtResource("1_8koek")
+description = "Yes"
+consequences = Array[Resource("res://Resources/Consequences/Consequence.gd")]([ExtResource("1_bu80d"), ExtResource("2_lgaw5"), ExtResource("3_7jvoe"), ExtResource("4_4u2ud")])

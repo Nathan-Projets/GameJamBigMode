@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Factions" load_steps=7 format=3 uid="uid://i48hg2hpkst4"]
+[gd_resource type="Resource" script_class="Factions" load_steps=9 format=3 uid="uid://i48hg2hpkst4"]
 
 [ext_resource type="Resource" uid="uid://itm0cnnm3pq3" path="res://Resources/Factions/Citizen.tres" id="1_skgyy"]
 [ext_resource type="Script" path="res://Resources/Factions/Factions.gd" id="1_soiyj"]
@@ -6,7 +6,9 @@
 [ext_resource type="Resource" uid="uid://rooavhequ6mo" path="res://Resources/Factions/DarkGuild.tres" id="3_ikykh"]
 [ext_resource type="Resource" uid="uid://gsqfj0lvxfvu" path="res://Resources/Factions/MageGuild.tres" id="4_rjlue"]
 [ext_resource type="Resource" uid="uid://cl7y75jsgfb76" path="res://Resources/Factions/Military.tres" id="5_rihi7"]
+[ext_resource type="Resource" uid="uid://8cq5vc8wsvv2" path="res://Resources/Factions/Family.tres" id="6_hw76e"]
+[ext_resource type="Resource" uid="uid://cwt8ihmi4mg5g" path="res://Resources/Factions/Merchant.tres" id="7_suyk1"]
 
 [resource]
 script = ExtResource("1_soiyj")
-factions = Array[Resource("res://Resources/Factions/Faction.gd")]([ExtResource("1_skgyy"), ExtResource("2_ocmoq"), ExtResource("3_ikykh"), ExtResource("4_rjlue"), ExtResource("5_rihi7")])
+factions = Array[Resource("res://Resources/Factions/Faction.gd")]([ExtResource("4_rjlue"), ExtResource("2_ocmoq"), ExtResource("5_rihi7"), ExtResource("1_skgyy"), ExtResource("3_ikykh"), ExtResource("7_suyk1"), ExtResource("6_hw76e")])

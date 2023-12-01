@@ -11,7 +11,7 @@ enum STATE {
 	REVOLT
 }
 
-@export var speed_move: float = 20
+@export var speed_move: float = 60
 @export var state: STATE = STATE.WAIT
 @export var target: PathFollow3D
 

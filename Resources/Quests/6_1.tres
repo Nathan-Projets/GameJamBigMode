@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=4 format=3 uid="uid://6ya4bvh47q05"]
+
+[ext_resource type="Script" path="res://Resources/Quests/Quest.gd" id="1_lmhol"]
+[ext_resource type="Resource" uid="uid://k4raxjxlxqkj" path="res://Resources/Choices/6_1/yes.tres" id="1_sf2wq"]
+[ext_resource type="Resource" uid="uid://431vfwmk0cab" path="res://Resources/Choices/6_1/no.tres" id="2_yxviv"]
+
+[resource]
+script = ExtResource("1_lmhol")
+description = "The merchants want to open a new pizza chain, but the church happens to hate pizza, what to do... Do you provide funding?"
+choices = Array[Resource("res://Resources/Choices/Choice.gd")]([ExtResource("1_sf2wq"), ExtResource("2_yxviv")])

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=4 format=3 uid="uid://rcrojirfsrh5"]
+
+[ext_resource type="Resource" uid="uid://bgvbdb54o16jp" path="res://Resources/Choices/2_1/yes.tres" id="1_5r3j1"]
+[ext_resource type="Script" path="res://Resources/Quests/Quest.gd" id="1_ef380"]
+[ext_resource type="Resource" uid="uid://qslwn7v23mb1" path="res://Resources/Choices/2_1/no.tres" id="2_omw8o"]
+
+[resource]
+script = ExtResource("1_ef380")
+description = "The church wants to build a new cathedral, but a whole neighbor has to be destroyed, what to do?"
+choices = Array[Resource("res://Resources/Choices/Choice.gd")]([ExtResource("1_5r3j1"), ExtResource("2_omw8o")])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://b6ls0lfweq2a8"]
+
+[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_ag18j"]
+[ext_resource type="Texture2D" uid="uid://cn5fohicfnv66" path="res://Assets/Sprites/generals-icon.png" id="1_tg53j"]
+
+[resource]
+script = ExtResource("1_ag18j")
+name = "Generals"
+type = 0
+value = 15.0
+icon = ExtResource("1_tg53j")

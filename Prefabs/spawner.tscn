@@ -1,14 +1,12 @@
-[gd_scene load_steps=4 format=3 uid="uid://bd3itdxuwe126"]
+[gd_scene load_steps=3 format=3 uid="uid://bd3itdxuwe126"]
 
 [ext_resource type="Script" path="res://Prefabs/spawner.gd" id="1_ganfu"]
-[ext_resource type="Resource" uid="uid://n6ceu54vus0g" path="res://Resources/Quests/CitizenInNeedQuest.tres" id="2_mqauq"]
 
 [sub_resource type="Curve3D" id="Curve3D_0jyd5"]
 
 [node name="Spawner" type="Path3D"]
 curve = SubResource("Curve3D_0jyd5")
 script = ExtResource("1_ganfu")
-quests = Array[Resource("res://Resources/Quests/Quest.gd")]([ExtResource("2_mqauq")])
 
 [node name="SpawnTimer" type="Timer" parent="."]
 autostart = true

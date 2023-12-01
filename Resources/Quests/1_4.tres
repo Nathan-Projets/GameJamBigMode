@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=4 format=3 uid="uid://cuu14gpq3tp7w"]
+
+[ext_resource type="Script" path="res://Resources/Quests/Quest.gd" id="1_v6p5g"]
+[ext_resource type="Resource" uid="uid://clrymprofkwhw" path="res://Resources/Choices/1_4/yes.tres" id="1_wrb5s"]
+[ext_resource type="Resource" uid="uid://dcapa1bgjqjhm" path="res://Resources/Choices/1_4/no.tres" id="2_cw8uq"]
+
+[resource]
+script = ExtResource("1_v6p5g")
+description = "The barbarians have started the yearly mage hunt. Do you bring the mages to your lands?"
+choices = Array[Resource("res://Resources/Choices/Choice.gd")]([ExtResource("1_wrb5s"), ExtResource("2_cw8uq")])

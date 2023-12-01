@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://db8mek4dt457r"]
+
+[ext_resource type="Texture2D" uid="uid://06fmw0om6kqg" path="res://Assets/Sprites/mages-icon.png" id="1_er0he"]
+[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_xb2gp"]
+
+[resource]
+script = ExtResource("1_xb2gp")
+name = "Mages"
+type = 0
+value = 100.0
+icon = ExtResource("1_er0he")

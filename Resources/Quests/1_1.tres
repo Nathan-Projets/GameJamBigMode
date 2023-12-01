@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=4 format=3 uid="uid://di6d6sgksoqil"]
+
+[ext_resource type="Script" path="res://Resources/Quests/Quest.gd" id="1_ba6xp"]
+[ext_resource type="Resource" uid="uid://cdh6kymuol0m4" path="res://Resources/Choices/1_1/yes.tres" id="1_lvu4n"]
+[ext_resource type="Resource" uid="uid://dau82d5ic26e8" path="res://Resources/Choices/1_1/no.tres" id="2_fy41b"]
+
+[resource]
+script = ExtResource("1_ba6xp")
+description = "The mages guild wants to throw a magic rave, do you approve it?"
+choices = Array[Resource("res://Resources/Choices/Choice.gd")]([ExtResource("1_lvu4n"), ExtResource("2_fy41b")])

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quests" load_steps=4 format=3 uid="uid://da2s5cv1vw27r"]
+
+[ext_resource type="Resource" uid="uid://brmmux6luojdr" path="res://Resources/Quests/5_1.tres" id="1_mcs2a"]
+[ext_resource type="Resource" uid="uid://rooavhequ6mo" path="res://Resources/Factions/DarkGuild.tres" id="1_we0kj"]
+[ext_resource type="Script" path="res://Resources/Quests/Quests.gd" id="2_62jo4"]
+
+[resource]
+script = ExtResource("2_62jo4")
+quests = Array[Resource("res://Resources/Quests/Quest.gd")]([ExtResource("1_mcs2a")])
+faction = ExtResource("1_we0kj")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://bbob4xvdo4by1"]
+
+[ext_resource type="Texture2D" uid="uid://bj033yqaodbpe" path="res://Assets/Sprites/family-indicator.png" id="1_lfv5k"]
+[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_riuwu"]
+
+[resource]
+script = ExtResource("1_riuwu")
+name = "Family"
+type = 0
+value = 1.0
+icon = ExtResource("1_lfv5k")

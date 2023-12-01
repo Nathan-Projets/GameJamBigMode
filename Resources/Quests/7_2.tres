@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Quest" load_steps=4 format=3 uid="uid://b13ps18jquhol"]
+
+[ext_resource type="Script" path="res://Resources/Quests/Quest.gd" id="1_4mu3l"]
+[ext_resource type="Resource" uid="uid://b3twb7c0igdl" path="res://Resources/Choices/7_2/yes.tres" id="1_dpxlf"]
+[ext_resource type="Resource" uid="uid://b8ph8xik11ckr" path="res://Resources/Choices/7_2/no.tres" id="2_q7n8j"]
+
+[resource]
+script = ExtResource("1_4mu3l")
+description = "Your brother wants a shot at doing this whole king thing, let him decide your next problem?"
+choices = Array[Resource("res://Resources/Choices/Choice.gd")]([ExtResource("1_dpxlf"), ExtResource("2_q7n8j")])

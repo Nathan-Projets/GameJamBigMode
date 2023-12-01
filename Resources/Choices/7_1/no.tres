@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Choice" load_steps=3 format=3 uid="uid://b62df0wwo0gl3"]
+
+[ext_resource type="Script" path="res://Resources/Choices/Choice.gd" id="1_h2x1t"]
+[ext_resource type="Resource" uid="uid://76m18dhfg2n2" path="res://Resources/Consequences/7_1/no/Family.tres" id="1_lyxtd"]
+
+[resource]
+script = ExtResource("1_h2x1t")
+description = "No"
+consequences = Array[Resource("res://Resources/Consequences/Consequence.gd")]([ExtResource("1_lyxtd")])
