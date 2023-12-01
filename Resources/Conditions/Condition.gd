@@ -6,8 +6,9 @@ class_name Condition
 @export var indicator: Indicator
 @export_range(0, 100) var threshold: float
 
-func _fulfilled(value: float) -> bool: 
-	if value <= threshold: # could be a one line return but I want to print
+func _fulfilled() -> bool:
+	print(indicator.name, " : ", indicator.value, " against threshold ", threshold) 
+	if indicator.value <= threshold:
 		print("Condition ", indicator.name, " fullfilled.")
 		return true
 	else:

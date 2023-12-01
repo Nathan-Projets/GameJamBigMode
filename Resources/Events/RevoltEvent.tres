@@ -5,4 +5,5 @@
 
 [resource]
 script = ExtResource("1_63noc")
+uid = "revolt"
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_d7nom")])

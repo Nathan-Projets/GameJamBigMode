@@ -83,11 +83,7 @@ material_override = ExtResource("2_wldph")
 transform = Transform3D(1.305, 0, 0, 0, 1.305, 0, 0, 0, 1.305, -1.41254, 29.4116, 75.1819)
 material_override = SubResource("ShaderMaterial_p0k8y")
 
-[node name="ColorRect" type="ColorRect" parent="." index="136"]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="pillar_squared" type="Node3D" parent="." index="137"]
+[node name="pillar_squared" type="Node3D" parent="." index="136"]
 transform = Transform3D(0.932059, 0, 0, 0, 0.905921, 0, 0, 0, 0.932059, 19.5698, 1.71506, -11.2038)
 
 [node name="Cube" type="MeshInstance3D" parent="pillar_squared" index="0"]
@@ -96,7 +92,7 @@ material_override = ExtResource("5_5ktsv")
 mesh = SubResource("ArrayMesh_2tjjy")
 skeleton = NodePath("")
 
-[node name="pillar_squared2" type="Node3D" parent="." index="138"]
+[node name="pillar_squared2" type="Node3D" parent="." index="137"]
 transform = Transform3D(0.932059, 0, 0, 0, 0.905921, 0, 0, 0, 0.932059, 19.5698, 1.71506, 14.2979)
 
 [node name="Cube" type="MeshInstance3D" parent="pillar_squared2" index="0"]
@@ -105,7 +101,7 @@ material_override = ExtResource("5_5ktsv")
 mesh = SubResource("ArrayMesh_2tjjy")
 skeleton = NodePath("")
 
-[node name="pillar_squared3" type="Node3D" parent="." index="139"]
+[node name="pillar_squared3" type="Node3D" parent="." index="138"]
 transform = Transform3D(0.932059, 0, 0, 0, 0.905921, 0, 0, 0, 0.932059, 19.5698, 1.71506, -34.8039)
 
 [node name="Cube" type="MeshInstance3D" parent="pillar_squared3" index="0"]
@@ -114,7 +110,7 @@ material_override = ExtResource("5_5ktsv")
 mesh = SubResource("ArrayMesh_2tjjy")
 skeleton = NodePath("")
 
-[node name="pillar_squared4" type="Node3D" parent="." index="140"]
+[node name="pillar_squared4" type="Node3D" parent="." index="139"]
 transform = Transform3D(0.932059, 0, 0, 0, 0.905921, 0, 0, 0, 0.932059, -21.3804, 1.71506, -11.5491)
 
 [node name="Cube" type="MeshInstance3D" parent="pillar_squared4" index="0"]
@@ -123,7 +119,7 @@ material_override = ExtResource("5_5ktsv")
 mesh = SubResource("ArrayMesh_2tjjy")
 skeleton = NodePath("")
 
-[node name="pillar_squared5" type="Node3D" parent="." index="141"]
+[node name="pillar_squared5" type="Node3D" parent="." index="140"]
 transform = Transform3D(0.932059, 0, 0, 0, 0.905921, 0, 0, 0, 0.932059, -21.3804, 1.71506, 13.9526)
 
 [node name="Cube" type="MeshInstance3D" parent="pillar_squared5" index="0"]
@@ -132,7 +128,7 @@ material_override = ExtResource("5_5ktsv")
 mesh = SubResource("ArrayMesh_2tjjy")
 skeleton = NodePath("")
 
-[node name="pillar_squared6" type="Node3D" parent="." index="142"]
+[node name="pillar_squared6" type="Node3D" parent="." index="141"]
 transform = Transform3D(0.932059, 0, 0, 0, 0.905921, 0, 0, 0, 0.932059, -21.3804, 1.71506, -35.1492)
 
 [node name="Cube" type="MeshInstance3D" parent="pillar_squared6" index="0"]
@@ -141,7 +137,7 @@ material_override = ExtResource("5_5ktsv")
 mesh = SubResource("ArrayMesh_2tjjy")
 skeleton = NodePath("")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="143"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="142"]
 transform = Transform3D(20.0039, 0, 0, 0, 1, 0, 0, 0, 97.7939, 0, 15.1543, 11.6309)
 material_override = ExtResource("6_f3ixw")
 mesh = SubResource("BoxMesh_lj8tg")

@@ -1,8 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://bd3itdxuwe126"]
+[gd_scene load_steps=4 format=3 uid="uid://bd3itdxuwe126"]
 
 [ext_resource type="Script" path="res://Prefabs/spawner.gd" id="1_ganfu"]
 [ext_resource type="Resource" uid="uid://n6ceu54vus0g" path="res://Resources/Quests/CitizenInNeedQuest.tres" id="2_mqauq"]
-[ext_resource type="Resource" uid="uid://itm0cnnm3pq3" path="res://Resources/Factions/Citizen.tres" id="3_38ka5"]
 
 [sub_resource type="Curve3D" id="Curve3D_0jyd5"]
 
@@ -10,9 +9,8 @@
 curve = SubResource("Curve3D_0jyd5")
 script = ExtResource("1_ganfu")
 quests = Array[Resource("res://Resources/Quests/Quest.gd")]([ExtResource("2_mqauq")])
-factions = Array[Resource("res://Resources/Factions/Faction.gd")]([ExtResource("3_38ka5")])
 
 [node name="SpawnTimer" type="Timer" parent="."]
 autostart = true
 
-[connection signal="timeout" from="SpawnTimer" to="." method="spawn_citizen"]
+[connection signal="timeout" from="SpawnTimer" to="." method="spawn"]

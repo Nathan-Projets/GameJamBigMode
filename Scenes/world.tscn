@@ -1,12 +1,16 @@
-[gd_scene load_steps=12 format=3 uid="uid://c1wr22deebqf3"]
+[gd_scene load_steps=20 format=3 uid="uid://c1wr22deebqf3"]
 
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
-[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/Player.tscn" id="2_0ikhw"]
+[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="2_0ikhw"]
+[ext_resource type="Resource" uid="uid://cp3sy0orkcvi2" path="res://Resources/Indicators/Indicators.tres" id="3_7kwhe"]
 [ext_resource type="PackedScene" uid="uid://dopk7o775cgg2" path="res://Prefabs/guard.tscn" id="3_taxbf"]
 [ext_resource type="PackedScene" uid="uid://bkxx47a06wt1o" path="res://Prefabs/throne_room.tscn" id="3_tvloa"]
 [ext_resource type="PackedScene" uid="uid://odmfvlgmllvv" path="res://UI/HUD_Quests.tscn" id="5_7heho"]
 [ext_resource type="Curve3D" uid="uid://h7puylnui8yo" path="res://Assets/Curves/door_to_parlor_curve.tres" id="5_c5vy5"]
+[ext_resource type="Resource" uid="uid://i48hg2hpkst4" path="res://Resources/Factions/Factions.tres" id="8_jnbga"]
+[ext_resource type="PackedScene" uid="uid://c35gaufnkjwjn" path="res://UI/HUD_Indicators.tscn" id="9_c6jdg"]
 [ext_resource type="PackedScene" uid="uid://bd3itdxuwe126" path="res://Prefabs/spawner.tscn" id="9_npscp"]
+[ext_resource type="PackedScene" uid="uid://bb1opfh3sgv2" path="res://UI/hud_game_over.tscn" id="11_jxco7"]
 
 [sub_resource type="Gradient" id="Gradient_kfge6"]
 offsets = PackedFloat32Array(0, 0.226721, 0.744939, 1)
@@ -54,8 +58,64 @@ adjustment_color_correction = SubResource("GradientTexture1D_nfyg3")
 [sub_resource type="BoxShape3D" id="BoxShape3D_c3kmo"]
 size = Vector3(70, 2, 176)
 
+[sub_resource type="BoxMesh" id="BoxMesh_mnjxn"]
+size = Vector3(70, 2, 176)
+
+[sub_resource type="Animation" id="Animation_nkxas"]
+resource_name = "revolt"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spawner")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [15],
+"method": &"spawn_citizen_revolt"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUD_GameOver:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_rqhfh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUD_GameOver:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dujw4"]
+_data = {
+"RESET": SubResource("Animation_rqhfh"),
+"revolt": SubResource("Animation_nkxas")
+}
+
 [node name="World" type="Node3D"]
 script = ExtResource("1_yelt7")
+factions = ExtResource("8_jnbga")
+indicators = ExtResource("3_7kwhe")
 
 [node name="Lights" type="Node3D" parent="."]
 transform = Transform3D(-0.0523359, 0, -0.99863, 0, 1, 0, 0.99863, 0, -0.0523359, 0, 0, 0)
@@ -81,15 +141,19 @@ spot_angle = 27.41
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16, 17)
 
 [node name="Ground" type="StaticBody3D" parent="throne_room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.2191, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.2191, 0)
 collision_layer = 4
 collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="throne_room/Ground"]
 shape = SubResource("BoxShape3D_c3kmo")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="throne_room/Ground"]
+visible = false
+mesh = SubResource("BoxMesh_mnjxn")
+
 [node name="Player" parent="." instance=ExtResource("2_0ikhw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.01784, -26.7983)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
 
 [node name="Guards" type="Node3D" parent="."]
 
@@ -111,13 +175,24 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 0.7
 [node name="Guard6" parent="Guards" instance=ExtResource("3_taxbf")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 0.0968175, -17.4179)
 
+[node name="Spawner" parent="." instance=ExtResource("9_npscp")]
+curve = ExtResource("5_c5vy5")
+factions = ExtResource("8_jnbga")
+
 [node name="HUD_Quests" parent="." instance=ExtResource("5_7heho")]
 visible = false
 
-[node name="Spawner" parent="." instance=ExtResource("9_npscp")]
-curve = ExtResource("5_c5vy5")
+[node name="HUD_Indicators" parent="." instance=ExtResource("9_c6jdg")]
 
-[connection signal="choice_decided" from="HUD_Quests" to="." method="_on_hud_quests_choice_decided"]
+[node name="HUD_GameOver" parent="." instance=ExtResource("11_jxco7")]
+visible = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_dujw4")
+}
+
 [connection signal="citizen_arrived_parlor" from="Spawner" to="." method="_on_citizen_citizen_arrived_parlor"]
+[connection signal="choice_decided" from="HUD_Quests" to="." method="_on_hud_quests_choice_decided"]
 
 [editable path="Player"]

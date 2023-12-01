@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Faction" load_steps=2 format=3 uid="uid://cl7y75jsgfb76"]
+
+[ext_resource type="Script" path="res://Resources/Factions/Faction.gd" id="1_q5wmm"]
+
+[resource]
+script = ExtResource("1_q5wmm")
+name = "Military"
+events = Array[Resource("res://Resources/Events/Event.gd")]([])

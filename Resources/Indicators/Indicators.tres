@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Indicators" load_steps=3 format=3 uid="uid://cp3sy0orkcvi2"]
+
+[ext_resource type="Resource" uid="uid://ddit60d10sqml" path="res://Resources/Indicators/Trust.tres" id="1_2la66"]
+[ext_resource type="Script" path="res://Resources/Indicators/Indicators.gd" id="1_8n0dl"]
+
+[resource]
+script = ExtResource("1_8n0dl")
+indicators = Array[Resource("res://Resources/Indicators/Indicator.gd")]([ExtResource("1_2la66")])

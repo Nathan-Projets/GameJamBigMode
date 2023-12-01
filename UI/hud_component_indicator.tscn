@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://d3rfshqu4s6hn"]
+
+[ext_resource type="Script" path="res://UI/hud_component_indicator.gd" id="1_e41wm"]
+[ext_resource type="Texture2D" uid="uid://ejwnoxyonenj" path="res://Assets/Sprites/citizen-indicator-icon.png" id="1_qeos0"]
+
+[node name="HUD_Component_Indicator" type="Control"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_e41wm")
+texture = ExtResource("1_qeos0")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+offset_right = 62.0
+offset_bottom = 62.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_qeos0")
+
+[node name="HSlider" type="HSlider" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 44.0
+offset_top = -15.5
+offset_right = 194.0
+offset_bottom = 15.5
+grow_vertical = 2
+value = 50.0
+editable = false
+scrollable = false

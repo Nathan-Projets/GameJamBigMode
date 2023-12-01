@@ -6,4 +6,4 @@
 [resource]
 script = ExtResource("1_uapo4")
 description = "Begone"
-consequences = Array[Object]([ExtResource("1_xfb2x")])
+consequences = Array[Resource("res://Resources/Consequences/Consequence.gd")]([ExtResource("1_xfb2x")])

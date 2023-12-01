@@ -3,10 +3,14 @@
 [ext_resource type="Script" path="res://Prefabs/citizen.gd" id="1_plo2t"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_17i0k"]
+radius = 0.6
+height = 2.1
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_x1o2c"]
 
 [node name="Citizen" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 7
 script = ExtResource("1_plo2t")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="Quest" load_steps=4 format=3 uid="uid://n6ceu54vus0g"]
+[gd_resource type="Resource" script_class="Quest" load_steps=5 format=3 uid="uid://n6ceu54vus0g"]
 
 [ext_resource type="Resource" uid="uid://30rt84beyiy6" path="res://Resources/Choices/KillCitizen.tres" id="1_5mqrf"]
 [ext_resource type="Script" path="res://Resources/Quests/Quest.gd" id="1_wc42i"]
 [ext_resource type="Resource" uid="uid://c8r4kvdj8d7i1" path="res://Resources/Choices/LeaveCitizen.tres" id="2_g74wp"]
+[ext_resource type="Resource" uid="uid://d213mh1j1wvcx" path="res://Resources/Choices/HelpCitizen.tres" id="3_ias33"]
 
 [resource]
 script = ExtResource("1_wc42i")
 description = "Your citizen needs your help. He struggles with his wife. Will you help him ?"
-choices = Array[Resource("res://Resources/Choices/Choice.gd")]([ExtResource("1_5mqrf"), ExtResource("2_g74wp")])
+choices = Array[Resource("res://Resources/Choices/Choice.gd")]([ExtResource("1_5mqrf"), ExtResource("2_g74wp"), ExtResource("3_ias33")])

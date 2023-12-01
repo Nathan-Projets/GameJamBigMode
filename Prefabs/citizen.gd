@@ -7,20 +7,28 @@ enum STATE {
 	WALK_TO_PARLOR,
 	SPEAK,
 	WALK_TO_DOOR,
-	DEAD
+	DEAD,
+	REVOLT
 }
 
-@export var speed_move: float = 30
+@export var speed_move: float = 20
 @export var state: STATE = STATE.WAIT
 @export var target: PathFollow3D
 
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var direction: int = 1
+var target_freely: Vector3 = Vector3.ZERO
 
 # private
 @onready var faction: Faction = null
 @export var problem: Quest
 
 func _physics_process(delta):
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+	
+	move_and_slide()
+	
 	match state:
 		STATE.WAIT:
 			pass
@@ -30,9 +38,25 @@ func _physics_process(delta):
 			move(delta)
 		STATE.SPEAK:
 			pass
+		STATE.REVOLT:
+			move_freely(delta)
 		STATE.DEAD:
 			queue_free()
 			get_parent().queue_free()
+
+func move_freely(_delta):
+	var dir = (target_freely - global_transform.origin).normalized()
+	if target_freely.distance_squared_to(global_transform.origin) < 20:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		wait()
+		return
+	
+	if dir:
+		velocity.x = dir.x * speed_move
+		velocity.z = dir.z * speed_move
+	
+	move_and_slide()
 
 func move(delta: float):
 	target.set_progress(target.get_progress() + speed_move * delta * direction)
@@ -42,8 +66,22 @@ func move(delta: float):
 	if (target.get_progress_ratio() == 0 && state == STATE.WALK_TO_DOOR):
 		state = STATE.DEAD
 
+func revolt():
+	state = STATE.REVOLT
+	var player = get_tree().get_nodes_in_group("player")[0]
+	var random_angle = (randi() % 61) - 30.5 # random number between -45 and 45
+	
+	var target_x = player.global_transform.origin.x + 15 * cos(deg_to_rad(90 + random_angle))
+	var target_y = 0.0
+	var target_z = player.global_transform.origin.z + 15 * sin(deg_to_rad(90 + random_angle))
+	
+	target_freely = Vector3(target_x, target_y, target_z)
+
 func toggle_direction():
 	direction = 1 if direction < 0 else -1
+
+func wait():
+	state = STATE.WAIT
 
 func go_to_parlor():
 	state = STATE.WALK_TO_PARLOR
