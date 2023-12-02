@@ -97,7 +97,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [15],
+"args": [50],
 "method": &"spawn_citizen_revolt"
 }]
 }
@@ -163,20 +163,8 @@ mesh = SubResource("BoxMesh_mnjxn")
 [node name="Player" parent="." instance=ExtResource("2_0ikhw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
 
-[node name="Camera3D" parent="Player/Head" index="0"]
-transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, 0, 2.53518e-06, 0, -1, 0, 0, 0)
-
-[node name="AnimationPlayer" parent="Player" index="2"]
-blend_times = [&"No_nod", &"Yes_nod", 0.1, &"No_nod", &"No_nod", 0.1]
-
 [node name="Player" parent="Player" instance=ExtResource("2_0ikhw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
-
-[node name="Camera3D" parent="Player/Player/Head" index="0"]
-transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, 0, 2.53518e-06, 0, -1, 0, 0, 0)
-
-[node name="AnimationPlayer" parent="Player/Player" index="2"]
-blend_times = [&"No_nod", &"Yes_nod", 0.1, &"No_nod", &"No_nod", 0.1]
 
 [node name="Guards" type="Node3D" parent="."]
 

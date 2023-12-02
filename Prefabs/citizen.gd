@@ -9,12 +9,15 @@ enum STATE {
 	SPEAK,
 	WALK_TO_DOOR,
 	DEAD,
-	REVOLT
+	REVOLT,
+	ANGRY
 }
 
 @export var speed_move: float = 60
 @export var state: STATE = STATE.WAIT
 @export var target: PathFollow3D
+
+@onready var animation_player = $AnimationPlayer
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var direction: int = 1
@@ -45,15 +48,15 @@ func _physics_process(delta):
 			move_freely(delta)
 		STATE.DEAD:
 			emit_signal("citizen_dead", self)
-			#queue_free()
-			#get_parent().queue_free()
+		STATE.ANGRY:
+			play_event("citizen_angry")
 
 func move_freely(_delta):
 	var dir = (target_freely - global_transform.origin).normalized()
 	if target_freely.distance_squared_to(global_transform.origin) < 20:
 		velocity.x = 0.0
 		velocity.z = 0.0
-		wait()
+		angry()
 		return
 	
 	if dir:
@@ -62,7 +65,13 @@ func move_freely(_delta):
 	
 	move_and_slide()
 
+func play_event(event: String):
+	animation_player.play(event)
+
 func switch_waiting_place(delta: float):
+	if target == null:
+		return
+	
 	if (target.get_progress_ratio() < target_wait):
 		target.set_progress(target.get_progress() + speed_move * delta * direction)
 
@@ -78,10 +87,11 @@ func revolt():
 	state = STATE.REVOLT
 	var player = get_tree().get_nodes_in_group("player")[0]
 	var random_angle = (randi() % 61) - 30.5 # random number between -45 and 45
+	var random_distance = randi() % 10
 	
-	var target_x = player.global_transform.origin.x + 15 * cos(deg_to_rad(90 + random_angle))
+	var target_x = player.global_transform.origin.x + (10 + random_distance) * cos(deg_to_rad(90 + random_angle))
 	var target_y = 0.0
-	var target_z = player.global_transform.origin.z + 15 * sin(deg_to_rad(90 + random_angle))
+	var target_z = player.global_transform.origin.z + (10 + random_distance) * sin(deg_to_rad(90 + random_angle))
 	
 	target_freely = Vector3(target_x, target_y, target_z)
 
@@ -90,6 +100,9 @@ func toggle_direction():
 
 func wait():
 	state = STATE.WAIT
+
+func angry():
+	state = STATE.ANGRY
 
 func go_to_parlor():
 	state = STATE.WALK_TO_PARLOR
@@ -104,3 +117,8 @@ func kill():
 
 func has_faction():
 	return faction != null
+
+func jump():
+	if is_on_floor():
+		velocity.y = 2
+	move_and_slide()

@@ -25,11 +25,16 @@ func spawn():
 		spawn_citizen()
 
 func spawn_citizen_revolt(number: int):
+	for citizen in citizens:
+		citizen.kill()
+	
 	for i in number:
 		var citizen = citizen_component.instantiate()
 		add_child(citizen)
 		citizen.global_transform.origin = curve.get_point_position(0)
 		citizen.revolt()
+	
+	spawn_timer.stop()
 
 func spawn_citizen():
 	var path_follow = PathFollow3D.new()
@@ -50,8 +55,6 @@ func spawn_citizen():
 	citizen.citizen_dead.connect(_on_citizen_dead)
 	path_follow.add_child(citizen)
 	citizens.append(citizen)
-	#await get_tree().create_timer(0.3).timeout
-	#citizen.go_to_parlor()
 
 func choose_random_faction() -> Faction:
 	var random_faction_idx = randi() % factions.factions.size()
