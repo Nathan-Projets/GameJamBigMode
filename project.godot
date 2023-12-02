@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Messenger="*res://Messenger.gd"
+GlobalVariable="*res://XMLParser.gd"
 
 [layer_names]
 

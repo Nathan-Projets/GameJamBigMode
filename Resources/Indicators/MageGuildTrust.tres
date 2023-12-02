@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_qn51t")
-name = "Mage Guild trust"
+name = "Mages"
 type = 1
 value = 50.0
 icon = ExtResource("1_orshu")

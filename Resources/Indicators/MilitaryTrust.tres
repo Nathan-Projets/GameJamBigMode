@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_06te3")
-name = "Military trust"
+name = "Army"
 type = 1
 value = 50.0
 icon = ExtResource("1_7e8ec")

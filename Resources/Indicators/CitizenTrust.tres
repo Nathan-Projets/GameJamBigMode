@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_fiuyr")
-name = "Citizen Trust"
+name = "People"
 type = 1
 value = 50.0
 icon = ExtResource("1_jnd12")

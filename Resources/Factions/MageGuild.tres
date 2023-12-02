@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_2d4u6")
-name = "Mage Guild"
+name = "Mages"
 events = Array[Resource("res://Resources/Events/Event.gd")]([])

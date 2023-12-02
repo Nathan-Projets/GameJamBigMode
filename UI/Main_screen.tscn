@@ -1,10 +1,10 @@
 [gd_scene load_steps=4 format=3 uid="uid://blvmrf3vkl21a"]
 
-[ext_resource type="FontFile" uid="uid://b1kadk56n7ecx" path="res://ThatNogoFontCasual.ttf" id="1"]
-[ext_resource type="Texture2D" uid="uid://drfooj6kx14xu" path="res://Assets/Sprites/main_screen.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://e8dy7688vtx8" path="res://Assets/Sprites/main_screen.png" id="2"]
+[ext_resource type="FontFile" uid="uid://dkgeenlq51syh" path="res://Assets/Fonts/ThatNogoFontCasual.ttf" id="2_yqpsj"]
 
 [sub_resource type="FontFile" id="1"]
-fallbacks = Array[Font]([ExtResource("1")])
+fallbacks = Array[Font]([ExtResource("2_yqpsj")])
 cache/0/16/0/ascent = 0.0
 cache/0/16/0/descent = 0.0
 cache/0/16/0/underline_position = 0.0
@@ -30,6 +30,6 @@ text = "Play"
 [node name="Label" type="Label" parent="."]
 offset_right = 450.0
 offset_bottom = 130.0
-theme_override_fonts/font = ExtResource("1")
+theme_override_fonts/font = ExtResource("2_yqpsj")
 theme_override_font_sizes/font_size = 120
 text = "Game Name"

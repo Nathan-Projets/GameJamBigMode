@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://c1wr22deebqf3"]
+[gd_scene load_steps=28 format=3 uid="uid://c1wr22deebqf3"]
 
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
 [ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/Player.tscn" id="2_0ikhw"]
@@ -18,6 +18,7 @@
 [ext_resource type="Resource" uid="uid://da2s5cv1vw27r" path="res://Resources/Quests/5_DarkGuildQuests.tres" id="13_u5syn"]
 [ext_resource type="Resource" uid="uid://bll3w2beweu5o" path="res://Resources/Quests/6_MerchantGuildQuests.tres" id="14_d5en4"]
 [ext_resource type="Resource" uid="uid://oag6cnlg5t16" path="res://Resources/Quests/7_FamilyQuests.tres" id="15_e5tpc"]
+[ext_resource type="PackedScene" uid="uid://i45odjcvake8" path="res://Prefabs/quest_generator.tscn" id="19_pjgsi"]
 
 [sub_resource type="Gradient" id="Gradient_kfge6"]
 offsets = PackedFloat32Array(0, 0.226721, 0.744939, 1)
@@ -198,6 +199,10 @@ visible = false
 
 [node name="HUD_GameOver" parent="." instance=ExtResource("11_jxco7")]
 visible = false
+
+[node name="quest_generator" parent="." instance=ExtResource("19_pjgsi")]
+indicators = ExtResource("3_7kwhe")
+quests_categories = Array[Resource("res://Resources/Quests/Quests.gd")]([ExtResource("9_lh44q"), ExtResource("10_v52ph"), ExtResource("11_mqibd"), ExtResource("12_2h8hf"), ExtResource("13_u5syn"), ExtResource("14_d5en4"), ExtResource("15_e5tpc")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

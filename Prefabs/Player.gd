@@ -3,7 +3,6 @@ extends Node3D
 @onready var pivot_camera = $Head
 @onready var animation_player = $AnimationPlayer
 
-
 var sens: float = 0.2
 var locked: bool = false
 

@@ -7,3 +7,4 @@
 script = ExtResource("1_2nmbl")
 description = "Send the army"
 consequences = Array[Resource("res://Resources/Consequences/Consequence.gd")]([ExtResource("1_e3svm")])
+type = 1

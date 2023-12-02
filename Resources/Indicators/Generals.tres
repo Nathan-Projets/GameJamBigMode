@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_ag18j")
-name = "Generals"
+name = "ArmyNumber"
 type = 0
 value = 15.0
 icon = ExtResource("1_tg53j")

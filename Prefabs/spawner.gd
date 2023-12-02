@@ -9,6 +9,9 @@ var citizen_component: PackedScene = preload("res://Prefabs/citizen.tscn")
 
 @onready var spawn_timer = $SpawnTimer
 
+func _ready():
+	randomize()
+
 func spawn():
 	if (get_child_count() > 1):
 		return

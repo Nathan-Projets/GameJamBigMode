@@ -7,3 +7,4 @@
 script = ExtResource("1_wrm2w")
 description = "No"
 consequences = Array[Resource("res://Resources/Consequences/Consequence.gd")]([ExtResource("1_xw74n")])
+type = 1

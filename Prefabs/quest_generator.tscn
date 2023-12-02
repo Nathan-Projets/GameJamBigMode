@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://i45odjcvake8"]
+
+[ext_resource type="Script" path="res://Prefabs/quest_generator.gd" id="1_ywwn3"]
+
+[node name="quest_generator" type="Node"]
+script = ExtResource("1_ywwn3")

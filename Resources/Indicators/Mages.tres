@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_xb2gp")
-name = "Mages"
+name = "MagesNumber"
 type = 0
 value = 100.0
 icon = ExtResource("1_er0he")

@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_onopi")
-name = "Dark Guild trust"
+name = "Dark"
 type = 1
 value = 50.0
 icon = ExtResource("1_28jfs")

@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_83dvj")
-name = "Gold"
+name = "Money"
 type = 0
 value = 200.0
 icon = ExtResource("1_xr3wj")

@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_7tepk")
-name = ""
+name = "Merchants"
 events = Array[Resource("res://Resources/Events/Event.gd")]([])

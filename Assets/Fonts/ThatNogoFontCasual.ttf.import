@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dkgeenlq51syh"
-path="res://.godot/imported/ThatNogoFontCasual.ttf-0ba5a8c16174310480ab08ed0fb54c74.fontdata"
+path="res://.godot/imported/ThatNogoFontCasual.ttf-f6c30c387355ec1f3c492dded9b0d6b4.fontdata"
 
 [deps]
 
-source_file="res://ThatNogoFontCasual.ttf"
-dest_files=["res://.godot/imported/ThatNogoFontCasual.ttf-0ba5a8c16174310480ab08ed0fb54c74.fontdata"]
+source_file="res://Assets/Fonts/ThatNogoFontCasual.ttf"
+dest_files=["res://.godot/imported/ThatNogoFontCasual.ttf-f6c30c387355ec1f3c492dded9b0d6b4.fontdata"]
 
 [params]
 
