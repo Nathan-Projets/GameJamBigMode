@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://blvmrf3vkl21a"]
 
 [ext_resource type="FontFile" uid="uid://b1kadk56n7ecx" path="res://ThatNogoFontCasual.ttf" id="1"]
-[ext_resource type="Texture2D" uid="uid://drfooj6kx14xu" path="res://main_screen.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://drfooj6kx14xu" path="res://Assets/Sprites/main_screen.png" id="2"]
 
 [sub_resource type="FontFile" id="1"]
 fallbacks = Array[Font]([ExtResource("1")])
