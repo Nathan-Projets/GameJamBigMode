@@ -9,3 +9,4 @@
 script = ExtResource("1_sp2dw")
 description = "Yes"
 consequences = Array[Resource("res://Resources/Consequences/Consequence.gd")]([ExtResource("1_irisf"), ExtResource("2_1g0hj"), ExtResource("3_baob2")])
+type = 0

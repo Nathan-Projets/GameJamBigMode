@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 signal citizen_arrived_parlor(Quest)
+signal citizen_dead(Node)
 
 enum STATE {
 	WAIT,
@@ -17,7 +18,9 @@ enum STATE {
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var direction: int = 1
+var target_wait: float = 0.0
 var target_freely: Vector3 = Vector3.ZERO
+var processed: bool = false
 
 # private
 @onready var faction: Faction = null
@@ -31,7 +34,7 @@ func _physics_process(delta):
 	
 	match state:
 		STATE.WAIT:
-			pass
+			switch_waiting_place(delta)
 		STATE.WALK_TO_PARLOR:
 			move(delta)
 		STATE.WALK_TO_DOOR:
@@ -41,8 +44,9 @@ func _physics_process(delta):
 		STATE.REVOLT:
 			move_freely(delta)
 		STATE.DEAD:
-			queue_free()
-			get_parent().queue_free()
+			emit_signal("citizen_dead", self)
+			#queue_free()
+			#get_parent().queue_free()
 
 func move_freely(_delta):
 	var dir = (target_freely - global_transform.origin).normalized()
@@ -57,6 +61,10 @@ func move_freely(_delta):
 		velocity.z = dir.z * speed_move
 	
 	move_and_slide()
+
+func switch_waiting_place(delta: float):
+	if (target.get_progress_ratio() < target_wait):
+		target.set_progress(target.get_progress() + speed_move * delta * direction)
 
 func move(delta: float):
 	target.set_progress(target.get_progress() + speed_move * delta * direction)
@@ -85,6 +93,7 @@ func wait():
 
 func go_to_parlor():
 	state = STATE.WALK_TO_PARLOR
+	processed = true
 
 func kick_out():
 	toggle_direction()
