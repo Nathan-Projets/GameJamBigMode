@@ -1,11 +1,14 @@
 extends Node3D
 
 @onready var pivot_camera = $Head
+@onready var animation_player = $AnimationPlayer
+
 
 var sens: float = 0.2
 var locked: bool = false
 
 func _ready():
+	Messenger.PLAY_NOD_ANIM.connect(play_nod_animation)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _input(event):
@@ -26,3 +29,9 @@ func lock():
 
 func unlock():
 	locked = false
+	
+func play_nod_animation(yesOrNo):
+	if yesOrNo == "yes":
+		animation_player.play("Yes_nod")
+	else:
+		animation_player.play("No_nod")
