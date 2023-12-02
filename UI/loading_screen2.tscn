@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://dxaeotav8vtfv"]
 
-[ext_resource type="Texture2D" uid="uid://dmkbadm6whx2i" path="res://Assets/Sprites/forest.png" id="1"]
-[ext_resource type="Texture2D" uid="uid://d0u2nwfno3c86" path="res://Assets/Sprites/enchanter.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://mc2dv8knumpt" path="res://Assets/Sprites/orb.png" id="3"]
-[ext_resource type="FontFile" uid="uid://b1kadk56n7ecx" path="res://ThatNogoFontCasual.ttf" id="4"]
+[ext_resource type="Texture2D" uid="uid://bk273s4j0r30u" path="res://Assets/Sprites/forest.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dalofbf8wnp8j" path="res://Assets/Sprites/enchanter.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cyxrp5ejsn6he" path="res://Assets/Sprites/orb.png" id="3"]
+[ext_resource type="FontFile" uid="uid://dkgeenlq51syh" path="res://Assets/Fonts/ThatNogoFontCasual.ttf" id="4"]
 
 [sub_resource type="Shader" id="1"]
 code = "shader_type canvas_item;

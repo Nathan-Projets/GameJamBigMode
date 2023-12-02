@@ -1,6 +1,7 @@
 extends Path3D
 
 signal citizen_arrived_parlor
+signal citizen_exited
 
 var citizen_component: PackedScene = preload("res://Prefabs/citizen.tscn")
 
@@ -52,6 +53,7 @@ func spawn_citizen():
 	citizen.target = path_follow
 	citizen.target_wait = 0.1 + 0.1 * (number_of_citizens - citizens.size())
 	citizen.citizen_arrived_parlor.connect(_on_citizen_citizen_arrived_parlor)
+	citizen.citizen_exited.connect(_on_citizen_exited)
 	citizen.citizen_dead.connect(_on_citizen_dead)
 	path_follow.add_child(citizen)
 	citizens.append(citizen)
@@ -81,6 +83,9 @@ func get_faction_quests(faction: Faction) -> Quests:
 
 func _on_citizen_citizen_arrived_parlor(citizen_quest: Quest):
 	emit_signal("citizen_arrived_parlor", citizen_quest)
+
+func _on_citizen_exited():
+	emit_signal("citizen_exited")
 
 func _on_citizen_dead(citizen: Node):
 	citizen.get_parent().queue_free()

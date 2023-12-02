@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 signal citizen_arrived_parlor(Quest)
+signal citizen_exited
 signal citizen_dead(Node)
 
 enum STATE {
@@ -82,6 +83,7 @@ func move(delta: float):
 		emit_signal("citizen_arrived_parlor", problem)
 	if (target.get_progress_ratio() == 0 && state == STATE.WALK_TO_DOOR):
 		state = STATE.DEAD
+		emit_signal("citizen_exited")		
 
 func revolt():
 	state = STATE.REVOLT

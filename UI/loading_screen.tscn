@@ -1,9 +1,9 @@
 [gd_scene load_steps=11 format=3 uid="uid://vb4cryefmeil"]
 
-[ext_resource type="Texture2D" uid="uid://yckijp0n6sp6" path="res://Assets/Sprites/fire.png" id="1"]
-[ext_resource type="Texture2D" uid="uid://cbwgd64037u2f" path="res://Assets/Sprites/plague_doc.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://c8jitwhscrh6d" path="res://Assets/Sprites/burning_village.png" id="3"]
-[ext_resource type="FontFile" uid="uid://b1kadk56n7ecx" path="res://ThatNogoFontCasual.ttf" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/fire.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://c7wvgvei1bjrc" path="res://Assets/Sprites/plague_doc.png" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/burning_village.png" id="3"]
+[ext_resource type="FontFile" uid="uid://dkgeenlq51syh" path="res://Assets/Fonts/ThatNogoFontCasual.ttf" id="4"]
 
 [sub_resource type="Animation" id="1"]
 length = 0.001

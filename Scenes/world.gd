@@ -32,14 +32,18 @@ func _on_citizen_citizen_arrived_parlor(citizen_quest: Quest):
 func _on_hud_quests_choice_decided(choice: Choice):
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	hud_quests.hide()
-	if choice.type == choice.CHOICE.YES:
-		Messenger.PLAY_NOD_ANIM.emit("yes")
-	elif choice.type == choice.CHOICE.NO:
-		Messenger.PLAY_NOD_ANIM.emit("no")
+	match choice.type:
+		choice.CHOICE.YES:
+			Messenger.PLAY_NOD_ANIM.emit("yes")
+		choice.CHOICE.NO:
+			Messenger.PLAY_NOD_ANIM.emit("no")
+		choice.CHOICE.OTHER:
+			pass
 	choice._handle(spawner.get_actual_citizen())
 	hud_indicators.update_hud()
 	handle_aftermath()
 	spawner.get_actual_citizen().kick_out()
+	player.unlock()
 
 func handle_aftermath():
 	for faction in factions.factions:
@@ -47,3 +51,6 @@ func handle_aftermath():
 
 func initialize_quests_resources():
 	quest_generator.init()
+
+
+

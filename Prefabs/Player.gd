@@ -4,7 +4,7 @@ extends Node3D
 @onready var animation_player = $AnimationPlayer
 
 var sens: float = 0.2
-var locked: bool = false
+@export var locked: bool = false
 
 func _ready():
 	Messenger.PLAY_NOD_ANIM.connect(play_nod_animation)
@@ -31,6 +31,8 @@ func unlock():
 	
 func play_nod_animation(yesOrNo):
 	if yesOrNo == "yes":
-		animation_player.play("Yes_nod")
+		if !animation_player.is_playing():
+			animation_player.play("Yes_nod")
 	else:
-		animation_player.play("No_nod")
+		if !animation_player.is_playing():
+			animation_player.play("No_nod_2")
