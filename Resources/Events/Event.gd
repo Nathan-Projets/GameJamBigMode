@@ -2,17 +2,16 @@ extends Resource
 
 class_name Event
 
-signal start_event(String)
-
 @export_group("Properties")
 @export var uid: String
 @export var conditions: Array[Condition] = []
 
-func _check_and_handle():
+func _check_and_handle(faction: Faction):
 	for condition in conditions:
 		if (!condition._fulfilled()):
 			return
-	_handle()
+	
+	_handle(faction)
 
-func _handle():
-	emit_signal("start_event", uid)
+func _handle(faction: Faction):
+	Messenger[str("EVENT_", uid.to_upper())].emit(self, faction)

@@ -1,9 +1,6 @@
 extends Node
 
-@export var indicators: Indicators
-@export var quests_categories: Array[Quests]
-
-func init():
+func init(indicators: Indicators, quests_categories: Array[Quests]):
 	print("Data loaded, now time to create quests...")
 	var requests_dict = GlobalVariable.data_dict
 	for request in requests_dict:
@@ -45,6 +42,5 @@ func init():
 		for quests_category in quests_categories:
 			if request.faction == quests_category.faction.name:
 				quests_category.quests.append(quest)
-				#print("Implemented quest from faction : ", request.faction)
 	
 	print("Creation finished.")	

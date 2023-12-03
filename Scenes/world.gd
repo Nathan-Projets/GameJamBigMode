@@ -4,7 +4,6 @@ extends Node3D
 @export var indicators: Indicators
 
 @onready var animation_player = $AnimationPlayer
-@onready var quest_generator = $quest_generator
 
 @onready var hud_quests = $HUD_Quests
 @onready var hud_indicators = $HUD_Indicators
@@ -13,15 +12,8 @@ extends Node3D
 @onready var player = $Player
 
 func _ready():
-	Messenger.DATA_LOADED.connect(initialize_quests_resources)
 	GlobalVariable.init()
 	hud_indicators.init_hud(indicators)
-	for faction in factions.factions:
-		for event in faction.events:
-			event.start_event.connect(_handle_event)
-
-func _handle_event(event: String):
-	animation_player.play(event)
 
 func _on_citizen_citizen_arrived_parlor(citizen_quest: Quest):
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -40,17 +32,12 @@ func _on_hud_quests_choice_decided(choice: Choice):
 		choice.CHOICE.OTHER:
 			pass
 	choice._handle(spawner.get_actual_citizen())
-	hud_indicators.update_hud()
 	handle_aftermath()
+	hud_indicators.update_hud()
 	spawner.get_actual_citizen().kick_out()
 	player.unlock()
+	Messenger.REQUEST_RESOLVED.emit()
 
 func handle_aftermath():
 	for faction in factions.factions:
 		faction._manage()
-
-func initialize_quests_resources():
-	quest_generator.init()
-
-
-
