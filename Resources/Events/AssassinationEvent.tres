@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Event" load_steps=3 format=3 uid="uid://pv8gextokfuc"]
+
+[ext_resource type="Script" path="res://Resources/Events/Event.gd" id="1_ofq1v"]
+[ext_resource type="Resource" uid="uid://td5dbn8d8mly" path="res://Resources/Conditions/DarkGuildTrust.tres" id="1_pn5rb"]
+
+[resource]
+script = ExtResource("1_ofq1v")
+uid = "assassination"
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_pn5rb")])

@@ -6,10 +6,14 @@ extends Node
 @onready var protections_in_cooldown: Array[Protection] = []
 
 func _ready():
-	Messenger.EVENT_REVOLT.connect(revolt_handler)
-	Messenger.EVENT_ASSASSINATION.connect(assassin_handler)
 	Messenger.PROTECTION_USED.connect(add_protection_queue)
 	Messenger.REQUEST_RESOLVED.connect(update_protections_cooldown)
+	
+	Messenger.EVENT_REVOLT.connect(revolt_handler)
+	Messenger.EVENT_ASSASSINATION.connect(assassin_handler)
+	Messenger.EVENT_BANKRUPT.connect(bankrupt_handler)
+	Messenger.EVENT_MAGES_PUPPET.connect(puppet_handler)
+	Messenger.EVENT_ARMY_COUP.connect(coup_handler)
 
 func update_protections_cooldown():
 	for protection in protections_in_cooldown:
@@ -27,7 +31,6 @@ func check_protection(event: Event, emitter: Faction):
 	return false
 
 func revolt_handler(event: Event, emitter: Faction):
-	# check protection
 	var protection_used = check_protection(event, emitter)
 	if protection_used:
 		print("REVOLT SHOULD HAVE HAPPENNED BUT ALAS, A FACTION PROTECTED YOU...")
@@ -43,5 +46,32 @@ func assassin_handler(event: Event, emitter: Faction):
 	print("ASSASSINATED")
 	start(event)
 
+func bankrupt_handler(event: Event, emitter: Faction):
+	var protection_used = check_protection(event, emitter)
+	if protection_used:
+		print("NO MONEY ?? IT SHOULD HAVE BEEN THE END BUT A KIND FACTION GAVE YOU SOME CHANGE..")
+		return
+	print("BANKRUPT")
+	start(event)
+
+func puppet_handler(event: Event, emitter: Faction):
+	var protection_used = check_protection(event, emitter)
+	if protection_used:
+		print("ANGRY MAGES ALMOST TRANSFORMED YOU INTO THEIR PUPPET, YOU WERE SAVED...")
+		return
+	print("MAGE PUPPET")
+	start(event)
+
+func coup_handler(event: Event, emitter: Faction):
+	var protection_used = check_protection(event, emitter)
+	if protection_used:
+		print("THE ARMY LED A COUP AGAINST YOU, FORTUNATELY THEY HAVE BEEN REPELLED...")
+		return
+	print("ARMY COUP")
+	start(event)
+
 func start(event: Event):
-	events.play(event.uid)
+	if events.has_animation(event.uid):
+		events.play(event.uid)
+	else:
+		print("Event ", event.uid, " started. Must implement this animation so something happens.")

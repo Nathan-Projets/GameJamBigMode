@@ -8,6 +8,7 @@ enum INDICATOR {
 }
 
 @export_group("Properties")
+@export var uid: String
 @export var name: String
 @export var type: INDICATOR
 @export var value: float

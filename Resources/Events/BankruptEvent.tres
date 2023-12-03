@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Event" load_steps=3 format=3 uid="uid://kpe7l30n6n6p"]
+
+[ext_resource type="Script" path="res://Resources/Events/Event.gd" id="1_6xev0"]
+[ext_resource type="Resource" uid="uid://lv1slw7usrja" path="res://Resources/Conditions/BankruptCondition.tres" id="1_hgngc"]
+
+[resource]
+script = ExtResource("1_6xev0")
+uid = "bankrupt"
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_hgngc")])

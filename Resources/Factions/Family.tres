@@ -6,3 +6,4 @@
 script = ExtResource("1_eubrv")
 name = "Family"
 events = Array[Resource("res://Resources/Events/Event.gd")]([])
+protections = Array[Resource("res://Resources/Protections/Protection.gd")]([])

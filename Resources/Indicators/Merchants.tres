@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_l8am7")
+uid = "Merchants"
 name = "Merchants"
 type = 0
 value = 50.0

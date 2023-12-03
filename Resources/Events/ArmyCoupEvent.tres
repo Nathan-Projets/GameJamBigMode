@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Event" load_steps=3 format=3 uid="uid://bd6qf80mv1ehv"]
+
+[ext_resource type="Script" path="res://Resources/Events/Event.gd" id="1_02wpf"]
+[ext_resource type="Resource" uid="uid://d37pkxfk4isn4" path="res://Resources/Conditions/ArmyTrustCondition.tres" id="1_vnqh4"]
+
+[resource]
+script = ExtResource("1_02wpf")
+uid = "army_coup"
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_vnqh4")])

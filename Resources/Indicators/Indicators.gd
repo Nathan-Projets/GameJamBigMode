@@ -7,6 +7,6 @@ class_name Indicators
 
 func get_indicator(indicator_name: String) -> Indicator:
 	for indicator in indicators:
-		if indicator.name.to_lower() == indicator_name.to_lower():
+		if indicator.uid.to_lower() == indicator_name.to_lower():
 			return indicator
 	return null

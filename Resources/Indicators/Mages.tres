@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_xb2gp")
+uid = "MagesNumber"
 name = "MagesNumber"
 type = 0
 value = 100.0

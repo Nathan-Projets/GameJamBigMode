@@ -6,3 +6,4 @@
 script = ExtResource("1_20umh")
 name = "Church"
 events = Array[Resource("res://Resources/Events/Event.gd")]([])
+protections = Array[Resource("res://Resources/Protections/Protection.gd")]([])

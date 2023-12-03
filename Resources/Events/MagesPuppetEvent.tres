@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Event" load_steps=3 format=3 uid="uid://bn3yvfmt02v46"]
+
+[ext_resource type="Script" path="res://Resources/Events/Event.gd" id="1_c7cnw"]
+[ext_resource type="Resource" uid="uid://dawd0c63vs0hy" path="res://Resources/Conditions/MageGuildTrustCondition.tres" id="1_vov6d"]
+
+[resource]
+script = ExtResource("1_c7cnw")
+uid = "mages_puppet"
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_vov6d")])

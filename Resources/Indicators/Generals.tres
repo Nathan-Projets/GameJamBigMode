@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_ag18j")
+uid = "ArmyNumber"
 name = "ArmyNumber"
 type = 0
 value = 15.0

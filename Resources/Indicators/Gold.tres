@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_83dvj")
+uid = "Money"
 name = "Money"
 type = 0
 value = 200.0

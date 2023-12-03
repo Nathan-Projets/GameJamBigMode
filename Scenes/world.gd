@@ -33,7 +33,6 @@ func _on_hud_quests_choice_decided(choice: Choice):
 			pass
 	choice._handle(spawner.get_actual_citizen())
 	handle_aftermath()
-	hud_indicators.update_hud()
 	spawner.get_actual_citizen().kick_out()
 	player.unlock()
 	Messenger.REQUEST_RESOLVED.emit()

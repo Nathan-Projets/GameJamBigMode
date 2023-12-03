@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_riuwu")
+uid = "Family"
 name = "Family"
 type = 0
 value = 1.0

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Condition" load_steps=3 format=3 uid="uid://lv1slw7usrja"]
+
+[ext_resource type="Script" path="res://Resources/Conditions/Condition.gd" id="1_bgff8"]
+[ext_resource type="Resource" uid="uid://bkwskhlu0l7wu" path="res://Resources/Indicators/Gold.tres" id="1_ilt1l"]
+
+[resource]
+script = ExtResource("1_bgff8")
+indicator = ExtResource("1_ilt1l")
+type = 1
+threshold = 0.0
