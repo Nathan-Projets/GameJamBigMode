@@ -90,4 +90,4 @@ root_node = NodePath("../Head/Camera3D")
 libraries = {
 "": SubResource("AnimationLibrary_y0ngs")
 }
-blend_times = [&"No_nod", &"Yes_nod", 0.1, &"No_nod", &"No_nod", 0.1]
+blend_times = [&"No_nod", &"No_nod", 0.1, &"No_nod", &"Yes_nod", 0.1]

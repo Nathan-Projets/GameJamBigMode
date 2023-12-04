@@ -1,7 +1,7 @@
 [gd_scene load_steps=30 format=3 uid="uid://c1wr22deebqf3"]
 
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
-[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/Player.tscn" id="2_0ikhw"]
+[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="2_0ikhw"]
 [ext_resource type="Resource" uid="uid://cp3sy0orkcvi2" path="res://Resources/Indicators/Indicators.tres" id="3_7kwhe"]
 [ext_resource type="PackedScene" uid="uid://dopk7o775cgg2" path="res://Prefabs/guard.tscn" id="3_taxbf"]
 [ext_resource type="PackedScene" uid="uid://bkxx47a06wt1o" path="res://Prefabs/throne_room.tscn" id="3_tvloa"]
@@ -131,8 +131,7 @@ indicators = ExtResource("3_7kwhe")
 transform = Transform3D(-0.0523359, 0, -0.99863, 0, 1, 0, 0.99863, 0, -0.0523359, 0, 0, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights"]
-transform = Transform3D(0.991504, 0, 0.130076, 0, 1, 0, -0.130076, 0, 0.991504, 236.111, 0, -15.0195)
-visible = false
+transform = Transform3D(0.991504, 0, 0.130076, 0, 1, 0, -0.130076, 0, 0.991504, 739.994, 530.895, 464.057)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Lights"]
 environment = SubResource("Environment_7tcmt")
@@ -142,7 +141,6 @@ transform = Transform3D(0.0503959, -0.730874, 0.680649, 0.023935, 0.682204, 0.73
 light_energy = 100.0
 light_volumetric_fog_energy = 2.195
 light_size = 0.31
-shadow_enabled = true
 shadow_bias = 10.0
 spot_range = 4096.0
 spot_angle = 27.41
@@ -169,7 +167,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
 transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, 0, 2.53518e-06, 0, -1, 0, 0, 0)
 
 [node name="AnimationPlayer" parent="Player" index="2"]
-blend_times = [&"No_nod", &"Yes_nod", 0.1, &"No_nod", &"No_nod", 0.1]
+blend_times = [&"No_nod", &"No_nod", 0.1, &"No_nod", &"Yes_nod", 0.1]
 
 [node name="Player" parent="Player" instance=ExtResource("2_0ikhw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
@@ -178,7 +176,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
 transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, 0, 2.53518e-06, 0, -1, 0, 0, 0)
 
 [node name="AnimationPlayer" parent="Player/Player" index="2"]
-blend_times = [&"No_nod", &"Yes_nod", 0.1, &"No_nod", &"No_nod", 0.1]
+blend_times = [&"No_nod", &"No_nod", 0.1, &"No_nod", &"Yes_nod", 0.1]
 
 [node name="Guards" type="Node3D" parent="."]
 

@@ -20,3 +20,6 @@ func _set_indicator(amount: float):
 		emit_changed()
 	elif type == INDICATOR.NUMBER:
 		value = clamp(value + amount, 0, INF)
+		emit_changed()
+	
+	Messenger.INDICATOR_CHANGED.emit()
