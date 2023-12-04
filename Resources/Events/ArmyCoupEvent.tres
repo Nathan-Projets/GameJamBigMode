@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("1_02wpf")
 uid = "army_coup"
+description = "You betrayed your country, your army don't trust you anymore..."
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_vnqh4")])

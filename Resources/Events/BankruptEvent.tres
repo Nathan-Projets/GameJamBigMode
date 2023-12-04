@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("1_6xev0")
 uid = "bankrupt"
+description = "Money is the most important thing in this kingdom, and you don't have it, no money, no victory..."
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_hgngc")])

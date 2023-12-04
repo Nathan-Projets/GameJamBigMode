@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://c1wr22deebqf3"]
+[gd_scene load_steps=35 format=3 uid="uid://c1wr22deebqf3"]
 
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
 [ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="2_0ikhw"]
@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://i45odjcvake8" path="res://Prefabs/quest_generator.tscn" id="19_pjgsi"]
 [ext_resource type="Script" path="res://Scenes/QuestManager.gd" id="20_c01qf"]
 [ext_resource type="Script" path="res://Scenes/EventManager.gd" id="21_0i4cl"]
+[ext_resource type="PackedScene" uid="uid://bk1opqi2075sh" path="res://Prefabs/assassin.tscn" id="22_v2ave"]
 
 [sub_resource type="Gradient" id="Gradient_kfge6"]
 offsets = PackedFloat32Array(0, 0.226721, 0.744939, 1)
@@ -116,9 +117,70 @@ tracks/1/keys = {
 "values": [true]
 }
 
+[sub_resource type="Animation" id="Animation_kkm41"]
+resource_name = "army_coup"
+
+[sub_resource type="Animation" id="Animation_ey0tb"]
+resource_name = "assassination"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Assassin:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "animation"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player/AnimationPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": PackedStringArray("look_top_left"),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "animation"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Assassin/AnimationPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": PackedStringArray("Assassin"),
+"times": PackedFloat32Array(1)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HUD_GameOver:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2.6),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_kek14"]
+resource_name = "bankrupt"
+
+[sub_resource type="Animation" id="Animation_l5s4q"]
+resource_name = "mages_puppet"
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dujw4"]
 _data = {
 "RESET": SubResource("Animation_rqhfh"),
+"army_coup": SubResource("Animation_kkm41"),
+"assassination": SubResource("Animation_ey0tb"),
+"bankrupt": SubResource("Animation_kek14"),
+"mages_puppet": SubResource("Animation_l5s4q"),
 "revolt": SubResource("Animation_nkxas")
 }
 
@@ -162,21 +224,6 @@ mesh = SubResource("BoxMesh_mnjxn")
 
 [node name="Player" parent="." instance=ExtResource("2_0ikhw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
-
-[node name="Camera3D" parent="Player/Head" index="0"]
-transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, 0, 2.53518e-06, 0, -1, 0, 0, 0)
-
-[node name="AnimationPlayer" parent="Player" index="2"]
-blend_times = [&"No_nod", &"No_nod", 0.1, &"No_nod", &"Yes_nod", 0.1]
-
-[node name="Player" parent="Player" instance=ExtResource("2_0ikhw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
-
-[node name="Camera3D" parent="Player/Player/Head" index="0"]
-transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, 0, 2.53518e-06, 0, -1, 0, 0, 0)
-
-[node name="AnimationPlayer" parent="Player/Player" index="2"]
-blend_times = [&"No_nod", &"No_nod", 0.1, &"No_nod", &"Yes_nod", 0.1]
 
 [node name="Guards" type="Node3D" parent="."]
 
@@ -229,8 +276,20 @@ libraries = {
 "": SubResource("AnimationLibrary_dujw4")
 }
 
+[node name="Assassin" parent="." instance=ExtResource("22_v2ave")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.52064, 2.58951, -26.6205)
+
+[node name="Hand" parent="Assassin/Visuals" index="2"]
+transform = Transform3D(0.3, 0, 0, 0, 0.0148589, -0.299632, 0, 0.299632, 0.0148589, 0.742502, 0.977552, 0.306828)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
 [connection signal="citizen_arrived_parlor" from="Spawner" to="." method="_on_citizen_citizen_arrived_parlor"]
 [connection signal="choice_decided" from="HUD_Quests" to="." method="_on_hud_quests_choice_decided"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 
 [editable path="Player"]
-[editable path="Player/Player"]
+[editable path="Assassin"]

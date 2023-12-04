@@ -33,9 +33,9 @@ func check_protection(event: Event, emitter: Faction):
 func revolt_handler(event: Event, emitter: Faction):
 	var protection_used = check_protection(event, emitter)
 	if protection_used:
-		print("REVOLT SHOULD HAVE HAPPENNED BUT ALAS, A FACTION PROTECTED YOU...")
+		print("REVOLT SHOULD HAVE HAPPENED BUT ALAS, A FACTION PROTECTED YOU...")
 		return
-	print("REVOLT")
+	Messenger.GAME_OVER.emit(event.description)
 	start(event)
 
 func assassin_handler(event: Event, emitter: Faction):
@@ -43,7 +43,7 @@ func assassin_handler(event: Event, emitter: Faction):
 	if protection_used:
 		print("ASSASSINS HAVE BEEN KILLED, YOU ARE A LUCKY ONE AREN'T YOU ??")
 		return
-	print("ASSASSINATED")
+	Messenger.GAME_OVER.emit(event.description)
 	start(event)
 
 func bankrupt_handler(event: Event, emitter: Faction):
@@ -51,7 +51,7 @@ func bankrupt_handler(event: Event, emitter: Faction):
 	if protection_used:
 		print("NO MONEY ?? IT SHOULD HAVE BEEN THE END BUT A KIND FACTION GAVE YOU SOME CHANGE..")
 		return
-	print("BANKRUPT")
+	Messenger.GAME_OVER.emit(event.description)
 	start(event)
 
 func puppet_handler(event: Event, emitter: Faction):
@@ -59,7 +59,7 @@ func puppet_handler(event: Event, emitter: Faction):
 	if protection_used:
 		print("ANGRY MAGES ALMOST TRANSFORMED YOU INTO THEIR PUPPET, YOU WERE SAVED...")
 		return
-	print("MAGE PUPPET")
+	Messenger.GAME_OVER.emit(event.description)
 	start(event)
 
 func coup_handler(event: Event, emitter: Faction):
@@ -67,7 +67,7 @@ func coup_handler(event: Event, emitter: Faction):
 	if protection_used:
 		print("THE ARMY LED A COUP AGAINST YOU, FORTUNATELY THEY HAVE BEEN REPELLED...")
 		return
-	print("ARMY COUP")
+	Messenger.GAME_OVER.emit(event.description)
 	start(event)
 
 func start(event: Event):

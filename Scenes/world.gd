@@ -40,3 +40,12 @@ func _on_hud_quests_choice_decided(choice: Choice):
 func handle_aftermath():
 	for faction in factions.factions:
 		faction._manage()
+
+
+func _on_timer_timeout():
+	var event = load("res://Resources/Events/AssassinationEvent.tres")
+	var faction = load("res://Resources/Factions/DarkGuild.tres")
+	$HUD_Indicators.hide()
+	$HUD_Quests.hide()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Messenger.EVENT_ASSASSINATION.emit(event, faction)

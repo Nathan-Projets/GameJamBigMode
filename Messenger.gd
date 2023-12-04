@@ -14,3 +14,5 @@ signal EVENT_ARMY_COUP(event, faction_emitter)
 signal PROTECTION_USED(protection)
 
 signal INDICATOR_CHANGED
+
+signal GAME_OVER(reason)

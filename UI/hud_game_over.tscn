@@ -1,4 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://bb1opfh3sgv2"]
+[gd_scene load_steps=4 format=3 uid="uid://bb1opfh3sgv2"]
+
+[ext_resource type="Script" path="res://UI/hud_game_over.gd" id="1_kfe5f"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8ljaj"]
 font_size = 18
@@ -7,6 +9,7 @@ font_size = 18
 font_size = 32
 
 [node name="HUD_GameOver" type="CanvasLayer"]
+script = ExtResource("1_kfe5f")
 
 [node name="Label" type="Label" parent="."]
 anchors_preset = 8

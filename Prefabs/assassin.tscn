@@ -1,0 +1,144 @@
+[gd_scene load_steps=10 format=3 uid="uid://bk1opqi2075sh"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_f3r4y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_555o7"]
+albedo_color = Color(0.196078, 0.196078, 0.196078, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_qbwlc"]
+material = SubResource("StandardMaterial3D_555o7")
+inner_radius = 0.016
+outer_radius = 0.527
+
+[sub_resource type="SphereMesh" id="SphereMesh_tisv5"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qnmuq"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wdbsv"]
+top_radius = 0.0
+bottom_radius = 0.1
+height = 0.4
+
+[sub_resource type="Animation" id="Animation_iic08"]
+resource_name = "Assassin"
+length = 1.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Hand2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.638557, 1.05138, 0.487861), Vector3(-0.512101, 1.05138, 0.851654)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/Hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.2, 0.4, 0.6, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1.64066, 0, 0), Vector3(1.52125, 0, 0), Vector3(1.52125, 0.301279, 0), Vector3(1.43558, 3.03235, 2.7324), Vector3(1.28683, 2.87823, 3.04664)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/Hand:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2, 0.4, 0.6, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.742502, 0.977552, 0.306828), Vector3(0.742502, 1.34844, 0.306828), Vector3(0.742502, 1.34844, -0.378592), Vector3(0.742502, 1.34844, 0.0633536), Vector3(0.819509, 1.15986, 1.47891)]
+}
+
+[sub_resource type="Animation" id="Animation_obv6t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Hand2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.638557, 1.05138, 0.487861)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals/Hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.52125, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/Hand:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.742502, 0.977552, 0.306828)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iv2xh"]
+_data = {
+"Assassin": SubResource("Animation_iic08"),
+"RESET": SubResource("Animation_obv6t")
+}
+
+[node name="Assassin" type="Node3D"]
+
+[node name="Visuals" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CapsuleMesh_f3r4y")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43275, 0)
+mesh = SubResource("TorusMesh_qbwlc")
+
+[node name="Hand" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(0.3, 0, 0, 0, 0.0148589, -0.299632, 0, 0.299632, 0.0148589, 0.742502, 0.977552, 0.306828)
+mesh = SubResource("SphereMesh_tisv5")
+
+[node name="Weapon" type="Node3D" parent="Visuals/Hand"]
+transform = Transform3D(2.307, 0, 0, 0, 4.613, 0, 0, 0, 2.307, 0, 0.549205, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals/Hand/Weapon"]
+mesh = SubResource("CylinderMesh_qnmuq")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Visuals/Hand/Weapon"]
+transform = Transform3D(1, 0, 0, 0, 0.999991, 0.00432847, 0, -0.00432847, 0.999991, 0, 0.265943, 0)
+mesh = SubResource("CylinderMesh_wdbsv")
+
+[node name="Hand2" type="MeshInstance3D" parent="Visuals"]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -0.638557, 1.05138, 0.487861)
+mesh = SubResource("SphereMesh_tisv5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_iv2xh")
+}
