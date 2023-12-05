@@ -20,10 +20,6 @@ config/icon="res://icon.svg"
 Messenger="*res://Messenger.gd"
 GlobalVariable="*res://XMLParser.gd"
 
-[display]
-
-window/size/mode=3
-
 [layer_names]
 
 3d_physics/layer_1="player"

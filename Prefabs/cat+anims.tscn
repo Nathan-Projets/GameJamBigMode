@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://cv6oc02lrha4k"]
+
+[ext_resource type="PackedScene" uid="uid://crh6kc3xt4xne" path="res://Assets/Meshes/cat+anims.glb" id="1_dhaxb"]
+
+[node name="cat+anims" instance=ExtResource("1_dhaxb")]

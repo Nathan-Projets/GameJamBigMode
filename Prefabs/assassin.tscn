@@ -1,4 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://bk1opqi2075sh"]
+[gd_scene load_steps=14 format=3 uid="uid://bk1opqi2075sh"]
+
+[ext_resource type="Script" path="res://Prefabs/assassin.gd" id="1_5jb71"]
+[ext_resource type="PackedScene" uid="uid://crh6kc3xt4xne" path="res://Assets/Meshes/cat+anims.glb" id="1_66vl0"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_f3r4y"]
 
@@ -24,10 +27,10 @@ height = 0.4
 
 [sub_resource type="Animation" id="Animation_iic08"]
 resource_name = "Assassin"
-length = 1.4
+length = 2.4
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = true
+tracks/0/enabled = false
 tracks/0/path = NodePath("Visuals/Hand2:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -39,7 +42,7 @@ tracks/0/keys = {
 }
 tracks/1/type = "value"
 tracks/1/imported = false
-tracks/1/enabled = true
+tracks/1/enabled = false
 tracks/1/path = NodePath("Visuals/Hand:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
@@ -51,7 +54,7 @@ tracks/1/keys = {
 }
 tracks/2/type = "value"
 tracks/2/imported = false
-tracks/2/enabled = true
+tracks/2/enabled = false
 tracks/2/path = NodePath("Visuals/Hand:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
@@ -60,6 +63,16 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0.742502, 0.977552, 0.306828), Vector3(0.742502, 1.34844, 0.306828), Vector3(0.742502, 1.34844, -0.378592), Vector3(0.742502, 1.34844, 0.0633536), Vector3(0.819509, 1.15986, 1.47891)]
+}
+tracks/3/type = "animation"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("cat+anims/AnimationPlayer")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"clips": PackedStringArray("stab"),
+"times": PackedFloat32Array(0)
 }
 
 [sub_resource type="Animation" id="Animation_obv6t"]
@@ -101,15 +114,49 @@ tracks/2/keys = {
 "values": [Vector3(0.742502, 0.977552, 0.306828)]
 }
 
+[sub_resource type="Animation" id="Animation_oriqw"]
+resource_name = "idle"
+length = 10.0
+loop_mode = 1
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cat+anims/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("idle"),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_u5bv4"]
+resource_name = "cheering"
+length = 2.95
+loop_mode = 1
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cat+anims/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("cheering"),
+"times": PackedFloat32Array(0)
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_iv2xh"]
 _data = {
 "Assassin": SubResource("Animation_iic08"),
-"RESET": SubResource("Animation_obv6t")
+"RESET": SubResource("Animation_obv6t"),
+"cheering": SubResource("Animation_u5bv4"),
+"idle": SubResource("Animation_oriqw")
 }
 
 [node name="Assassin" type="Node3D"]
+script = ExtResource("1_5jb71")
 
 [node name="Visuals" type="Node3D" parent="."]
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Visuals"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -121,7 +168,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43275, 0)
 mesh = SubResource("TorusMesh_qbwlc")
 
 [node name="Hand" type="MeshInstance3D" parent="Visuals"]
-transform = Transform3D(0.3, 0, 0, 0, 0.0148589, -0.299632, 0, 0.299632, 0.0148589, 0.742502, 0.977552, 0.306828)
+transform = Transform3D(0.3, 0, 0, 0, 0.0148578, -0.299632, 0, 0.299632, 0.0148578, 0.742502, 0.977552, 0.306828)
 mesh = SubResource("SphereMesh_tisv5")
 
 [node name="Weapon" type="Node3D" parent="Visuals/Hand"]
@@ -142,3 +189,69 @@ mesh = SubResource("SphereMesh_tisv5")
 libraries = {
 "": SubResource("AnimationLibrary_iv2xh")
 }
+
+[node name="cat+anims" parent="." instance=ExtResource("1_66vl0")]
+transform = Transform3D(0.155, 0, 0, 0, 0.155, 0, 0, 0, 0.155, 0, 0, 0)
+
+[node name="Skeleton3D" parent="cat+anims/Armature_walking_skin" index="0"]
+bones/0/position = Vector3(34.65, -49.035, -577.724)
+bones/0/rotation = Quaternion(0.674223, 0.34942, -0.277211, -0.588628)
+bones/1/position = Vector3(-3.88156e-06, 98.5477, 1.73971)
+bones/1/rotation = Quaternion(0.0332311, 0.00613361, 0.00799379, 0.999397)
+bones/2/position = Vector3(-9.6141e-07, 114.99, 2.92001e-06)
+bones/2/rotation = Quaternion(0.0493602, 0.0166636, -0.0128566, 0.998559)
+bones/3/position = Vector3(-2.03429e-06, 131.417, -1.84837e-06)
+bones/3/rotation = Quaternion(0.0492071, 0.0170425, -0.0129504, 0.998559)
+bones/4/position = Vector3(3.80696e-06, 147.845, -1.55942e-05)
+bones/4/rotation = Quaternion(0.0919939, 0.043536, 0.0172182, 0.994658)
+bones/5/position = Vector3(5.15524e-06, 89.5802, 12.6601)
+bones/5/rotation = Quaternion(-0.137128, 0.261849, -0.048273, 0.954097)
+bones/6/position = Vector3(-3.03239e-06, 148.256, 20.9526)
+bones/7/position = Vector3(58.6509, 112.435, 0.393687)
+bones/7/rotation = Quaternion(0.61011, 0.37044, -0.593271, 0.372249)
+bones/8/position = Vector3(-3.36391e-05, 137.113, -2.10976e-05)
+bones/8/rotation = Quaternion(0.120834, -0.186103, 0.139128, 0.965095)
+bones/9/position = Vector3(2.54191e-05, 154.776, -5.22125e-06)
+bones/9/rotation = Quaternion(-0.0158985, 0.00111194, 0.571117, 0.820714)
+bones/10/position = Vector3(4.97866e-05, 208.999, -3.39709e-05)
+bones/10/rotation = Quaternion(-0.136677, 0.0645855, 0.0864969, 0.984716)
+bones/11/position = Vector3(5.54417e-05, 22.2665, 7.6139e-05)
+bones/11/rotation = Quaternion(0.614766, -0.00430874, -0.0618261, 0.786271)
+bones/12/position = Vector3(3.24249e-05, 32.7332, -7.07992e-05)
+bones/12/rotation = Quaternion(0.787814, -0.132904, 0.0226657, 0.600976)
+bones/13/position = Vector3(15.5865, 44.5547, -3.11949)
+bones/13/rotation = Quaternion(0.430254, -0.138681, -0.077595, 0.88861)
+bones/14/position = Vector3(8.70169, 33.1505, -3.77112)
+bones/15/position = Vector3(-58.651, 112.443, 0.856319)
+bones/15/rotation = Quaternion(0.628374, -0.353844, 0.5865, 0.368725)
+bones/16/position = Vector3(-1.53452e-05, 137.113, 8.99925e-05)
+bones/16/rotation = Quaternion(0.0846917, 0.0267441, -0.4764, 0.874731)
+bones/17/position = Vector3(3.07482e-05, 154.7, 6.00954e-05)
+bones/17/rotation = Quaternion(-0.0215738, -0.00073484, -0.72828, 0.68494)
+bones/18/position = Vector3(2.2721e-05, 208.999, 7.00887e-05)
+bones/18/rotation = Quaternion(-0.116334, 0.117297, -0.0613314, 0.984351)
+bones/19/position = Vector3(5.80214e-05, 22.6224, -7.04813e-05)
+bones/19/rotation = Quaternion(0.0899346, -0.0034114, 0.00808578, 0.995909)
+bones/20/position = Vector3(1.52588e-05, 30.7582, 3.74019e-05)
+bones/20/rotation = Quaternion(0.0967184, 0.00543831, -0.121108, 0.987901)
+bones/21/position = Vector3(-11.6024, 45.1707, -5.13098)
+bones/21/rotation = Quaternion(0.0834872, 0.0319261, 0.112806, 0.989588)
+bones/22/position = Vector3(-0.635964, 30.0609, -7.42094)
+bones/23/rotation = Quaternion(0.130179, 0.175556, 0.942977, -0.251053)
+bones/24/position = Vector3(6.88443e-06, 290.108, 3.01542e-05)
+bones/24/rotation = Quaternion(-0.448323, 0.0189152, -0.00802697, 0.893635)
+bones/25/position = Vector3(-1.00827e-05, 220.807, 3.93941e-06)
+bones/25/rotation = Quaternion(0.652713, -0.130641, -0.113316, 0.737602)
+bones/26/position = Vector3(4.25413e-06, 231.123, 1.60581e-05)
+bones/26/rotation = Quaternion(0.228624, -0.113766, 0.0269118, 0.96647)
+bones/27/position = Vector3(-6.97374e-06, 102.726, -8.3447e-07)
+bones/28/rotation = Quaternion(-0.0580549, 0.106751, 0.984847, 0.123736)
+bones/29/position = Vector3(-9.13255e-07, 290.113, 7.22659e-06)
+bones/29/rotation = Quaternion(-0.490378, -0.0231629, -0.0264467, 0.870799)
+bones/30/position = Vector3(-2.60413e-06, 220.78, -1.2663e-05)
+bones/30/rotation = Quaternion(0.753314, 0.124095, 0.10629, 0.63704)
+bones/31/position = Vector3(-1.69326e-05, 230.654, -3.14828e-06)
+bones/31/rotation = Quaternion(0.229346, 0.114156, -0.0270395, 0.966249)
+bones/32/position = Vector3(-2.80144e-06, 102.342, 5.96033e-07)
+
+[editable path="cat+anims"]

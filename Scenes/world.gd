@@ -41,7 +41,6 @@ func handle_aftermath():
 	for faction in factions.factions:
 		faction._manage()
 
-
 func _on_timer_timeout():
 	var event = load("res://Resources/Events/AssassinationEvent.tres")
 	var faction = load("res://Resources/Factions/DarkGuild.tres")

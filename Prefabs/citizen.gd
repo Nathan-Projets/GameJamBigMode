@@ -14,11 +14,12 @@ enum STATE {
 	ANGRY
 }
 
-@export var speed_move: float = 60
+@export var speed_move: float = 30
 @export var state: STATE = STATE.WAIT
 @export var target: PathFollow3D
 
 @onready var animation_player = $AnimationPlayer
+@onready var cat_anims = $"cat+anims"
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 var direction: int = 1
@@ -29,6 +30,9 @@ var processed: bool = false
 # private
 @onready var faction: Faction = null
 @export var problem: Quest
+
+func _ready():
+	animation_player = cat_anims.get_node("AnimationPlayer")
 
 func _physics_process(delta):
 	if not is_on_floor():
@@ -41,16 +45,20 @@ func _physics_process(delta):
 			switch_waiting_place(delta)
 		STATE.WALK_TO_PARLOR:
 			move(delta)
+			if not animation_player.is_playing():
+				play_event("running")
 		STATE.WALK_TO_DOOR:
 			move(delta)
+			if not animation_player.is_playing():
+				play_event("running")
 		STATE.SPEAK:
-			pass
+			implore()
 		STATE.REVOLT:
 			move_freely(delta)
 		STATE.DEAD:
 			emit_signal("citizen_dead", self)
 		STATE.ANGRY:
-			play_event("citizen_angry")
+			play_event("sad")
 
 func move_freely(_delta):
 	var dir = (target_freely - global_transform.origin).normalized()
@@ -79,7 +87,7 @@ func switch_waiting_place(delta: float):
 func move(delta: float):
 	target.set_progress(target.get_progress() + speed_move * delta * direction)
 	if (target.get_progress_ratio() == 1 && state == STATE.WALK_TO_PARLOR):
-		state = STATE.SPEAK
+		speak()
 		emit_signal("citizen_arrived_parlor", problem)
 	if (target.get_progress_ratio() == 0 && state == STATE.WALK_TO_DOOR):
 		state = STATE.DEAD
@@ -97,11 +105,26 @@ func revolt():
 	
 	target_freely = Vector3(target_x, target_y, target_z)
 
+func implore():
+	if not animation_player.is_playing():
+		var random_implore_index = randi() % 2
+		if random_implore_index == 0:
+			play_event("Implore_standing")
+		else:
+			play_event("Implore_knees")
+
 func toggle_direction():
 	direction = 1 if direction < 0 else -1
+	cat_anims.rotate_y(deg_to_rad(180))
 
 func wait():
 	state = STATE.WAIT
+	play_event("idle")
+
+func speak():
+	state = STATE.SPEAK
+	if animation_player.is_playing():
+		animation_player.stop()
 
 func angry():
 	state = STATE.ANGRY
@@ -109,13 +132,16 @@ func angry():
 func go_to_parlor():
 	state = STATE.WALK_TO_PARLOR
 	processed = true
+	play_event("running")
 
 func kick_out():
 	toggle_direction()
 	state = STATE.WALK_TO_DOOR
+	play_event("running")
 
 func kill():
 	state = STATE.DEAD
+	play_event("Death_forward")
 
 func has_faction():
 	return faction != null
