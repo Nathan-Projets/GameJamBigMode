@@ -1,7 +1,7 @@
-[gd_scene load_steps=35 format=3 uid="uid://c1wr22deebqf3"]
+[gd_scene load_steps=36 format=3 uid="uid://c1wr22deebqf3"]
 
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
-[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="2_0ikhw"]
+[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/Player.tscn" id="2_0ikhw"]
 [ext_resource type="Resource" uid="uid://cp3sy0orkcvi2" path="res://Resources/Indicators/Indicators.tres" id="3_7kwhe"]
 [ext_resource type="PackedScene" uid="uid://dopk7o775cgg2" path="res://Prefabs/guard.tscn" id="3_taxbf"]
 [ext_resource type="PackedScene" uid="uid://bkxx47a06wt1o" path="res://Prefabs/throne_room.tscn" id="3_tvloa"]
@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://Scenes/QuestManager.gd" id="20_c01qf"]
 [ext_resource type="Script" path="res://Scenes/EventManager.gd" id="21_0i4cl"]
 [ext_resource type="PackedScene" uid="uid://bk1opqi2075sh" path="res://Prefabs/assassin.tscn" id="22_v2ave"]
+[ext_resource type="PackedScene" uid="uid://rhmym0ae6bq4" path="res://Prefabs/citizen.tscn" id="23_3vqd6"]
 
 [sub_resource type="Gradient" id="Gradient_kfge6"]
 offsets = PackedFloat32Array(0, 0.226721, 0.744939, 1)
@@ -87,36 +88,6 @@ tracks/0/keys = {
 "values": [false]
 }
 
-[sub_resource type="Animation" id="Animation_nkxas"]
-resource_name = "revolt"
-length = 2.0
-tracks/0/type = "method"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Spawner")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [50],
-"method": &"spawn_citizen_revolt"
-}]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("HUD_GameOver:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(1.5),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-
 [sub_resource type="Animation" id="Animation_kkm41"]
 resource_name = "army_coup"
 
@@ -173,6 +144,36 @@ resource_name = "bankrupt"
 
 [sub_resource type="Animation" id="Animation_l5s4q"]
 resource_name = "mages_puppet"
+
+[sub_resource type="Animation" id="Animation_nkxas"]
+resource_name = "revolt"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spawner")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [50],
+"method": &"spawn_citizen_revolt"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUD_GameOver:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dujw4"]
 _data = {
@@ -280,12 +281,15 @@ libraries = {
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.52064, 2.58951, -26.6205)
 
 [node name="Hand" parent="Assassin/Visuals" index="2"]
-transform = Transform3D(0.3, 0, 0, 0, 0.0148589, -0.299632, 0, 0.299632, 0.0148589, 0.742502, 0.977552, 0.306828)
+transform = Transform3D(0.3, 0, 0, 0, 0.0148578, -0.299632, 0, 0.299632, 0.0148578, 0.742502, 0.977552, 0.306828)
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
 autostart = true
+
+[node name="Citizen" parent="." instance=ExtResource("23_3vqd6")]
+transform = Transform3D(-0.999567, 0, -0.0294394, 0, 1, 0, 0.0294394, 0, -0.999567, -0.542161, 0.2191, -6.9786)
 
 [connection signal="citizen_arrived_parlor" from="Spawner" to="." method="_on_citizen_citizen_arrived_parlor"]
 [connection signal="choice_decided" from="HUD_Quests" to="." method="_on_hud_quests_choice_decided"]
