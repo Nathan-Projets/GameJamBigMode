@@ -1,0 +1,81 @@
+[gd_scene load_steps=8 format=3 uid="uid://ckmkc1a25gw12"]
+
+[ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="1_kkhxc"]
+[ext_resource type="Texture2D" uid="uid://bsrcwbds5a5c" path="res://Assets/Sprites/ingame_screenshot_gray.PNG" id="1_lbyl7"]
+[ext_resource type="Script" path="res://UI/HUD_Main_menu.gd" id="1_twvuc"]
+[ext_resource type="PackedScene" uid="uid://bk5jy3oi2kylh" path="res://UI/hud_component_button.tscn" id="2_62bbp"]
+
+[sub_resource type="Gradient" id="Gradient_w3nw7"]
+offsets = PackedFloat32Array(0, 0.245823, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.536993, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_04a3u"]
+gradient = SubResource("Gradient_w3nw7")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_0q3fj"]
+font = ExtResource("1_kkhxc")
+font_size = 128
+
+[node name="Main menu" type="CanvasLayer"]
+script = ExtResource("1_twvuc")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_lbyl7")
+expand_mode = 2
+
+[node name="Gradient" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_04a3u")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="Label" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "KINGMODES"
+label_settings = SubResource("LabelSettings_0q3fj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(250, 60)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 2
+
+[node name="PlayButton" parent="MarginContainer/VBoxContainer" instance=ExtResource("2_62bbp")]
+layout_mode = 2
+text = "PLAY"
+size_button = Vector2(300, 80)
+
+[node name="SettingsButton" parent="MarginContainer/VBoxContainer" instance=ExtResource("2_62bbp")]
+layout_mode = 2
+text = "Settings"
+
+[node name="ExitButton" parent="MarginContainer/VBoxContainer" instance=ExtResource("2_62bbp")]
+layout_mode = 2
+text = "Exit"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

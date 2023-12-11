@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://dveq7mr87wqce"]
 
+[ext_resource type="Texture2D" uid="uid://b4erru4bb84rh" path="res://Assets/Sprites/UI/indicators/mage-white.png" id="1_2klm7"]
 [ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_qn51t"]
-[ext_resource type="Texture2D" uid="uid://b23cvv30638lj" path="res://Assets/Sprites/UI/mage2-icon.png" id="1_y5b2v"]
 
 [resource]
 script = ExtResource("1_qn51t")
@@ -9,4 +9,4 @@ uid = "Mages"
 name = "Mage Guild"
 type = 1
 value = 50.0
-icon = ExtResource("1_y5b2v")
+icon = ExtResource("1_2klm7")

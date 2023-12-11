@@ -32,7 +32,7 @@ var processed: bool = false
 @export var problem: Quest
 
 func _ready():
-	animation_player = cat_anims.get_node("AnimationPlayer")
+	pass
 
 func _physics_process(delta):
 	if not is_on_floor():
@@ -45,20 +45,16 @@ func _physics_process(delta):
 			switch_waiting_place(delta)
 		STATE.WALK_TO_PARLOR:
 			move(delta)
-			if not animation_player.is_playing():
-				play_event("running")
 		STATE.WALK_TO_DOOR:
 			move(delta)
-			if not animation_player.is_playing():
-				play_event("running")
 		STATE.SPEAK:
-			implore()
+			pass
 		STATE.REVOLT:
 			move_freely(delta)
 		STATE.DEAD:
 			emit_signal("citizen_dead", self)
 		STATE.ANGRY:
-			play_event("sad")
+			pass
 
 func move_freely(_delta):
 	var dir = (target_freely - global_transform.origin).normalized()
@@ -105,14 +101,6 @@ func revolt():
 	
 	target_freely = Vector3(target_x, target_y, target_z)
 
-func implore():
-	if not animation_player.is_playing():
-		var random_implore_index = randi() % 2
-		if random_implore_index == 0:
-			play_event("Implore_standing")
-		else:
-			play_event("Implore_knees")
-
 func toggle_direction():
 	direction = 1 if direction < 0 else -1
 	cat_anims.rotate_y(deg_to_rad(180))
@@ -123,11 +111,15 @@ func wait():
 
 func speak():
 	state = STATE.SPEAK
-	if animation_player.is_playing():
-		animation_player.stop()
+	var random_implore_index = randi() % 2
+	if random_implore_index == 0:
+		play_event("implore_standing")
+	else:
+		play_event("implore_knees")
 
 func angry():
 	state = STATE.ANGRY
+	play_event("sad")
 
 func go_to_parlor():
 	state = STATE.WALK_TO_PARLOR
@@ -141,7 +133,7 @@ func kick_out():
 
 func kill():
 	state = STATE.DEAD
-	play_event("Death_forward")
+	play_event("death")
 
 func has_faction():
 	return faction != null

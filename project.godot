@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GameJamBigMode"
-run/main_scene="res://Scenes/world.tscn"
+run/main_scene="res://Scenes/game.tscn"
 config/features=PackedStringArray("4.1", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,16 @@ config/icon="res://icon.svg"
 
 Messenger="*res://Messenger.gd"
 GlobalVariable="*res://XMLParser.gd"
+StateGame="*res://StateGameBus.gd"
+Load="*res://Load.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=4
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
 
 [layer_names]
 

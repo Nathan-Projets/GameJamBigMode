@@ -1,0 +1,133 @@
+[gd_scene load_steps=10 format=3 uid="uid://ce7dta64xmbam"]
+
+[ext_resource type="Texture2D" uid="uid://bsrcwbds5a5c" path="res://Assets/Sprites/ingame_screenshot_gray.PNG" id="1_aahc2"]
+[ext_resource type="Script" path="res://UI/hud_loading_screen.gd" id="1_mss66"]
+[ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="2_x7ayg"]
+
+[sub_resource type="Gradient" id="Gradient_32kn7"]
+offsets = PackedFloat32Array(0, 0.245823, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.536993, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jdch0"]
+gradient = SubResource("Gradient_32kn7")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_03lhg"]
+font = ExtResource("2_x7ayg")
+font_size = 128
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_essdx"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2i6vx"]
+font = ExtResource("2_x7ayg")
+font_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p3myp"]
+bg_color = Color(1, 1, 1, 1)
+
+[node name="Loading screen" type="CanvasLayer"]
+script = ExtResource("1_mss66")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_aahc2")
+expand_mode = 2
+
+[node name="Gradient" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_jdch0")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="Label" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "KINGMODES"
+label_settings = SubResource("LabelSettings_03lhg")
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+custom_minimum_size = Vector2(0, 23)
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_styles/panel = SubResource("StyleBoxFlat_essdx")
+
+[node name="Label" type="Label" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -54.5
+offset_bottom = -11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Loading..."
+label_settings = SubResource("LabelSettings_2i6vx")
+
+[node name="LabelPercentage" type="Label" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -54.5
+offset_bottom = -11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "0%
+"
+label_settings = SubResource("LabelSettings_2i6vx")
+horizontal_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/Panel/MarginContainer"]
+custom_minimum_size = Vector2(0, 11)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/fill = SubResource("StyleBoxFlat_p3myp")
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

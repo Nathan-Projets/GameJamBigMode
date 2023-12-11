@@ -8,6 +8,7 @@ var sens: float = 0.2
 
 func _ready():
 	Messenger.PLAY_NOD_ANIM.connect(play_nod_animation)
+	Messenger.GAME_OVER.connect(game_over)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _input(event):
@@ -17,11 +18,8 @@ func _input(event):
 		pivot_camera.rotation.x = clamp(pivot_camera.rotation.x, deg_to_rad(-90), deg_to_rad(90))
 		rotation.y = clamp(rotation.y, deg_to_rad(-100), deg_to_rad(100))
 
-func _process(_delta):
-	if (Input.is_action_just_pressed("ui_cancel")):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if(Input.is_action_just_pressed("ui_accept")):
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+func game_over(_reason: String):
+	lock()
 
 func lock():
 	locked = true

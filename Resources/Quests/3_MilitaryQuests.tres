@@ -1,11 +1,9 @@
-[gd_resource type="Resource" script_class="Quests" load_steps=5 format=3 uid="uid://d20ftebav0txl"]
+[gd_resource type="Resource" script_class="Quests" load_steps=3 format=3 uid="uid://d20ftebav0txl"]
 
 [ext_resource type="Resource" uid="uid://cl7y75jsgfb76" path="res://Resources/Factions/Military.tres" id="1_lhbxv"]
-[ext_resource type="Resource" uid="uid://dqkqqiboeoe0o" path="res://Resources/Quests/3_1.tres" id="2_vg5le"]
-[ext_resource type="Resource" uid="uid://brdqu5jg2q5fj" path="res://Resources/Quests/3_2.tres" id="3_qn7qt"]
 [ext_resource type="Script" path="res://Resources/Quests/Quests.gd" id="4_703fb"]
 
 [resource]
 script = ExtResource("4_703fb")
-quests = Array[Resource("res://Resources/Quests/Quest.gd")]([ExtResource("2_vg5le"), ExtResource("3_qn7qt")])
+quests = Array[Resource("res://Resources/Quests/Quest.gd")]([])
 faction = ExtResource("1_lhbxv")

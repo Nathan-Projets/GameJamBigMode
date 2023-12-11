@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bf42f6nujlkyr"]
+
+[ext_resource type="PackedScene" uid="uid://ckmkc1a25gw12" path="res://UI/HUD_Main_menu.tscn" id="2_nhw47"]
+
+[node name="Game" type="Node"]
+
+[node name="Main menu" parent="." instance=ExtResource("2_nhw47")]

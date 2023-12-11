@@ -1,0 +1,114 @@
+[gd_scene load_steps=10 format=3 uid="uid://ccbp17gcbcdba"]
+
+[ext_resource type="Texture2D" uid="uid://05q03imb14my" path="res://Assets/Sprites/UI/elements/background_problem.png" id="1_aasbe"]
+[ext_resource type="Script" path="res://UI/hud_component_problem.gd" id="1_x064t"]
+[ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="2_77j5l"]
+[ext_resource type="FontFile" uid="uid://bs5arp66vifmi" path="res://Assets/Fonts/Magra-Regular.ttf" id="3_3roc5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jcopw"]
+texture = ExtResource("1_aasbe")
+
+[sub_resource type="LabelSettings" id="LabelSettings_7ngcl"]
+line_spacing = 0.0
+font = ExtResource("2_77j5l")
+font_size = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hmrpp"]
+bg_color = Color(0.101961, 0.101961, 0.101961, 0.901961)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rcoww"]
+line_spacing = 6.0
+font = ExtResource("3_3roc5")
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_n887e"]
+font = ExtResource("2_77j5l")
+font_size = 64
+font_color = Color(0.121569, 0.121569, 0.121569, 1)
+outline_size = 12
+
+[node name="HUD_Component_Problem" type="Control"]
+custom_minimum_size = Vector2(666, 227)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 666.0
+script = ExtResource("1_x064t")
+description_text = "Lorem ipsum dolor sit amet consectetur. Tortor posuere eu tellus vulputate enim amet amet est lectus. Faucibus nibh nulla facilisis purus. At gravida mattis platea habitant dolor porta odio velit pulvinar. "
+
+[node name="Title" type="Panel" parent="."]
+custom_minimum_size = Vector2(528, 60)
+layout_mode = 0
+offset_left = 69.0
+offset_right = 597.0
+offset_bottom = 60.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_jcopw")
+
+[node name="Label" type="Label" parent="Title"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -41.0
+offset_top = -12.0
+offset_right = 41.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PROBLEM"
+label_settings = SubResource("LabelSettings_7ngcl")
+
+[node name="Description" type="Panel" parent="Title"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -333.0
+offset_top = 37.0
+offset_right = 333.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hmrpp")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Title/Description"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 38.0
+offset_right = 300.0
+offset_bottom = 125.0
+grow_horizontal = 2
+
+[node name="Label" type="Label" parent="Title/Description/VBoxContainer"]
+layout_mode = 2
+text = "Lorem ipsum dolor sit amet consectetur. Tortor posuere eu tellus vulputate enim amet amet est lectus. Faucibus nibh nulla facilisis purus. At gravida mattis platea habitant dolor porta odio velit pulvinar. "
+label_settings = SubResource("LabelSettings_rcoww")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Type" type="Label" parent="Title/Description"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -37.0
+offset_right = 20.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "?"
+label_settings = SubResource("LabelSettings_n887e")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://cf1l6cc2muesn"]
 
-[ext_resource type="Texture2D" uid="uid://dn8ro08aopp8i" path="res://Assets/Sprites/UI/dark1-icon.png" id="1_5oqy8"]
 [ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_onopi"]
+[ext_resource type="Texture2D" uid="uid://bkmflcakoeap2" path="res://Assets/Sprites/UI/indicators/assassin.png" id="1_xtmjv"]
 
 [resource]
 script = ExtResource("1_onopi")
@@ -9,4 +9,4 @@ uid = "Dark"
 name = "Dark Guild"
 type = 1
 value = 50.0
-icon = ExtResource("1_5oqy8")
+icon = ExtResource("1_xtmjv")

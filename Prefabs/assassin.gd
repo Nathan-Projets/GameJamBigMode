@@ -5,3 +5,6 @@ extends Node3D
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	animation_player.play("idle")
+
+func play_cheering():
+	animation_player.play("cheering")

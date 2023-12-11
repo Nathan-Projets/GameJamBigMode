@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://c7655dik3sopc"]
 
+[ext_resource type="Texture2D" uid="uid://78y2jw5kpth8" path="res://Assets/Sprites/UI/indicators/army.png" id="1_3ri8u"]
 [ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_06te3"]
-[ext_resource type="Texture2D" uid="uid://cgcvkll2hfm5g" path="res://Assets/Sprites/UI/army1-icon.png" id="1_hx3sq"]
 
 [resource]
 script = ExtResource("1_06te3")
@@ -9,4 +9,4 @@ uid = "Army"
 name = "Army"
 type = 1
 value = 50.0
-icon = ExtResource("1_hx3sq")
+icon = ExtResource("1_3ri8u")

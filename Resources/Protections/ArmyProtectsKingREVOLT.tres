@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_ppkt6")
 event = ExtResource("2_tuli3")
+description = "Revolt should have happened but alas, a faction protected you..."
 against = ExtResource("1_5x83p")
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([])
 cooldown_requests = 3

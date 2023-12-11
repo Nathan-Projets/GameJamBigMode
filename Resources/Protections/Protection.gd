@@ -4,6 +4,7 @@ class_name Protection
 
 @export_group("Properties")
 @export var event: Event
+@export var description: String
 @export var against: Faction = null # protection against the faction responsible for the event
 @export var conditions: Array[Condition]
 @export var cooldown_requests: int = 0 # number of requests to solve before this protection can be used again

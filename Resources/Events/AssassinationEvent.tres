@@ -6,5 +6,6 @@
 [resource]
 script = ExtResource("1_ofq1v")
 uid = "assassination"
+name = "ASSASSINATION"
 description = "You have just been assassinated... Do I really have to go further in explanation?"
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_pn5rb")])

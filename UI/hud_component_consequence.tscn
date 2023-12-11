@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://beyvyhxcptx1w"]
+
+[ext_resource type="Script" path="res://UI/HUD_Component_Consequence.gd" id="1_llejg"]
+[ext_resource type="Texture2D" uid="uid://b4erru4bb84rh" path="res://Assets/Sprites/UI/indicators/mage-white.png" id="2_7l3g7"]
+
+[node name="HUD_Component_Consequence" type="Control"]
+custom_minimum_size = Vector2(63, 63)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_llejg")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 2
+offset_right = 500.0
+offset_bottom = 500.0
+scale = Vector2(0.125, 0.125)
+texture = ExtResource("2_7l3g7")

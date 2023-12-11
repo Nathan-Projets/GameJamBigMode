@@ -1,0 +1,118 @@
+[gd_scene load_steps=12 format=3 uid="uid://d3rfshqu4s6hn"]
+
+[ext_resource type="Script" path="res://UI/hud_component_faction.gd" id="1_3jhjr"]
+[ext_resource type="Texture2D" uid="uid://b4erru4bb84rh" path="res://Assets/Sprites/UI/indicators/mage-white.png" id="2_x7mkn"]
+[ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="3_755rl"]
+[ext_resource type="Texture2D" uid="uid://bclhsdh57sce6" path="res://Assets/Sprites/UI/elements/background_progress.png" id="4_t7rir"]
+[ext_resource type="Texture2D" uid="uid://bl5cfknme3avx" path="res://Assets/Sprites/UI/elements/fill_progress.png" id="5_2n373"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0me64"]
+font = ExtResource("3_755rl")
+outline_size = 7
+outline_color = Color(0.168627, 0.168627, 0.168627, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_djo3q"]
+resource_local_to_scene = true
+bg_color = Color(0.211765, 0.211765, 0.211765, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.168627, 0.168627, 0.168627, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_346kb"]
+resource_local_to_scene = true
+bg_color = Color(0.772549, 0.768627, 0.74902, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="Curve" id="Curve_t4vot"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.994444, 0.347368), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_g0abs"]
+curve = SubResource("Curve_t4vot")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ykrjo"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 39.61
+initial_velocity_max = 39.61
+orbit_velocity_min = 0.0
+orbit_velocity_max = 0.0
+scale_min = 4.0
+scale_max = 4.0
+scale_curve = SubResource("CurveTexture_g0abs")
+color = Color(0.772549, 0.768627, 0.74902, 1)
+
+[node name="HUD_Component_Faction" type="Control"]
+custom_minimum_size = Vector2(104.895, 108)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 98.0
+offset_bottom = 108.0
+size_flags_horizontal = 4
+script = ExtResource("1_3jhjr")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 83.0
+offset_top = 95.0
+offset_right = 170.0
+offset_bottom = 135.0
+rotation = -1.57135
+value = 50.0
+texture_under = ExtResource("4_t7rir")
+texture_progress = ExtResource("5_2n373")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture = ExtResource("2_x7mkn")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Mage Guild"
+label_settings = SubResource("LabelSettings_0me64")
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="HBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_djo3q")
+theme_override_styles/fill = SubResource("StyleBoxFlat_346kb")
+fill_mode = 3
+show_percentage = false
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="HBoxContainer/ProgressBar"]
+visible = false
+position = Vector2(4, 4)
+emitting = false
+amount = 4
+process_material = SubResource("ParticleProcessMaterial_ykrjo")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8

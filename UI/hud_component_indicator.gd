@@ -1,27 +1,32 @@
 extends Control
 
-@export var texture: Texture2D
-@export var slider_value: float
+@export var indicator: Indicator
 
-@onready var texture_rect = $TextureRect
-@onready var h_slider = $HSlider
-@onready var label = $Label
+@onready var amount_label = $VBoxContainer/HBoxContainer/AmountLabel
+@onready var indicator_label = $VBoxContainer/HBoxContainer/IndicatorLabel
+@onready var texture_rect = $VBoxContainer/TextureRect
+
+var tween : Tween
+
+var color_red: Color = Color("D32F2F")
+var color_green: Color = Color("3CD32F")
 
 func _ready():
-	texture_rect.texture = texture
-	h_slider.value = slider_value
-	label.text = str(slider_value)
-	h_slider.hide()
-	label.hide()
+	texture_rect = indicator.icon
+	indicator_label.text = indicator.name
+	amount_label.text = str(indicator.value)
+	Messenger.INDICATOR_CHANGED.connect(update_labels)
 
-func update_indicator(amount):
-	h_slider.value = amount
-	label.text = str(amount)
-
-func show_number():
-	h_slider.hide()
-	label.show()
+func update_labels():
+	if indicator.value == float(amount_label.text):
+		return
+		
+	amount_label.text = str(indicator.value)
 	
-func show_range():
-	h_slider.show()
-	label.hide()
+	tween = create_tween()
+
+	var color = color_green if indicator.value > float(amount_label.text) else color_red
+	
+	tween.parallel().tween_property(amount_label, "modulate", color, 0.25).set_delay(0.1).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(amount_label, "modulate", Color.WHITE, 0.2).set_delay(0.4).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://bnppm63nft2a8"]
 
 [ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_8m35g"]
-[ext_resource type="Texture2D" uid="uid://cqxaf8l0ebevq" path="res://Assets/Sprites/UI/church1-icon.png" id="1_16125"]
+[ext_resource type="Texture2D" uid="uid://cihw6rmorwc5u" path="res://Assets/Sprites/UI/indicators/church.png" id="1_marum"]
 
 [resource]
 script = ExtResource("1_8m35g")
@@ -9,4 +9,4 @@ uid = "Church"
 name = "Church"
 type = 1
 value = 50.0
-icon = ExtResource("1_16125")
+icon = ExtResource("1_marum")

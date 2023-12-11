@@ -1,47 +1,198 @@
-[gd_scene load_steps=2 format=3 uid="uid://dsu3jrms0wt5u"]
+[gd_scene load_steps=27 format=3 uid="uid://dsu3jrms0wt5u"]
 
 [ext_resource type="Script" path="res://UI/HUD_Component_Choice.gd" id="1_cosi1"]
+[ext_resource type="Texture2D" uid="uid://bjod12dqx3eql" path="res://Assets/Sprites/UI/elements/background-answer-animated2-Sheet-Sheet.png" id="2_45ku8"]
+[ext_resource type="Resource" uid="uid://cdh6kymuol0m4" path="res://Resources/Choices/1_1/yes.tres" id="2_xn65t"]
+[ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="3_biw7n"]
+[ext_resource type="FontFile" uid="uid://bs5arp66vifmi" path="res://Assets/Fonts/Magra-Regular.ttf" id="4_5fdbw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5156y"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(0, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ajg8"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(276, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31eel"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(552, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7bmw"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(828, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnnvn"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(1104, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgjvt"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(1380, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntf18"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(1656, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pa1l4"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(1932, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4r631"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(2208, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v18x"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(2484, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdav6"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(2760, 0, 275, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fr73o"]
+atlas = ExtResource("2_45ku8")
+region = Rect2(3036, 0, 275, 330)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k5aei"]
+animations = [{
+"frames": [{
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_5156y")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_8ajg8")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_31eel")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_b7bmw")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_qnnvn")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_vgjvt")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_ntf18")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_pa1l4")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_4r631")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_3v18x")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_cdav6")
+}, {
+"duration": 0.1,
+"texture": SubResource("AtlasTexture_fr73o")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5r563"]
+font = ExtResource("3_biw7n")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_oh40u"]
+font = ExtResource("4_5fdbw")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_c1jh3"]
+font = ExtResource("3_biw7n")
+font_size = 24
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hnhay"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1ndqe"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uc7la"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vejiw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_s3pe2"]
 
 [node name="Choice" type="Control"]
+custom_minimum_size = Vector2(275, 160)
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -1052.0
-offset_bottom = -548.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+offset_right = 275.0
+offset_bottom = 160.0
 script = ExtResource("1_cosi1")
+description = "YES"
+choice_resource = ExtResource("2_xn65t")
 
-[node name="Panel" type="Panel" parent="."]
-clip_contents = true
-layout_mode = 0
-offset_right = 100.0
-offset_bottom = 100.0
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(137, 165)
+sprite_frames = SubResource("SpriteFrames_k5aei")
+speed_scale = 0.5
 
-[node name="Button" type="Button" parent="Panel"]
-layout_mode = 1
+[node name="MarginContainer" type="MarginContainer" parent="AnimatedSprite2D"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -137.5
+offset_top = -165.0
+offset_right = -137.5
+offset_bottom = -165.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 40
 
-[node name="Label" type="Label" parent="Panel"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -29.0
-offset_top = -13.0
-offset_right = 29.0
-offset_bottom = 13.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "Begone"
+[node name="AnswerContainer" type="VBoxContainer" parent="AnimatedSprite2D/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="TitleLabel" type="Label" parent="AnimatedSprite2D/MarginContainer/AnswerContainer"]
+layout_mode = 2
+text = "Answer n"
+label_settings = SubResource("LabelSettings_5r563")
 horizontal_alignment = 1
-autowrap_mode = 2
+vertical_alignment = 1
 
-[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]
+[node name="AnswerLabel" type="Label" parent="AnimatedSprite2D/MarginContainer/AnswerContainer"]
+layout_mode = 2
+text = "YES"
+label_settings = SubResource("LabelSettings_oh40u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleConsequenceLabel" type="Label" parent="AnimatedSprite2D/MarginContainer/AnswerContainer"]
+layout_mode = 2
+text = "Consequences"
+label_settings = SubResource("LabelSettings_c1jh3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConsequencesLabels" type="HFlowContainer" parent="AnimatedSprite2D/MarginContainer/AnswerContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+alignment = 1
+
+[node name="Button" type="Button" parent="."]
+custom_minimum_size = Vector2(275, 160)
+layout_direction = 1
+layout_mode = 1
+offset_right = 275.0
+offset_bottom = 160.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hnhay")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1ndqe")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_uc7la")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_vejiw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_s3pe2")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

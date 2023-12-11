@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://bk5jy3oi2kylh"]
+
+[ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="1_7tgtl"]
+[ext_resource type="Script" path="res://UI/hud_component_button.gd" id="2_fb74h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_44xqs"]
+bg_color = Color(0.0980392, 0.0980392, 0.0980392, 0.741176)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8dhr3"]
+bg_color = Color(0.239216, 0.239216, 0.239216, 0.741176)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tcbhy"]
+
+[node name="HUD_Component_Button" type="Button"]
+custom_minimum_size = Vector2(250, 60)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_7tgtl")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_44xqs")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8dhr3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8dhr3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tcbhy")
+text = "Text"
+script = ExtResource("2_fb74h")

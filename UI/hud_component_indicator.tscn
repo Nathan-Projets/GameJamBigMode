@@ -1,50 +1,44 @@
-[gd_scene load_steps=3 format=3 uid="uid://d3rfshqu4s6hn"]
+[gd_scene load_steps=6 format=3 uid="uid://bish16lif8lg2"]
 
-[ext_resource type="Script" path="res://UI/hud_component_indicator.gd" id="1_e41wm"]
-[ext_resource type="Texture2D" uid="uid://ejwnoxyonenj" path="res://Assets/Sprites/citizen-indicator-icon.png" id="1_qeos0"]
+[ext_resource type="Script" path="res://UI/hud_component_indicator.gd" id="1_amy0d"]
+[ext_resource type="Texture2D" uid="uid://dfi221pxdbrg1" path="res://Assets/Sprites/UI/indicators/gold_coin.png" id="1_ve2nq"]
+[ext_resource type="Resource" uid="uid://bkwskhlu0l7wu" path="res://Resources/Indicators/Gold.tres" id="2_f5qfc"]
+[ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="2_ypslw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uvoh8"]
+font = ExtResource("2_ypslw")
+outline_size = 7
+outline_color = Color(0.168627, 0.168627, 0.168627, 1)
 
 [node name="HUD_Component_Indicator" type="Control"]
-custom_minimum_size = Vector2(0, 32)
+custom_minimum_size = Vector2(80, 110)
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_e41wm")
-texture = ExtResource("1_qeos0")
-metadata/_edit_use_anchors_ = true
+size_flags_horizontal = 4
+script = ExtResource("1_amy0d")
+indicator = ExtResource("2_f5qfc")
 
-[node name="TextureRect" type="TextureRect" parent="."]
-layout_mode = 1
-offset_right = 62.0
-offset_bottom = 62.0
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_qeos0")
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
 
-[node name="HSlider" type="HSlider" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 44.0
-offset_top = -15.5
-offset_right = 194.0
-offset_bottom = 15.5
-grow_vertical = 2
-value = 50.0
-editable = false
-scrollable = false
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_ve2nq")
+expand_mode = 2
 
-[node name="Label" type="Label" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 44.0
-offset_top = -11.5
-offset_right = 84.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "0"
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="AmountLabel" type="Label" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "1000"
+label_settings = SubResource("LabelSettings_uvoh8")
+horizontal_alignment = 1
+
+[node name="IndicatorLabel" type="Label" parent="VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Gold"
+label_settings = SubResource("LabelSettings_uvoh8")
+horizontal_alignment = 1

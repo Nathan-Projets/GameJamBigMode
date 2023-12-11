@@ -6,23 +6,46 @@ extends Node3D
 @onready var animation_player = $AnimationPlayer
 
 @onready var hud_quests = $HUD_Quests
+@onready var hud_pause_menu = $HUD_Pause_Menu
 @onready var hud_indicators = $HUD_Indicators
 
 @onready var spawner = $Spawner
 @onready var player = $Player
 
+var is_resolving_quest: bool = false
+
 func _ready():
 	GlobalVariable.init()
 	hud_indicators.init_hud(indicators)
+	StateGame.RESTART.connect(restart)
+	StateGame.RESUME.connect(resume)
+	StateGame.PAUSE.connect(pause)
+
+func _process(_delta):
+	if (Input.is_action_just_pressed("ui_cancel")):
+		StateGame.PAUSE.emit()
+
+func restart():
+	Load.load_scene(self, "res://Scenes/world.tscn")
+
+func pause():
+	get_tree().paused = true
+
+func resume():
+	get_tree().paused = false
+	if is_resolving_quest:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _on_citizen_citizen_arrived_parlor(citizen_quest: Quest):
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	is_resolving_quest = true
 	player.lock()
 	hud_quests.add_quest(citizen_quest)
 	hud_quests.show()
 
 func _on_hud_quests_choice_decided(choice: Choice):
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	is_resolving_quest = false
 	hud_quests.hide()
 	match choice.type:
 		choice.CHOICE.YES:
@@ -41,10 +64,15 @@ func handle_aftermath():
 	for faction in factions.factions:
 		faction._manage()
 
+# Testing purpose only
 func _on_timer_timeout():
 	var event = load("res://Resources/Events/AssassinationEvent.tres")
 	var faction = load("res://Resources/Factions/DarkGuild.tres")
 	$HUD_Indicators.hide()
 	$HUD_Quests.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Messenger.EVENT.emit(event)
 	Messenger.EVENT_ASSASSINATION.emit(event, faction)
+
+func _on_button_pressed():
+	StateGame.PAUSE.emit()
