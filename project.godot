@@ -21,14 +21,20 @@ Messenger="*res://Messenger.gd"
 GlobalVariable="*res://XMLParser.gd"
 StateGame="*res://StateGameBus.gd"
 Load="*res://Load.gd"
+Save="*res://Save/save.gd"
+GlobalSettings="*res://GlobalSettings.gd"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=4
+window/size/mode=3
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
+
+[filesystem]
+
+import/blender/enabled=false
 
 [layer_names]
 

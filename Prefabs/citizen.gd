@@ -79,6 +79,9 @@ func switch_waiting_place(delta: float):
 	
 	if (target.get_progress_ratio() < target_wait):
 		target.set_progress(target.get_progress() + speed_move * delta * direction)
+	else:
+		if not animation_player.is_playing():
+			play_event("idle")
 
 func move(delta: float):
 	target.set_progress(target.get_progress() + speed_move * delta * direction)

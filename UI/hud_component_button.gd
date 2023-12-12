@@ -4,3 +4,7 @@ extends Button
 
 func _ready():
 	custom_minimum_size = size_button
+
+
+func _on_pressed():
+	pass # Replace with function body.

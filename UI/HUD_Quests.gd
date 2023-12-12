@@ -20,6 +20,7 @@ func resume():
 
 func clear():
 	for child in h_box_container.get_children():
+		h_box_container.remove_child(child)
 		child.queue_free()
 
 func add_choice(choice: Choice):

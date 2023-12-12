@@ -1,0 +1,360 @@
+[gd_scene load_steps=36 format=3 uid="uid://c1wr22deebqf3"]
+
+[ext_resource type="Script" path="res://Scenes/world.gd" id="1_6iunr"]
+[ext_resource type="Resource" uid="uid://i48hg2hpkst4" path="res://Resources/Factions/Factions.tres" id="2_712r8"]
+[ext_resource type="Resource" uid="uid://cp3sy0orkcvi2" path="res://Resources/Indicators/Indicators.tres" id="3_iso0w"]
+[ext_resource type="PackedScene" uid="uid://bkxx47a06wt1o" path="res://Prefabs/throne_room.tscn" id="4_w3wrw"]
+[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="5_gpx1x"]
+[ext_resource type="PackedScene" uid="uid://dopk7o775cgg2" path="res://Prefabs/guard.tscn" id="6_5dvoh"]
+[ext_resource type="PackedScene" uid="uid://bd3itdxuwe126" path="res://Prefabs/spawner.tscn" id="7_61q4e"]
+[ext_resource type="Curve3D" uid="uid://h7puylnui8yo" path="res://Assets/Curves/door_to_parlor_curve.tres" id="8_n0bxl"]
+[ext_resource type="Resource" uid="uid://djma0vkddqyn1" path="res://Resources/Quests/1_MageQuests.tres" id="9_jxr2s"]
+[ext_resource type="Resource" uid="uid://dcjik8q1xqa02" path="res://Resources/Quests/2_ChurchQuests.tres" id="10_ttj6l"]
+[ext_resource type="Resource" uid="uid://d20ftebav0txl" path="res://Resources/Quests/3_MilitaryQuests.tres" id="11_ay6c8"]
+[ext_resource type="Resource" uid="uid://bv2pycl2jc1yd" path="res://Resources/Quests/4_CitizenQuests.tres" id="12_yu8rb"]
+[ext_resource type="Resource" uid="uid://da2s5cv1vw27r" path="res://Resources/Quests/5_DarkGuildQuests.tres" id="13_reehb"]
+[ext_resource type="Resource" uid="uid://bll3w2beweu5o" path="res://Resources/Quests/6_MerchantGuildQuests.tres" id="14_3vs1n"]
+[ext_resource type="Resource" uid="uid://oag6cnlg5t16" path="res://Resources/Quests/7_FamilyQuests.tres" id="15_hshb0"]
+[ext_resource type="PackedScene" uid="uid://odmfvlgmllvv" path="res://UI/HUD_Quests.tscn" id="16_qh1wh"]
+[ext_resource type="PackedScene" uid="uid://c35gaufnkjwjn" path="res://UI/HUD_Indicators.tscn" id="17_jpods"]
+[ext_resource type="PackedScene" uid="uid://bb1opfh3sgv2" path="res://UI/hud_game_over.tscn" id="18_t0r3j"]
+[ext_resource type="Script" path="res://Scenes/QuestManager.gd" id="19_v6onk"]
+[ext_resource type="PackedScene" uid="uid://i45odjcvake8" path="res://Prefabs/quest_generator.tscn" id="20_oclgc"]
+[ext_resource type="Script" path="res://Scenes/EventManager.gd" id="21_gj15u"]
+[ext_resource type="PackedScene" uid="uid://bk1opqi2075sh" path="res://Prefabs/assassin.tscn" id="22_mjm40"]
+[ext_resource type="PackedScene" uid="uid://nnspxg3n1scc" path="res://UI/hud_pause_menu.tscn" id="23_iqyxy"]
+
+[sub_resource type="Gradient" id="Gradient_kfge6"]
+offsets = PackedFloat32Array(0, 0.226721, 0.744939, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.214575, 0.214575, 0.214575, 1, 0.776174, 0.776174, 0.776174, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nfyg3"]
+gradient = SubResource("Gradient_kfge6")
+
+[sub_resource type="Environment" id="Environment_7tcmt"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.415686, 0.415686, 0.415686, 1)
+tonemap_mode = 2
+ssao_intensity = 2.38
+ssao_light_affect = 1.0
+ssil_radius = 1.81
+ssil_intensity = 2.88
+sdfgi_use_occlusion = true
+sdfgi_cascades = 8
+sdfgi_min_cell_size = 0.0390625
+sdfgi_cascade0_distance = 2.5
+sdfgi_max_distance = 640.0
+sdfgi_energy = 1.08
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/4 = 1.0
+glow_levels/6 = 1.0
+glow_levels/7 = 1.0
+glow_normalized = true
+glow_intensity = 0.1
+glow_blend_mode = 1
+fog_light_color = Color(0.580392, 0.568627, 0.611765, 1)
+fog_light_energy = 0.48
+fog_sun_scatter = 0.04
+fog_density = 0.004
+fog_sky_affect = 0.0
+volumetric_fog_density = 0.005
+volumetric_fog_albedo = Color(0.921569, 0.937255, 1, 1)
+volumetric_fog_emission = Color(0.709804, 0.709804, 0.709804, 1)
+volumetric_fog_gi_inject = 2.34
+volumetric_fog_length = 494.01
+volumetric_fog_ambient_inject = 8.89
+adjustment_color_correction = SubResource("GradientTexture1D_nfyg3")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c3kmo"]
+size = Vector3(70, 2, 176)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mnjxn"]
+size = Vector3(70, 2, 176)
+
+[sub_resource type="Animation" id="Animation_rqhfh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUD_GameOver:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_kkm41"]
+resource_name = "army_coup"
+
+[sub_resource type="Animation" id="Animation_ey0tb"]
+resource_name = "assassination"
+length = 6.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Assassin:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "animation"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Player/AnimationPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": PackedStringArray("look_top_left"),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "animation"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Assassin/AnimationPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": PackedStringArray("Assassin"),
+"times": PackedFloat32Array(1)
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Assassin")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(3.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"play_cheering"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_kek14"]
+resource_name = "bankrupt"
+
+[sub_resource type="Animation" id="Animation_l5s4q"]
+resource_name = "mages_puppet"
+
+[sub_resource type="Animation" id="Animation_nkxas"]
+resource_name = "revolt"
+length = 2.0
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Spawner")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [50],
+"method": &"spawn_citizen_revolt"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUD_GameOver:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.9),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dujw4"]
+_data = {
+"RESET": SubResource("Animation_rqhfh"),
+"army_coup": SubResource("Animation_kkm41"),
+"assassination": SubResource("Animation_ey0tb"),
+"bankrupt": SubResource("Animation_kek14"),
+"mages_puppet": SubResource("Animation_l5s4q"),
+"revolt": SubResource("Animation_nkxas")
+}
+
+[node name="World" type="Node3D" groups=["game_instance"]]
+script = ExtResource("1_6iunr")
+factions = ExtResource("2_712r8")
+indicators = ExtResource("3_iso0w")
+
+[node name="Lights" type="Node3D" parent="."]
+transform = Transform3D(-0.0523359, 0, -0.99863, 0, 1, 0, 0.99863, 0, -0.0523359, 0, 0, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights"]
+transform = Transform3D(0.991504, 0, 0.130076, 0, 1, 0, -0.130076, 0, 0.991504, 739.994, 530.895, 464.057)
+visible = false
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lights"]
+environment = SubResource("Environment_7tcmt")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(0.0503959, -0.730874, 0.680649, 0.023935, 0.682204, 0.73077, -0.998442, -0.0205365, 0.0518737, 122.987, 38.3257, -8.1896)
+light_energy = 100.0
+light_volumetric_fog_energy = 2.195
+light_size = 0.31
+shadow_bias = 10.0
+spot_range = 4096.0
+spot_angle = 27.41
+
+[node name="throne_room" parent="." instance=ExtResource("4_w3wrw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16, 17)
+
+[node name="Ground" type="StaticBody3D" parent="throne_room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.2191, 0)
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="throne_room/Ground"]
+shape = SubResource("BoxShape3D_c3kmo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="throne_room/Ground"]
+visible = false
+mesh = SubResource("BoxMesh_mnjxn")
+
+[node name="Player" parent="." instance=ExtResource("5_gpx1x")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -26.798)
+
+[node name="Guards" type="Node3D" parent="."]
+
+[node name="Guard" parent="Guards" instance=ExtResource("6_5dvoh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, 1.28839, -22.2954)
+
+[node name="Guard2" parent="Guards" instance=ExtResource("6_5dvoh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, 0.713966, -20.0065)
+
+[node name="Guard3" parent="Guards" instance=ExtResource("6_5dvoh")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, 0.0968175, -17.4179)
+
+[node name="Guard4" parent="Guards" instance=ExtResource("6_5dvoh")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 1.28839, -22.2954)
+
+[node name="Guard5" parent="Guards" instance=ExtResource("6_5dvoh")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 0.713966, -20.0065)
+
+[node name="Guard6" parent="Guards" instance=ExtResource("6_5dvoh")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 0.0968175, -17.4179)
+
+[node name="Spawner" parent="." instance=ExtResource("7_61q4e")]
+curve = ExtResource("8_n0bxl")
+quests_categories = Array[Resource("res://Resources/Quests/Quests.gd")]([ExtResource("9_jxr2s"), ExtResource("10_ttj6l"), ExtResource("11_ay6c8"), ExtResource("12_yu8rb"), ExtResource("13_reehb"), ExtResource("14_3vs1n"), ExtResource("15_hshb0")])
+factions = ExtResource("2_712r8")
+number_of_citizens = 2
+
+[node name="HUD_Quests" parent="." instance=ExtResource("16_qh1wh")]
+layer = 2
+visible = false
+
+[node name="HUD_Indicators" parent="." instance=ExtResource("17_jpods")]
+process_mode = 3
+
+[node name="HUD_GameOver" parent="." instance=ExtResource("18_t0r3j")]
+visible = false
+
+[node name="QuestManager" type="Node" parent="."]
+script = ExtResource("19_v6onk")
+indicators = ExtResource("3_iso0w")
+quests_categories = Array[Resource("res://Resources/Quests/Quests.gd")]([ExtResource("9_jxr2s"), ExtResource("10_ttj6l"), ExtResource("11_ay6c8"), ExtResource("12_yu8rb"), ExtResource("13_reehb"), ExtResource("14_3vs1n"), ExtResource("15_hshb0")])
+
+[node name="QuestGenerator" parent="QuestManager" instance=ExtResource("20_oclgc")]
+
+[node name="EventManager" type="Node" parent="."]
+script = ExtResource("21_gj15u")
+factions = ExtResource("2_712r8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_dujw4")
+}
+
+[node name="Assassin" parent="." instance=ExtResource("22_mjm40")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.52064, 2.58951, -26.6205)
+
+[node name="Skeleton3D" parent="Assassin/cat+anims/Armature_walking_skin" index="0"]
+bones/0/position = Vector3(30.2192, -37.7892, -575.485)
+bones/0/rotation = Quaternion(0.674375, 0.309654, -0.267909, -0.614457)
+bones/1/position = Vector3(-3.88156e-06, 98.5477, 1.73971)
+bones/1/rotation = Quaternion(0.0330809, 0.00998927, 0.00488886, 0.999391)
+bones/2/position = Vector3(-9.6141e-07, 114.99, 2.92001e-06)
+bones/2/rotation = Quaternion(0.0492747, 0.0233461, -0.0163711, 0.998378)
+bones/3/position = Vector3(-2.03429e-06, 131.417, -1.84837e-06)
+bones/3/rotation = Quaternion(0.049082, 0.0236775, -0.016477, 0.998378)
+bones/4/position = Vector3(3.80696e-06, 147.845, -1.55942e-05)
+bones/4/rotation = Quaternion(0.107352, 0.0374866, 0.00880398, 0.993475)
+bones/5/position = Vector3(5.15524e-06, 89.5802, 12.6601)
+bones/5/rotation = Quaternion(-0.11699, 0.238184, -0.0693314, 0.961652)
+bones/6/position = Vector3(-3.03239e-06, 148.256, 20.9526)
+bones/7/position = Vector3(58.6509, 112.435, 0.393687)
+bones/7/rotation = Quaternion(0.610024, 0.373706, -0.586775, 0.379355)
+bones/8/position = Vector3(-3.36391e-05, 137.113, -2.10976e-05)
+bones/8/rotation = Quaternion(0.135606, -0.219695, 0.153722, 0.95379)
+bones/9/position = Vector3(2.54191e-05, 154.776, -5.22125e-06)
+bones/9/rotation = Quaternion(-0.0159433, 0.00111046, 0.572729, 0.819589)
+bones/10/position = Vector3(4.97866e-05, 208.999, -3.39709e-05)
+bones/10/rotation = Quaternion(-0.131911, 0.0634348, 0.122262, 0.981645)
+bones/11/position = Vector3(5.54417e-05, 22.2665, 7.6139e-05)
+bones/11/rotation = Quaternion(0.614766, -0.00430874, -0.0618261, 0.786271)
+bones/12/position = Vector3(3.24249e-05, 32.7332, -7.07992e-05)
+bones/12/rotation = Quaternion(0.787814, -0.132904, 0.0226657, 0.600976)
+bones/13/position = Vector3(15.5865, 44.5547, -3.11949)
+bones/13/rotation = Quaternion(0.430254, -0.138681, -0.077595, 0.88861)
+bones/14/position = Vector3(8.70169, 33.1505, -3.77112)
+bones/15/position = Vector3(-58.651, 112.443, 0.856319)
+bones/15/rotation = Quaternion(0.61889, -0.363413, 0.587626, 0.373632)
+bones/16/position = Vector3(-1.53452e-05, 137.113, 8.99925e-05)
+bones/16/rotation = Quaternion(0.0990919, -0.00235942, -0.484424, 0.8692)
+bones/17/position = Vector3(3.07482e-05, 154.7, 6.00954e-05)
+bones/17/rotation = Quaternion(-0.0205273, -0.000773133, -0.692956, 0.720688)
+bones/18/position = Vector3(2.2721e-05, 208.999, 7.00887e-05)
+bones/18/rotation = Quaternion(-0.129867, 0.125914, -0.101118, 0.978292)
+bones/19/position = Vector3(5.80214e-05, 22.6224, -7.04813e-05)
+bones/19/rotation = Quaternion(0.0899346, -0.0034114, 0.00808578, 0.995909)
+bones/20/position = Vector3(1.52588e-05, 30.7582, 3.74019e-05)
+bones/20/rotation = Quaternion(0.0967184, 0.00543831, -0.121108, 0.987901)
+bones/21/position = Vector3(-11.6024, 45.1707, -5.13098)
+bones/21/rotation = Quaternion(0.0834872, 0.0319261, 0.112806, 0.989588)
+bones/22/position = Vector3(-0.635964, 30.0609, -7.42094)
+bones/23/rotation = Quaternion(0.131063, 0.21577, 0.93899, -0.233588)
+bones/24/position = Vector3(6.88443e-06, 290.108, 3.01542e-05)
+bones/24/rotation = Quaternion(-0.464702, 0.0365857, -0.034051, 0.884055)
+bones/25/position = Vector3(-1.00827e-05, 220.807, 3.93941e-06)
+bones/25/rotation = Quaternion(0.665371, -0.114048, -0.0894509, 0.732307)
+bones/26/position = Vector3(4.25413e-06, 231.123, 1.60581e-05)
+bones/26/rotation = Quaternion(0.228624, -0.113766, 0.0269117, 0.96647)
+bones/27/position = Vector3(-6.97374e-06, 102.726, -8.3447e-07)
+bones/28/rotation = Quaternion(-0.0697218, 0.108936, 0.981394, 0.141908)
+bones/29/position = Vector3(-9.13255e-07, 290.113, 7.22659e-06)
+bones/29/rotation = Quaternion(-0.493045, -0.00527928, -0.0352129, 0.869275)
+bones/30/position = Vector3(-2.60413e-06, 220.78, -1.2663e-05)
+bones/30/rotation = Quaternion(0.760786, 0.137699, 0.126266, 0.621531)
+bones/31/position = Vector3(-1.69326e-05, 230.654, -3.14828e-06)
+bones/31/rotation = Quaternion(0.229133, 0.114132, -0.027063, 0.966302)
+bones/32/position = Vector3(-2.80144e-06, 102.342, 5.96033e-07)
+
+[node name="AssassinEventDebug" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="HUD_Pause_Menu" parent="." instance=ExtResource("23_iqyxy")]
+
+[connection signal="citizen_arrived_parlor" from="Spawner" to="." method="_on_citizen_citizen_arrived_parlor"]
+[connection signal="choice_decided" from="HUD_Quests" to="." method="_on_hud_quests_choice_decided"]
+[connection signal="timeout" from="AssassinEventDebug" to="." method="_on_timer_timeout"]
+
+[editable path="Player"]
+[editable path="Assassin"]
+[editable path="Assassin/cat+anims"]

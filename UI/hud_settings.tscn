@@ -1,0 +1,156 @@
+[gd_scene load_steps=9 format=3 uid="uid://cy7x6e7sjykob"]
+
+[ext_resource type="Script" path="res://UI/hud_settings.gd" id="1_1iing"]
+[ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="1_eyvc0"]
+[ext_resource type="PackedScene" uid="uid://bk5jy3oi2kylh" path="res://UI/hud_component_button.tscn" id="2_k261x"]
+[ext_resource type="PackedScene" uid="uid://cfxeuyupoiu0x" path="res://UI/hud_component_slider.tscn" id="3_51m8l"]
+[ext_resource type="PackedScene" uid="uid://bnxw0wt15nop7" path="res://UI/hud_component_check_box.tscn" id="3_xvorx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydat1"]
+bg_color = Color(0.1, 0.1, 0.1, 0.74)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wvmy8"]
+font = ExtResource("1_eyvc0")
+font_size = 96
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_co0fn"]
+font = ExtResource("1_eyvc0")
+font_size = 32
+
+[node name="HUD_Settings" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_1iing")
+metadata/_edit_vertical_guides_ = []
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ydat1")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Settings"
+label_settings = SubResource("LabelSettings_wvmy8")
+horizontal_alignment = 1
+
+[node name="OptionsContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+
+[node name="MasterVolume" type="HBoxContainer" parent="MarginContainer/VBoxContainer/OptionsContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 180
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OptionsContainer/MasterVolume"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Master volume"
+label_settings = SubResource("LabelSettings_co0fn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider" parent="MarginContainer/VBoxContainer/OptionsContainer/MasterVolume" instance=ExtResource("3_51m8l")]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+size_x = 300.0
+max_value = 1.0
+step_value = 0.05
+value = 0.0
+
+[node name="MusicVolume" type="HBoxContainer" parent="MarginContainer/VBoxContainer/OptionsContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 180
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OptionsContainer/MusicVolume"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Music volume"
+label_settings = SubResource("LabelSettings_co0fn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider" parent="MarginContainer/VBoxContainer/OptionsContainer/MusicVolume" instance=ExtResource("3_51m8l")]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+size_x = 300.0
+max_value = 1.0
+step_value = 0.05
+value = 0.0
+
+[node name="SoundsVolume" type="HBoxContainer" parent="MarginContainer/VBoxContainer/OptionsContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme_override_constants/separation = 180
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OptionsContainer/SoundsVolume"]
+layout_mode = 2
+text = "Sounds volume"
+label_settings = SubResource("LabelSettings_co0fn")
+
+[node name="HSlider" parent="MarginContainer/VBoxContainer/OptionsContainer/SoundsVolume" instance=ExtResource("3_51m8l")]
+custom_minimum_size = Vector2(300, 40)
+layout_mode = 2
+size_x = 300.0
+max_value = 1.0
+step_value = 0.05
+value = 0.0
+
+[node name="FullScreenToggle" type="HBoxContainer" parent="MarginContainer/VBoxContainer/OptionsContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 457
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/OptionsContainer/FullScreenToggle"]
+layout_mode = 2
+text = "Fullscreen"
+label_settings = SubResource("LabelSettings_co0fn")
+
+[node name="CheckBox" parent="MarginContainer/VBoxContainer/OptionsContainer/FullScreenToggle" instance=ExtResource("3_xvorx")]
+layout_mode = 2
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="CancelButton" parent="MarginContainer/VBoxContainer/ButtonsContainer" instance=ExtResource("2_k261x")]
+layout_mode = 2
+text = "Exit"
+
+[node name="ConfirmButton" parent="MarginContainer/VBoxContainer/ButtonsContainer" instance=ExtResource("2_k261x")]
+layout_mode = 2
+text = "Save & Exit"
+
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/OptionsContainer/MasterVolume/HSlider" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/OptionsContainer/MusicVolume/HSlider" to="." method="_on_music_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/OptionsContainer/SoundsVolume/HSlider" to="." method="_on_sounds_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/OptionsContainer/FullScreenToggle/CheckBox" to="." method="_on_fullscreen_toggled"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]

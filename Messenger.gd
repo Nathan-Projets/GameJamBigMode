@@ -20,4 +20,4 @@ signal PROTECTION_USED(protection)
 
 signal INDICATOR_CHANGED
 
-signal GAME_OVER(reason)
+signal GAME_OVER(reason: String)

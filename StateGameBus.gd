@@ -6,5 +6,5 @@ signal START_GAME
 signal RESTART
 signal PAUSE
 signal RESUME
-signal SETTINGS(String)
+signal SETTINGS
 signal EXIT

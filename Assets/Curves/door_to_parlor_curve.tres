@@ -2,7 +2,7 @@
 
 [resource]
 _data = {
-"points": PackedVector3Array(0, 0, 0, -26.917, 0, 0, 26.917, 0, 71.995, 0, 0, 81.995, 0, 0, 0, 0, 0, -10),
-"tilts": PackedFloat32Array(0, 0)
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 66.115, -2.045, 0, 0, 0, 0, 0, 1.5, 0, 60, 0, 0, 1.77, 0.985, 0, -5.995, 7.377, 0, 60, 0, 0, 7.55, 0, 0, 0, 0, 0, 44.835, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
 }
-point_count = 2
+point_count = 5

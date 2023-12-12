@@ -41,36 +41,6 @@ tracks/0/keys = {
 }]
 }
 
-[sub_resource type="Animation" id="Animation_xkktc"]
-resource_name = "running"
-length = 0.72
-loop_mode = 1
-tracks/0/type = "animation"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("cat+anims/AnimationPlayer")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"clips": PackedStringArray("running"),
-"times": PackedFloat32Array(0)
-}
-
-[sub_resource type="Animation" id="Animation_asyqc"]
-resource_name = "sad"
-length = 2.4
-loop_mode = 1
-tracks/0/type = "animation"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("cat+anims/AnimationPlayer")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"clips": PackedStringArray("sad"),
-"times": PackedFloat32Array(0)
-}
-
 [sub_resource type="Animation" id="Animation_7dtov"]
 resource_name = "death"
 length = 3.7
@@ -130,6 +100,36 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0)
 }
 
+[sub_resource type="Animation" id="Animation_xkktc"]
+resource_name = "running"
+length = 0.72
+loop_mode = 1
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cat+anims/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("running"),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_asyqc"]
+resource_name = "sad"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("cat+anims/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("sad"),
+"times": PackedFloat32Array(0)
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_b1vg0"]
 _data = {
 "RESET": SubResource("Animation_jp3ve"),
@@ -143,7 +143,7 @@ _data = {
 }
 
 [node name="Citizen" type="CharacterBody3D"]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_plo2t")

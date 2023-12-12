@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0ukty11bxo3m"]
+
+[ext_resource type="PackedScene" uid="uid://4b1m4tnammw2" path="res://Assets/Meshes/throneroom.glb" id="1_kg32p"]
+
+[node name="throneroom" instance=ExtResource("1_kg32p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.5)

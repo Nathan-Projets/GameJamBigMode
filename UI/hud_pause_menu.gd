@@ -26,7 +26,8 @@ func _on_restart_button_pressed():
 
 
 func _on_settings_button_pressed():
-	pass # Replace with function body.
+	StateGame.SETTINGS.emit()
+	hide()
 
 
 func _on_main_menu_button_pressed():

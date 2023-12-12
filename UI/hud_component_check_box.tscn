@@ -1,0 +1,69 @@
+[gd_scene load_steps=8 format=3 uid="uid://bnxw0wt15nop7"]
+
+[ext_resource type="Script" path="res://UI/hud_component_check_box.gd" id="1_o4eo3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oel1k"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mxtio"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0h503"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vof8r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u316j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rg4g0"]
+
+[node name="CheckBox" type="Control"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 30.0
+offset_bottom = 30.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+script = ExtResource("1_o4eo3")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 30.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_oel1k")
+
+[node name="ColorRect" type="ColorRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mxtio")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0h503")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_vof8r")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_u316j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_rg4g0")
+flat = true
+
+[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]

@@ -94,7 +94,7 @@ func _on_citizen_dead(citizen: Node):
 
 func update_citizen_waiting():
 	for i in range(1, len(citizens)): 
-		citizens[i].target_wait = 0.05 + 0.05 * (number_of_citizens - i)
+		citizens[i].target_wait = 0.1 + 0.05 * (number_of_citizens - i)
 
 func get_actual_citizen() -> Node:
 	return citizens[0]

@@ -11,6 +11,7 @@ var tween : Tween
 
 var color_red: Color = Color("D32F2F")
 var color_green: Color = Color("3CD32F")
+var color_grey: Color = Color("c5c4bf")
 
 func _ready():
 	texture_rect.texture = indicator.icon
@@ -29,7 +30,7 @@ func update_gauge():
 	
 	var fill_progress_bar = progress_bar["theme_override_styles/fill"]
 	tween.parallel().tween_property(fill_progress_bar, "bg_color", color, 0.25).set_delay(0.1).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(fill_progress_bar, "bg_color", Color.WHITE, 0.2).set_delay(0.4).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(fill_progress_bar, "bg_color", color_grey, 0.2).set_delay(0.4).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 	
 	# not sure if I keep it but it spread particles at the tip of the gauge
 #	await get_tree().create_timer(0.2).timeout

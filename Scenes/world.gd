@@ -12,6 +12,11 @@ extends Node3D
 @onready var spawner = $Spawner
 @onready var player = $Player
 
+@onready var music_gameplay = $MusicGameplay
+
+var settings_component: PackedScene = preload("res://UI/hud_settings.tscn")
+var settings
+
 var is_resolving_quest: bool = false
 
 func _ready():
@@ -20,10 +25,15 @@ func _ready():
 	StateGame.RESTART.connect(restart)
 	StateGame.RESUME.connect(resume)
 	StateGame.PAUSE.connect(pause)
+	StateGame.SETTINGS.connect(setting)
 
 func _process(_delta):
 	if (Input.is_action_just_pressed("ui_cancel")):
 		StateGame.PAUSE.emit()
+
+func setting():
+	settings = settings_component.instantiate()
+	add_child(settings)
 
 func restart():
 	Load.load_scene(self, "res://Scenes/world.tscn")
