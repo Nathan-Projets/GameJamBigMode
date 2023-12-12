@@ -31,9 +31,6 @@ var processed: bool = false
 @onready var faction: Faction = null
 @export var problem: Quest
 
-func _ready():
-	pass
-
 func _physics_process(delta):
 	if not is_on_floor():
 		velocity.y -= gravity * delta

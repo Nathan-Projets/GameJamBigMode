@@ -1,10 +1,10 @@
-[gd_scene load_steps=39 format=3 uid="uid://q23ig1jti2gr"]
+[gd_scene load_steps=43 format=3 uid="uid://q23ig1jti2gr"]
 
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
 [ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="2_0ikhw"]
 [ext_resource type="Resource" uid="uid://cp3sy0orkcvi2" path="res://Resources/Indicators/Indicators.tres" id="3_7kwhe"]
 [ext_resource type="PackedScene" uid="uid://dopk7o775cgg2" path="res://Prefabs/guard.tscn" id="3_taxbf"]
-[ext_resource type="PackedScene" uid="uid://bkxx47a06wt1o" path="res://Prefabs/throne_room.tscn" id="3_tvloa"]
+[ext_resource type="Resource" uid="uid://cbwikwqg8rqd5" path="res://Resources/Wins/WinEvents.tres" id="4_mwptn"]
 [ext_resource type="PackedScene" uid="uid://d0ukty11bxo3m" path="res://Prefabs/throneroom.tscn" id="4_r4tmw"]
 [ext_resource type="PackedScene" uid="uid://odmfvlgmllvv" path="res://UI/HUD_Quests.tscn" id="5_7heho"]
 [ext_resource type="Curve3D" uid="uid://h7puylnui8yo" path="res://Assets/Curves/door_to_parlor_curve.tres" id="5_c5vy5"]
@@ -22,8 +22,11 @@
 [ext_resource type="PackedScene" uid="uid://i45odjcvake8" path="res://Prefabs/quest_generator.tscn" id="19_pjgsi"]
 [ext_resource type="Script" path="res://Scenes/QuestManager.gd" id="20_c01qf"]
 [ext_resource type="Script" path="res://Scenes/EventManager.gd" id="21_0i4cl"]
+[ext_resource type="PackedScene" uid="uid://byo4tveecqxlo" path="res://UI/hud_win.tscn" id="21_dlre1"]
+[ext_resource type="Resource" uid="uid://d1hhx7vjc883m" path="res://Resources/Quests/8_NeighboursQuests.tres" id="22_buyu5"]
 [ext_resource type="PackedScene" uid="uid://bk1opqi2075sh" path="res://Prefabs/assassin.tscn" id="22_v2ave"]
 [ext_resource type="PackedScene" uid="uid://nnspxg3n1scc" path="res://UI/hud_pause_menu.tscn" id="23_hibk8"]
+[ext_resource type="Script" path="res://Scenes/ArmyCoup.gd" id="25_8ynic"]
 [ext_resource type="AudioStream" uid="uid://cv33vit8hnxjf" path="res://Assets/Audio/Music/Castle_Game_Over.mp3" id="25_hbcow"]
 
 [sub_resource type="Gradient" id="Gradient_kfge6"]
@@ -75,6 +78,10 @@ size = Vector3(70, 2, 176)
 [sub_resource type="BoxMesh" id="BoxMesh_mnjxn"]
 size = Vector3(70, 2, 176)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_aapqp"]
+height = 0.05
+radius = 2.0
+
 [sub_resource type="Animation" id="Animation_rqhfh"]
 length = 0.001
 tracks/0/type = "value"
@@ -92,6 +99,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_kkm41"]
 resource_name = "army_coup"
+length = 15.0
 
 [sub_resource type="Animation" id="Animation_ey0tb"]
 resource_name = "assassination"
@@ -197,6 +205,7 @@ loop = true
 script = ExtResource("1_yelt7")
 factions = ExtResource("8_jnbga")
 indicators = ExtResource("3_7kwhe")
+win_events = ExtResource("4_mwptn")
 
 [node name="Lights" type="Node3D" parent="."]
 transform = Transform3D(-0.961742, 0.249292, -0.113609, 0, 0.414693, 0.909962, 0.273959, 0.875147, -0.398828, 0, 0, 0)
@@ -221,7 +230,7 @@ transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 0, 6, 57)
 
 [node name="Ground" type="StaticBody3D" parent="throneroom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.92684, 0)
-collision_layer = 4
+collision_layer = 7
 collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="throneroom/Ground"]
@@ -231,55 +240,56 @@ shape = SubResource("BoxShape3D_c3kmo")
 visible = false
 mesh = SubResource("BoxMesh_mnjxn")
 
-[node name="throne_room" parent="." instance=ExtResource("3_tvloa")]
-process_mode = 4
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -16, 17)
-visible = false
+[node name="Ground2" type="StaticBody3D" parent="throneroom"]
 
-[node name="Ground" type="StaticBody3D" parent="throne_room"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 15.2191, 0)
-collision_layer = 4
-collision_mask = 7
+[node name="CollisionShape3D" type="CollisionShape3D" parent="throneroom/Ground2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.902183, -14.8783)
+shape = SubResource("CylinderShape3D_aapqp")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="throne_room/Ground"]
-shape = SubResource("BoxShape3D_c3kmo")
+[node name="Ground3" type="StaticBody3D" parent="throneroom"]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="throne_room/Ground"]
-visible = false
-mesh = SubResource("BoxMesh_mnjxn")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="throneroom/Ground3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0128717, -0.851484, -14.9674)
+shape = SubResource("CylinderShape3D_aapqp")
+
+[node name="Ground4" type="StaticBody3D" parent="throneroom"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="throneroom/Ground4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0128717, -0.782293, -15.0923)
+shape = SubResource("CylinderShape3D_aapqp")
+
+[node name="Ground5" type="StaticBody3D" parent="throneroom"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="throneroom/Ground5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0128717, -0.738975, -15.2057)
+shape = SubResource("CylinderShape3D_aapqp")
 
 [node name="Player" parent="." instance=ExtResource("2_0ikhw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -25.893)
-
-[node name="Camera3D" parent="Player/Head" index="0"]
-transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, 0, 2.53518e-06, 0, -1, 0, 0, 0)
-
-[node name="AnimationPlayer" parent="Player" index="2"]
-blend_times = [&"No_nod", &"No_nod", 0.1, &"No_nod", &"Yes_nod", 0.1]
 
 [node name="Guards" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.103778, 0.480653, -2.07364)
 
 [node name="Guard" parent="Guards" instance=ExtResource("3_taxbf")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, 1.24393, -22.2954)
+transform = Transform3D(-1.5, 0, 1.31134e-07, 0, 1.5, 0, -1.31134e-07, 0, -1.5, -4, 1.24393, -21.7097)
 
 [node name="Guard2" parent="Guards" instance=ExtResource("3_taxbf")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, 0.551812, -19.8055)
+transform = Transform3D(-1.5, 0, -1.31134e-07, 0, 1.5, 0, 1.31134e-07, 0, -1.5, -4, 0.59429, -19.4087)
 
 [node name="Guard3" parent="Guards" instance=ExtResource("3_taxbf")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -4, -0.189672, -17.4179)
+transform = Transform3D(-1.5, 0, -1.31134e-07, 0, 1.5, 0, 1.31134e-07, 0, -1.5, -4, 0, -17.418)
 
 [node name="Guard4" parent="Guards" instance=ExtResource("3_taxbf")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 1.24393, -22.2954)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4, 1.244, -21.71)
 
 [node name="Guard5" parent="Guards" instance=ExtResource("3_taxbf")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, 0.551812, -19.8055)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4, 0.594, -19.806)
 
 [node name="Guard6" parent="Guards" instance=ExtResource("3_taxbf")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, -1, 0, 4.37114e-08, 4, -0.189672, -17.4179)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4, 0, -17.418)
 
 [node name="Spawner" parent="." instance=ExtResource("9_npscp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24896, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.249, 0)
 curve = ExtResource("5_c5vy5")
 quests_categories = Array[Resource("res://Resources/Quests/Quests.gd")]([ExtResource("9_lh44q"), ExtResource("10_v52ph"), ExtResource("11_mqibd"), ExtResource("12_2h8hf"), ExtResource("13_u5syn"), ExtResource("14_d5en4"), ExtResource("15_e5tpc")])
 factions = ExtResource("8_jnbga")
@@ -295,16 +305,22 @@ process_mode = 3
 [node name="HUD_GameOver" parent="." instance=ExtResource("11_jxco7")]
 visible = false
 
+[node name="HUD_Win" parent="." instance=ExtResource("21_dlre1")]
+visible = false
+
 [node name="QuestManager" type="Node" parent="."]
 script = ExtResource("20_c01qf")
 indicators = ExtResource("3_7kwhe")
-quests_categories = Array[Resource("res://Resources/Quests/Quests.gd")]([ExtResource("9_lh44q"), ExtResource("10_v52ph"), ExtResource("11_mqibd"), ExtResource("12_2h8hf"), ExtResource("13_u5syn"), ExtResource("14_d5en4"), ExtResource("15_e5tpc")])
+quests_categories = Array[Resource("res://Resources/Quests/Quests.gd")]([ExtResource("9_lh44q"), ExtResource("10_v52ph"), ExtResource("11_mqibd"), ExtResource("12_2h8hf"), ExtResource("13_u5syn"), ExtResource("14_d5en4"), ExtResource("15_e5tpc"), ExtResource("22_buyu5")])
 
 [node name="QuestGenerator" parent="QuestManager" instance=ExtResource("19_pjgsi")]
 
 [node name="EventManager" type="Node" parent="."]
 script = ExtResource("21_0i4cl")
 factions = ExtResource("8_jnbga")
+
+[node name="ArmyCoup" type="Node" parent="EventManager"]
+script = ExtResource("25_8ynic")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -314,9 +330,6 @@ libraries = {
 [node name="Assassin" parent="." instance=ExtResource("22_v2ave")]
 transform = Transform3D(-6.55671e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.55671e-08, 2.52064, 1.74806, -25.3042)
 visible = false
-
-[node name="Hand" parent="Assassin/Visuals" index="2"]
-transform = Transform3D(0.3, 0, 0, 0, 0.0148578, -0.299632, 0, 0.299632, 0.0148578, 0.742502, 0.977552, 0.306828)
 
 [node name="Skeleton3D" parent="Assassin/cat+anims/Armature_walking_skin" index="0"]
 bones/0/position = Vector3(30.2192, -37.7892, -575.485)

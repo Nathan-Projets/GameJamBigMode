@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://cwsm41xc4suug"]
+
+[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_i6nkg"]
+[ext_resource type="Texture2D" uid="uid://bt8lnqa5dhmnr" path="res://Assets/Sprites/UI/indicators/neighbours.png" id="1_jqcul"]
+
+[resource]
+script = ExtResource("1_i6nkg")
+uid = "Neighbours"
+name = "Neighbours"
+type = 1
+value = 50.0
+icon = ExtResource("1_jqcul")

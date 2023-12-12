@@ -1,7 +1,7 @@
 extends Node
 
 signal MAIN_MENU(String)
-signal NEW_GAME(String)
+signal NEW_GAME
 signal START_GAME
 signal RESTART
 signal PAUSE

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Condition" load_steps=3 format=3 uid="uid://c7yb1rsy37bjm"]
+
+[ext_resource type="Resource" uid="uid://cf1l6cc2muesn" path="res://Resources/Indicators/DarkGuildTrust.tres" id="1_8auii"]
+[ext_resource type="Script" path="res://Resources/Conditions/Condition.gd" id="2_3ad2f"]
+
+[resource]
+script = ExtResource("2_3ad2f")
+indicator = ExtResource("1_8auii")
+type = 2
+threshold = 80.0

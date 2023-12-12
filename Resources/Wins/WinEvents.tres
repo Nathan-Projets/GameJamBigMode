@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WinEvents" load_steps=4 format=3 uid="uid://cbwikwqg8rqd5"]
+
+[ext_resource type="Script" path="res://Resources/Wins/WinEvents.gd" id="1_3unls"]
+[ext_resource type="Resource" uid="uid://cm48vodiqjlmv" path="res://Resources/Wins/GeneralWinEvent.tres" id="1_r4g0d"]
+[ext_resource type="Resource" uid="uid://bj0vrb6scu53x" path="res://Resources/Wins/TestWin.tres" id="2_jim5c"]
+
+[resource]
+script = ExtResource("1_3unls")
+events = Array[Resource("res://Resources/Wins/WinEvent.gd")]([ExtResource("1_r4g0d"), ExtResource("2_jim5c")])

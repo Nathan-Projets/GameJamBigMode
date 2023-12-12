@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Quests" load_steps=3 format=3 uid="uid://d1hhx7vjc883m"]
+
+[ext_resource type="Script" path="res://Resources/Quests/Quests.gd" id="1_huypd"]
+[ext_resource type="Resource" uid="uid://did20m4vhw172" path="res://Resources/Factions/Neighbours.tres" id="1_veuh1"]
+
+[resource]
+script = ExtResource("1_huypd")
+quests = Array[Resource("res://Resources/Quests/Quest.gd")]([])
+faction = ExtResource("1_veuh1")

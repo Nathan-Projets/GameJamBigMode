@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Indicator" load_steps=3 format=3 uid="uid://bgbq5g1n34jea"]
 
+[ext_resource type="Texture2D" uid="uid://c84iho0rl3wil" path="res://Assets/Sprites/UI/indicators/merchants.png" id="1_jhmgw"]
 [ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="1_l8am7"]
-[ext_resource type="Texture2D" uid="uid://vtug2coh1g00" path="res://Assets/Sprites/merchants-icon.png" id="1_qqrwl"]
 
 [resource]
 script = ExtResource("1_l8am7")
@@ -9,4 +9,4 @@ uid = "Merchants"
 name = "Merchants"
 type = 0
 value = 50.0
-icon = ExtResource("1_qqrwl")
+icon = ExtResource("1_jhmgw")

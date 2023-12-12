@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Condition" load_steps=2 format=3 uid="uid://orpy1blaatp4"]
+
+[ext_resource type="Script" path="res://Resources/Conditions/Condition.gd" id="1_2bjgx"]
+
+[resource]
+script = ExtResource("1_2bjgx")
+type = 0
+threshold = 0.0

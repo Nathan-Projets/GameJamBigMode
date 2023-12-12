@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="Indicators" load_steps=8 format=3 uid="uid://cp3sy0orkcvi2"]
+[gd_resource type="Resource" script_class="Indicators" load_steps=11 format=3 uid="uid://cp3sy0orkcvi2"]
 
 [ext_resource type="Script" path="res://Resources/Indicators/Indicators.gd" id="1_8n0dl"]
 [ext_resource type="Resource" uid="uid://ddit60d10sqml" path="res://Resources/Indicators/CitizenTrust.tres" id="1_ynsk8"]
@@ -7,7 +7,10 @@
 [ext_resource type="Resource" uid="uid://cf1l6cc2muesn" path="res://Resources/Indicators/DarkGuildTrust.tres" id="4_ha0ut"]
 [ext_resource type="Resource" uid="uid://dveq7mr87wqce" path="res://Resources/Indicators/MageGuildTrust.tres" id="4_k8yvw"]
 [ext_resource type="Resource" uid="uid://c7655dik3sopc" path="res://Resources/Indicators/MilitaryTrust.tres" id="5_4j6kb"]
+[ext_resource type="Resource" uid="uid://bgbq5g1n34jea" path="res://Resources/Indicators/Merchants.tres" id="7_uw0ob"]
+[ext_resource type="Resource" uid="uid://bbob4xvdo4by1" path="res://Resources/Indicators/Family.tres" id="8_n2o0p"]
+[ext_resource type="Resource" uid="uid://cwsm41xc4suug" path="res://Resources/Indicators/NeighboursTrust.tres" id="9_2c8h0"]
 
 [resource]
 script = ExtResource("1_8n0dl")
-indicators = Array[Resource("res://Resources/Indicators/Indicator.gd")]([ExtResource("2_iikr0"), ExtResource("1_ynsk8"), ExtResource("4_ha0ut"), ExtResource("4_k8yvw"), ExtResource("5_4j6kb"), ExtResource("3_dmjqn")])
+indicators = Array[Resource("res://Resources/Indicators/Indicator.gd")]([ExtResource("2_iikr0"), ExtResource("1_ynsk8"), ExtResource("4_ha0ut"), ExtResource("4_k8yvw"), ExtResource("5_4j6kb"), ExtResource("3_dmjqn"), ExtResource("7_uw0ob"), ExtResource("8_n2o0p"), ExtResource("9_2c8h0")])

@@ -11,13 +11,13 @@ var fullscreen_old_value
 @onready var fullscreen_toggle = $MarginContainer/VBoxContainer/OptionsContainer/FullScreenToggle/CheckBox
 
 func _ready():
-	master_volume.value = db_to_linear(Save.data.master_volume)
+	master_volume.value = Save.data.master_volume
 	master_old_value = master_volume.value
 	
-	music_volume.value = db_to_linear(Save.data.music_volume)
+	music_volume.value = Save.data.music_volume
 	music_old_value = music_volume.value
 	
-	sounds_volume.value = db_to_linear(Save.data.sound_volume)
+	sounds_volume.value = Save.data.sound_volume
 	sounds_old_value = sounds_volume.value
 	
 	fullscreen_toggle.button_pressed = Save.data.fullscreen
@@ -32,9 +32,9 @@ func _on_cancel_button_pressed() -> void:
 	quit()
 
 func _on_confirm_button_pressed() -> void:
-	Save.data.master_volume = linear_to_db(master_volume.value)
-	Save.data.music_volume = linear_to_db(music_volume.value)
-	Save.data.sound_volume = linear_to_db(sounds_volume.value)
+	Save.data.master_volume = master_volume.value
+	Save.data.music_volume = music_volume.value
+	Save.data.sound_volume = sounds_volume.value
 	Save.data.fullscreen = fullscreen_toggle.button_pressed
 	Save.save_data()
 	quit()

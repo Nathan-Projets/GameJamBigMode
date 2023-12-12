@@ -20,8 +20,8 @@ func _on_resume_button_pressed():
 
 
 func _on_restart_button_pressed():
-	StateGame.RESTART.emit()
 	StateGame.RESUME.emit()
+	StateGame.RESTART.emit()
 	hide()
 
 

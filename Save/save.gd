@@ -1,7 +1,5 @@
 extends Node
 
-signal finished
-
 const SAVE_FILE = "user://config_file.save"
 
 var data = {}
@@ -21,9 +19,10 @@ func load_data():
 			"fullscreen": true
 		}
 		save_data()
+	print("Settings loaded.")
+	Messenger.MUSIC_LOADED.emit()
 
 func save_data():
 	var file = FileAccess.open(SAVE_FILE, FileAccess.WRITE)
 	file.store_var(data)
 	file = null
-	emit_signal("finished")

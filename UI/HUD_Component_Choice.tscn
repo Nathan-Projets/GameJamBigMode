@@ -1,8 +1,7 @@
-[gd_scene load_steps=27 format=3 uid="uid://dsu3jrms0wt5u"]
+[gd_scene load_steps=26 format=3 uid="uid://dsu3jrms0wt5u"]
 
 [ext_resource type="Script" path="res://UI/HUD_Component_Choice.gd" id="1_cosi1"]
 [ext_resource type="Texture2D" uid="uid://bjod12dqx3eql" path="res://Assets/Sprites/UI/elements/background-answer-animated2-Sheet-Sheet.png" id="2_45ku8"]
-[ext_resource type="Resource" uid="uid://cdh6kymuol0m4" path="res://Resources/Choices/1_1/yes.tres" id="2_xn65t"]
 [ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="3_biw7n"]
 [ext_resource type="FontFile" uid="uid://bs5arp66vifmi" path="res://Assets/Fonts/Magra-Regular.ttf" id="4_5fdbw"]
 
@@ -128,7 +127,6 @@ offset_right = 275.0
 offset_bottom = 160.0
 script = ExtResource("1_cosi1")
 description = "YES"
-choice_resource = ExtResource("2_xn65t")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(137, 165)
@@ -171,6 +169,14 @@ vertical_alignment = 1
 [node name="TitleConsequenceLabel" type="Label" parent="AnimatedSprite2D/MarginContainer/AnswerContainer"]
 layout_mode = 2
 text = "Consequences"
+label_settings = SubResource("LabelSettings_c1jh3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TitleNoConsequenceLabel" type="Label" parent="AnimatedSprite2D/MarginContainer/AnswerContainer"]
+visible = false
+layout_mode = 2
+text = "No consequences"
 label_settings = SubResource("LabelSettings_c1jh3")
 horizontal_alignment = 1
 vertical_alignment = 1

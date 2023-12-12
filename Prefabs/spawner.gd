@@ -4,6 +4,7 @@ signal citizen_arrived_parlor
 signal citizen_exited
 
 var citizen_component: PackedScene = preload("res://Prefabs/citizen.tscn")
+var guard_component: PackedScene = preload("res://Prefabs/guard.tscn") 
 
 @export var quests_categories: Array[Quests] = []
 @export var factions: Factions
@@ -11,20 +12,60 @@ var citizen_component: PackedScene = preload("res://Prefabs/citizen.tscn")
 
 @onready var spawn_timer = $SpawnTimer
 @onready var citizens: Array = []
+@onready var player = $"../Player"
+
+var stop: bool = false
 
 func _ready():
 	randomize()
+	Messenger.GAME_OVER.connect(game_over)
+	Messenger.WIN.connect(win)
 
 func _process(_delta):
-	if citizens.size() > 0 :
-		if !citizens[0].processed:
-			citizens[0].go_to_parlor()
-		update_citizen_waiting()
+	if !stop:
+		if citizens.size() > 0 :
+			if !citizens[0].processed:
+				citizens[0].go_to_parlor()
+			update_citizen_waiting()
+
+func win(_event: WinEvent):
+	stop_spawn()
+
+func game_over(_reason: String):
+	stop_spawn()
+
+func stop_spawn():
+	stop = true
+	for citizen in citizens:
+		citizen.get_parent().queue_free()
+		citizen.queue_free()
+	citizens.clear()
 
 func spawn():
-	if (citizens.size() <= number_of_citizens):
-		spawn_citizen()
+	if !stop:
+		if (citizens.size() <= number_of_citizens):
+			spawn_citizen()
 
+func spawn_guards():
+	for citizen in citizens:
+		citizen.kill()
+	spawn_timer.stop()
+	
+	var origin = curve.get_point_position(0)
+	
+	for _n in 5:
+		for i in range(-2, 3):
+			if i == 0:
+				continue
+			var guard = guard_component.instantiate()
+			guard.rotation.y = deg_to_rad(-90.0)
+			guard.scale = Vector3(1.5, 1.5, 1.5)
+			add_child(guard)
+			guard.global_transform.origin = Vector3(origin.x + 5.0 * i, origin.y, origin.z)
+			guard.army_coup(Vector3(origin.x + 1.0 * i, origin.y, player.position.z + 10.0))
+		await get_tree().create_timer(0.5).timeout
+
+# Called by world animation player
 func spawn_citizen_revolt(number: int):
 	for citizen in citizens:
 		citizen.kill()
@@ -97,4 +138,7 @@ func update_citizen_waiting():
 		citizens[i].target_wait = 0.1 + 0.05 * (number_of_citizens - i)
 
 func get_actual_citizen() -> Node:
-	return citizens[0]
+	if citizens.size() > 0:
+		return citizens[0]
+	else:
+		return null

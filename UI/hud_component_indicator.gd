@@ -12,7 +12,7 @@ var color_red: Color = Color("D32F2F")
 var color_green: Color = Color("3CD32F")
 
 func _ready():
-	texture_rect = indicator.icon
+	texture_rect.texture = indicator.icon
 	indicator_label.text = indicator.name
 	amount_label.text = str(indicator.value)
 	Messenger.INDICATOR_CHANGED.connect(update_labels)

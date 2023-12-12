@@ -21,10 +21,10 @@ func _ready():
 
 func animate_arrival_and_departure():
 	tween = create_tween()
-	tween.tween_property(self, "position:y", final_pos_y, 0.4).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "position:y", final_pos_y, 0.5).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 	await get_tree().create_timer(4.0).timeout
 	tween = create_tween()
-	tween.tween_property(self, "position:y", start_pos_y, 0.4).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
+	tween.tween_property(self, "position:y", start_pos_y, 0.5).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
 	await get_tree().create_timer(0.5).timeout
 	queue_free()
 

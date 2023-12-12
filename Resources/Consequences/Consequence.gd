@@ -9,5 +9,6 @@ class_name Consequence
 
 func _handle(target_object: Node):
 	indicator._set_indicator(amount)
-	if (target_object.has_method(function)):
-		target_object.call(function)
+	if not (target_object == null):
+		if (target_object.has_method(function)):
+			target_object.call(function)

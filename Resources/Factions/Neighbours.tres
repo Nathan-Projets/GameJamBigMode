@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Faction" load_steps=2 format=3 uid="uid://did20m4vhw172"]
+
+[ext_resource type="Script" path="res://Resources/Factions/Faction.gd" id="1_n4uag"]
+
+[resource]
+script = ExtResource("1_n4uag")
+name = "Neighbours"
+events = Array[Resource("res://Resources/Events/Event.gd")]([])
+protections = Array[Resource("res://Resources/Protections/Protection.gd")]([])

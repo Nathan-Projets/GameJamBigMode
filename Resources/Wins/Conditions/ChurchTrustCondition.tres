@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Condition" load_steps=3 format=3 uid="uid://f0quh1cvcsg3"]
+
+[ext_resource type="Resource" uid="uid://bnppm63nft2a8" path="res://Resources/Indicators/ChurchInfluence.tres" id="1_1v0og"]
+[ext_resource type="Script" path="res://Resources/Conditions/Condition.gd" id="2_667vi"]
+
+[resource]
+script = ExtResource("2_667vi")
+indicator = ExtResource("1_1v0og")
+type = 2
+threshold = 80.0

@@ -20,8 +20,8 @@ config/icon="res://icon.svg"
 Messenger="*res://Messenger.gd"
 GlobalVariable="*res://XMLParser.gd"
 StateGame="*res://StateGameBus.gd"
-Load="*res://Load.gd"
 Save="*res://Save/save.gd"
+Load="*res://Load.gd"
 GlobalSettings="*res://GlobalSettings.gd"
 
 [display]

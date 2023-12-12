@@ -10,3 +10,11 @@ func get_indicator(indicator_name: String) -> Indicator:
 		if indicator.uid.to_lower() == indicator_name.to_lower():
 			return indicator
 	return null
+
+func reset():
+	for indicator in indicators:
+		indicator._reset()
+
+func init():
+	for indicator in indicators:
+		indicator.init()

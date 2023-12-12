@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Condition" load_steps=3 format=3 uid="uid://dqwrm5ybyf5ly"]
+
+[ext_resource type="Resource" uid="uid://c7655dik3sopc" path="res://Resources/Indicators/MilitaryTrust.tres" id="1_q5f3b"]
+[ext_resource type="Script" path="res://Resources/Conditions/Condition.gd" id="2_nng2f"]
+
+[resource]
+script = ExtResource("2_nng2f")
+indicator = ExtResource("1_q5f3b")
+type = 2
+threshold = 80.0

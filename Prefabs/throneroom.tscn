@@ -1,6 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://d0ukty11bxo3m"]
+[gd_scene load_steps=3 format=3 uid="uid://d0ukty11bxo3m"]
 
 [ext_resource type="PackedScene" uid="uid://4b1m4tnammw2" path="res://Assets/Meshes/throneroom.glb" id="1_kg32p"]
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_j274n"]
+height = 0.05
+radius = 2.0
+
 [node name="throneroom" instance=ExtResource("1_kg32p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="57"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.902183, -14.8975)
+shape = SubResource("CylinderShape3D_j274n")

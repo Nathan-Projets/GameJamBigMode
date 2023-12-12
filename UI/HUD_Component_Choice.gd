@@ -11,6 +11,7 @@ var consequence_component: PackedScene = preload("res://UI/hud_component_consequ
 @onready var title_label = $AnimatedSprite2D/MarginContainer/AnswerContainer/TitleLabel
 @onready var answer_label = $AnimatedSprite2D/MarginContainer/AnswerContainer/AnswerLabel
 @onready var button = $Button
+@onready var title_no_consequence_label = $AnimatedSprite2D/MarginContainer/AnswerContainer/TitleNoConsequenceLabel
 @onready var title_consequence_label = $AnimatedSprite2D/MarginContainer/AnswerContainer/TitleConsequenceLabel
 @onready var consequences_labels = $"AnimatedSprite2D/MarginContainer/AnswerContainer/ConsequencesLabels"
 
@@ -49,6 +50,7 @@ func is_inside_panel(pos: Vector2) -> bool:
 	return false
 
 func hide_consequences():
+	title_no_consequence_label.hide()
 	title_consequence_label.hide()
 	consequences_labels.hide()
 
@@ -59,7 +61,10 @@ func show_consequences():
 		tween.parallel().tween_property(animated_sprite_2d, "speed_scale", 2.0, 1.0).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 		tween.parallel().tween_property(self, "size:y", 330, 0.5).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)		
 		await animated_sprite_2d.animation_finished
-		title_consequence_label.show()
-		consequences_labels.show()
+		if consequences_labels.get_child_count() > 0:
+			title_consequence_label.show()
+			consequences_labels.show()
+		else:
+			title_no_consequence_label.show()
 		await get_tree().create_timer(0.7).timeout
 		emit_signal("choice", choice_resource)

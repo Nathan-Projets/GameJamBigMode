@@ -2,6 +2,7 @@ extends Node3D
 
 @export var factions: Factions
 @export var indicators: Indicators
+@export var win_events: WinEvents
 
 @onready var animation_player = $AnimationPlayer
 
@@ -17,6 +18,8 @@ extends Node3D
 var settings_component: PackedScene = preload("res://UI/hud_settings.tscn")
 var settings
 
+var win_component: PackedScene = preload("res://UI/hud_component_event.tscn")
+
 var is_resolving_quest: bool = false
 
 func _ready():
@@ -26,6 +29,7 @@ func _ready():
 	StateGame.RESUME.connect(resume)
 	StateGame.PAUSE.connect(pause)
 	StateGame.SETTINGS.connect(setting)
+	Messenger.WIN.connect(win)
 
 func _process(_delta):
 	if (Input.is_action_just_pressed("ui_cancel")):
@@ -37,6 +41,14 @@ func setting():
 
 func restart():
 	Load.load_scene(self, "res://Scenes/world.tscn")
+
+func win(event: WinEvent):
+	var child_win = win_component.instantiate()
+	child_win.name_event = event.name
+	child_win.description_text = event.description
+	add_child(child_win)
+	await child_win.tree_exited
+	Messenger.WIN_HUD.emit()
 
 func pause():
 	get_tree().paused = true
@@ -66,7 +78,10 @@ func _on_hud_quests_choice_decided(choice: Choice):
 			pass
 	choice._handle(spawner.get_actual_citizen())
 	handle_aftermath()
-	spawner.get_actual_citizen().kick_out()
+	handle_win()
+	var citizen = spawner.get_actual_citizen()
+	if citizen:
+		spawner.get_actual_citizen().kick_out()
 	player.unlock()
 	Messenger.REQUEST_RESOLVED.emit()
 
@@ -74,15 +89,19 @@ func handle_aftermath():
 	for faction in factions.factions:
 		faction._manage()
 
+func handle_win():
+	for event in win_events.events:
+		event._check_and_handle()
+
 # Testing purpose only
 func _on_timer_timeout():
-	var event = load("res://Resources/Events/AssassinationEvent.tres")
-	var faction = load("res://Resources/Factions/DarkGuild.tres")
+	var event = load("res://Resources/Events/ArmyCoupEvent.tres")
+	var faction = load("res://Resources/Factions/Military.tres")
+
+#	var event = load("res://Resources/Events/MagesPuppetEvent.tres")
+#	var faction = load("res://Resources/Factions/MageGuild.tres")
 	$HUD_Indicators.hide()
 	$HUD_Quests.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Messenger.EVENT.emit(event)
-	Messenger.EVENT_ASSASSINATION.emit(event, faction)
-
-func _on_button_pressed():
-	StateGame.PAUSE.emit()
+	Messenger.EVENT_ARMY_COUP.emit(event, faction)

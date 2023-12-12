@@ -16,6 +16,7 @@ bg_color = Color(1, 1, 1, 1)
 [node name="HSlider" type="Control"]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 3
+anchors_preset = 0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7y6n0")

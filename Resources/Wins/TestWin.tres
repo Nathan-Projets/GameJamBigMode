@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="WinEvent" load_steps=3 format=3 uid="uid://bj0vrb6scu53x"]
+
+[ext_resource type="Script" path="res://Resources/Wins/WinEvent.gd" id="1_7mcqd"]
+[ext_resource type="Resource" uid="uid://qb5axbk7bqgf" path="res://Resources/Wins/Conditions/TestCitizenTrust.tres" id="1_l5bxm"]
+
+[resource]
+script = ExtResource("1_7mcqd")
+uid = "test_win"
+name = "TEST WIN"
+description = "This is only a win by testing, nothing to show off"
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_l5bxm")])

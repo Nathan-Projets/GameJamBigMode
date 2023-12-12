@@ -15,6 +15,7 @@ func setting():
 
 func _on_play_button_pressed():
 	audio_stream_player.stop()
+	StateGame.NEW_GAME.emit()
 	Load.load_scene(self, "res://Scenes/world.tscn")
 
 func _on_settings_button_pressed():

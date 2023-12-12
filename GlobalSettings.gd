@@ -8,6 +8,15 @@ extends Node
 @onready var bus_music := AudioServer.get_bus_index(audio_bus_music)
 @onready var bus_sounds := AudioServer.get_bus_index(audio_bus_sound)
 
+func _ready():
+	init()
+
+func init():
+	update_master_volume(Save.data.master_volume)
+	update_music_volume(Save.data.music_volume)
+	update_sounds_volume(Save.data.sound_volume)
+	toggle_fullscreen(Save.data.fullscreen)
+
 func update_master_volume(volume: float) -> void:
 	if bus_master == -1:
 		print("No bus of this name: ", bus_master)
