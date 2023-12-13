@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://i48hg2hpkst4" path="res://Resources/Factions/Factions.tres" id="2_712r8"]
 [ext_resource type="Resource" uid="uid://cp3sy0orkcvi2" path="res://Resources/Indicators/Indicators.tres" id="3_iso0w"]
 [ext_resource type="PackedScene" uid="uid://bkxx47a06wt1o" path="res://Prefabs/throne_room.tscn" id="4_w3wrw"]
-[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="5_gpx1x"]
+[ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/Player.tscn" id="5_gpx1x"]
 [ext_resource type="PackedScene" uid="uid://dopk7o775cgg2" path="res://Prefabs/guard.tscn" id="6_5dvoh"]
 [ext_resource type="PackedScene" uid="uid://bd3itdxuwe126" path="res://Prefabs/spawner.tscn" id="7_61q4e"]
 [ext_resource type="Curve3D" uid="uid://h7puylnui8yo" path="res://Assets/Curves/door_to_parlor_curve.tres" id="8_n0bxl"]

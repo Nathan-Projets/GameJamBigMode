@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://cn2gyetm7gflg"]
 
-[ext_resource type="Script" path="res://Prefabs/player.gd" id="1_d5fg1"]
+[ext_resource type="Script" path="res://Prefabs/Player.gd" id="1_d5fg1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_57rmy"]
 radius = 0.6
