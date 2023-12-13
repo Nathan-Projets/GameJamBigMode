@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Event" load_steps=3 format=3 uid="uid://cnx22kxtjhmj6"]
+
+[ext_resource type="Resource" uid="uid://w01o06s3yft5" path="res://Resources/Conditions/ChurchTrust.tres" id="1_g0swo"]
+[ext_resource type="Script" path="res://Resources/Events/Event.gd" id="1_ne8vl"]
+
+[resource]
+script = ExtResource("1_ne8vl")
+uid = "church_heresy"
+name = "HERESY"
+description = "Oh you have been unfaithful to god, and the church will make you pay for your heresy."
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_g0swo")])
+condition_comparator = 1

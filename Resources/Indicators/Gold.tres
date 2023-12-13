@@ -8,5 +8,5 @@ script = ExtResource("1_83dvj")
 uid = "Money"
 name = "Gold"
 type = 0
-value = 200.0
+value = 40.0
 icon = ExtResource("1_74vxg")

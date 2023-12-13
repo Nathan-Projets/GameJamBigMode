@@ -9,3 +9,4 @@ uid = "army_coup"
 name = "ARMY COUP"
 description = "You betrayed your country, your army don't trust you anymore..."
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_vnqh4")])
+condition_comparator = 1

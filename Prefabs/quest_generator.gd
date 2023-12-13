@@ -2,6 +2,7 @@ extends Node
 
 func init(indicators: Indicators, quests_categories: Array[Quests]):
 	print("Data loaded, now time to create quests...")
+	print("Number of quests to create : ", GlobalVariable.data_dict.size())
 	var requests_dict = GlobalVariable.data_dict
 	for request in requests_dict:
 		var quest = Quest.new()
@@ -43,4 +44,4 @@ func init(indicators: Indicators, quests_categories: Array[Quests]):
 			if request.faction == quests_category.faction.name:
 				quests_category.quests.append(quest)
 	
-	print("Creation finished.")	
+	print("Creation quests finished.")

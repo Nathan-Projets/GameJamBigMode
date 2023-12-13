@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Condition" load_steps=3 format=3 uid="uid://blede2a3dibjh"]
+
+[ext_resource type="Resource" uid="uid://dveq7mr87wqce" path="res://Resources/Indicators/MageGuildTrust.tres" id="1_gwpsm"]
+[ext_resource type="Script" path="res://Resources/Conditions/Condition.gd" id="1_n07y0"]
+
+[resource]
+script = ExtResource("1_n07y0")
+indicator = ExtResource("1_gwpsm")
+type = 2
+threshold = 70.0

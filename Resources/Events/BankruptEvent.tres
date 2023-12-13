@@ -1,11 +1,13 @@
-[gd_resource type="Resource" script_class="Event" load_steps=3 format=3 uid="uid://kpe7l30n6n6p"]
+[gd_resource type="Resource" script_class="Event" load_steps=4 format=3 uid="uid://kpe7l30n6n6p"]
 
 [ext_resource type="Script" path="res://Resources/Events/Event.gd" id="1_6xev0"]
 [ext_resource type="Resource" uid="uid://lv1slw7usrja" path="res://Resources/Conditions/BankruptCondition.tres" id="1_hgngc"]
+[ext_resource type="Resource" uid="uid://m7gim5ux7gfh" path="res://Resources/Conditions/BankruptCondition2.tres" id="2_jrqoe"]
 
 [resource]
 script = ExtResource("1_6xev0")
 uid = "bankrupt"
 name = "BANKRUPT"
-description = "Money is the most important thing in this kingdom, and you don't have it, no money, no victory..."
-conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_hgngc")])
+description = "Money is the most important thing in this kingdom, and you don't have it, no money nor merchants, no victory..."
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_hgngc"), ExtResource("2_jrqoe")])
+condition_comparator = 0

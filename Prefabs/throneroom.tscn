@@ -9,6 +9,12 @@ radius = 2.0
 [node name="throneroom" instance=ExtResource("1_kg32p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.5)
 
+[node name="Cube_049" parent="." index="54"]
+transform = Transform3D(0, 0, -0.152865, 0, 0.152865, 0, 0.152865, 0, 0, 0, -0.56277, -13.6338)
+
+[node name="Cube_050" parent="." index="55"]
+transform = Transform3D(0, 0, -0.152865, 0, 0.152865, 0, 0.152865, 0, 0, 0, -0.56277, -13.6338)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="57"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.902183, -14.8975)
 shape = SubResource("CylinderShape3D_j274n")

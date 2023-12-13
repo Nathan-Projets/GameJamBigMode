@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Protection" load_steps=4 format=3 uid="uid://byky8djh1ja5s"]
+
+[ext_resource type="Resource" uid="uid://bc8836odjc0rf" path="res://Resources/Protections/Conditions/MerchantsPositive.tres" id="1_1oh0h"]
+[ext_resource type="Script" path="res://Resources/Protections/Protection.gd" id="1_jhkqb"]
+[ext_resource type="Resource" uid="uid://kpe7l30n6n6p" path="res://Resources/Events/BankruptEvent.tres" id="2_pynwv"]
+
+[resource]
+script = ExtResource("1_jhkqb")
+event = ExtResource("2_pynwv")
+description = "The merchants, in their kindness, protected you from bankruptcy. You suspect it but it won't last."
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_1oh0h")])
+condition_comparator = 1
+cooldown_requests = 3

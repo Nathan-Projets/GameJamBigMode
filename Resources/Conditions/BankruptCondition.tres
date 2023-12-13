@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("1_bgff8")
 indicator = ExtResource("1_ilt1l")
-type = 1
-threshold = 0.0
+type = 0
+threshold = 10.0

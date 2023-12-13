@@ -15,6 +15,8 @@ signal EVENT_ASSASSINATION(event: Event, faction_emitter: Faction)
 signal EVENT_BANKRUPT(event: Event, faction_emitter: Faction)
 signal EVENT_MAGES_PUPPET(event: Event, faction_emitter: Faction)
 signal EVENT_ARMY_COUP(event: Event, faction_emitter: Faction)
+signal EVENT_NEIGHBOURS_INVASION(event: Event, faction_emitter: Faction)
+signal EVENT_CHURCH_HERESY(event: Event, faction_emitter: Faction)
 
 signal PROTECTION_USED(protection: Protection)
 
@@ -25,3 +27,4 @@ signal WIN(event: WinEvent)
 signal WIN_HUD
 
 signal GUARD_ARRIVED
+signal MAGE_CASTING_FINISHED

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Protection" load_steps=5 format=3 uid="uid://4buq512aoqb5"]
+
+[ext_resource type="Resource" uid="uid://bwoxjifsyl5dt" path="res://Resources/Events/NeighboursInvasion.tres" id="1_6k2jk"]
+[ext_resource type="Script" path="res://Resources/Protections/Protection.gd" id="1_7tgkn"]
+[ext_resource type="Resource" uid="uid://bm2nal3vealte" path="res://Resources/Protections/Conditions/CitizenPositive.tres" id="2_1nh6c"]
+[ext_resource type="Resource" uid="uid://cgww5f6r1lurs" path="res://Resources/Protections/Conditions/ArmyPositive2.tres" id="3_b7g7s"]
+
+[resource]
+script = ExtResource("1_7tgkn")
+event = ExtResource("1_6k2jk")
+description = "Your army protected you against an invasion from a foreign country. A good king trusts his army and his citizens."
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("2_1nh6c"), ExtResource("3_b7g7s")])
+condition_comparator = 1
+cooldown_requests = 3

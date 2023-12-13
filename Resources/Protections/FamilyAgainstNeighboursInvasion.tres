@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Protection" load_steps=4 format=3 uid="uid://caafynu8n0wx2"]
+
+[ext_resource type="Script" path="res://Resources/Protections/Protection.gd" id="1_qrhen"]
+[ext_resource type="Resource" uid="uid://bwoxjifsyl5dt" path="res://Resources/Events/NeighboursInvasion.tres" id="2_1yc0l"]
+[ext_resource type="Resource" uid="uid://5qw76tgf6ru" path="res://Resources/Protections/Conditions/FamilyPositive.tres" id="2_nbenx"]
+
+[resource]
+script = ExtResource("1_qrhen")
+event = ExtResource("2_1yc0l")
+description = "Aaah family, often underestimated but never equaled. Someone very close to you convinced a foreign country NOT to attack you..."
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("2_nbenx")])
+condition_comparator = 1
+cooldown_requests = 3

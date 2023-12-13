@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://rhmym0ae6bq4"]
+[gd_scene load_steps=13 format=3 uid="uid://rhmym0ae6bq4"]
 
 [ext_resource type="Script" path="res://Prefabs/citizen.gd" id="1_plo2t"]
 [ext_resource type="PackedScene" uid="uid://crh6kc3xt4xne" path="res://Assets/Meshes/cat+anims.glb" id="2_gqjuq"]
@@ -6,12 +6,6 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_17i0k"]
 radius = 0.6
 height = 2.1
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rrj8c"]
-albedo_color = Color(1, 1, 0, 1)
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_x1o2c"]
-material = SubResource("StandardMaterial3D_rrj8c")
 
 [sub_resource type="Animation" id="Animation_jp3ve"]
 length = 0.001
@@ -151,11 +145,6 @@ script = ExtResource("1_plo2t")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_17i0k")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-visible = false
-mesh = SubResource("CapsuleMesh_x1o2c")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

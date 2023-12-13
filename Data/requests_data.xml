@@ -20,16 +20,17 @@
  </Styles>
  <Worksheet ss:Name="Table1">
   <ss:Names />
-  <ss:Table ss:DefaultRowHeight="15" ss:DefaultColumnWidth="49.5" ss:ExpandedRowCount="47" ss:ExpandedColumnCount="11">
+  <ss:Table ss:DefaultRowHeight="15" ss:DefaultColumnWidth="49.5" ss:ExpandedRowCount="72" ss:ExpandedColumnCount="11">
    <Column ss:Index="1" ss:AutoFitWidth="0" ss:Width="166.5" />
    <Column ss:Index="2" ss:AutoFitWidth="0" ss:Width="708" />
    <Column ss:Index="3" ss:AutoFitWidth="0" ss:Width="122.25" />
    <Column ss:Index="4" ss:AutoFitWidth="0" ss:Width="88.5" />
    <Column ss:Index="5" ss:AutoFitWidth="0" ss:Width="89.25" />
    <Column ss:Index="6" ss:AutoFitWidth="0" ss:Width="216" />
-   <Column ss:Index="7" ss:AutoFitWidth="0" ss:Width="160.5" />
+   <Column ss:Index="7" ss:AutoFitWidth="0" ss:Width="189.75" />
    <Column ss:Index="8" ss:AutoFitWidth="0" ss:Width="122.25" />
-   <Column ss:Index="9" ss:Span="1" ss:AutoFitWidth="0" ss:Width="142.5" />
+   <Column ss:Index="9" ss:AutoFitWidth="0" ss:Width="234.75" />
+   <Column ss:Index="10" ss:AutoFitWidth="0" ss:Width="142.5" />
    <Column ss:Index="11" ss:AutoFitWidth="0" ss:Width="122.25" />
    <Row ss:Index="1" ss:Height="19.2">
     <Cell><Data ss:Type="String">faction</Data>
@@ -64,17 +65,17 @@
     </Cell>
     <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
     </Cell>
-    <Cell><Data ss:Type="String">Yes</Data>
+    <Cell><Data ss:Type="String">Send food</Data>
     </Cell>
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
     <Cell><Data ss:Type="String">money</Data>
     </Cell>
-    <Cell><Data ss:Type="String">No</Data>
+    <Cell><Data ss:Type="String">Send Army</Data>
     </Cell>
     <Cell><Data ss:Type="String">Army</Data>
     </Cell>
-    <Cell><Data ss:Type="String">money</Data>
+    <Cell><Data ss:Type="String">money, People</Data>
     </Cell>
    </Row>
    <Row ss:Index="3" ss:Height="19.2">
@@ -144,6 +145,50 @@
     </Cell>
    </Row>
    <Row ss:Index="6" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The head of the dark guild is being accused of breaking some laws. The guild want you to use your influence to get him out.  However the people wanting him to face trial. Do you use your influence to get him out.&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="7" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The treasurer of the dark guild is being accused of breaking some laws. The guild want you to use your influence to get him out.  However the people wanting him to face trial. Do you use your influence to get him out.&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="8" ss:Height="19.2">
     <Cell><Data ss:Type="String">Merchants</Data>
     </Cell>
     <Cell><Data ss:Type="String">The Merchants guild want a new market however a neighborhood has to be destroyed to create the market. Do you give permission to destroy the neighborhood.&#10;</Data>
@@ -165,7 +210,7 @@
     <Cell><Data ss:Type="String">Merchants</Data>
     </Cell>
    </Row>
-   <Row ss:Index="7" ss:Height="19.2">
+   <Row ss:Index="9" ss:Height="19.2">
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
     <Cell><Data ss:Type="String">The mages guild want a new wizard tower however a neighborhood has to be destroyed to create the tower. Do you give permission to destroy the neighborhood.&#10;</Data>
@@ -187,10 +232,10 @@
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
    </Row>
-   <Row ss:Index="8" ss:Height="19.2">
+   <Row ss:Index="10" ss:Height="19.2">
     <Cell><Data ss:Type="String">Church</Data>
     </Cell>
-    <Cell><Data ss:Type="String">The Church want a new cathedral however a neighborhood has to be destroyed to create the cathedral. Do you give permission to destroy the neighborhood.&#10;</Data>
+    <Cell><Data ss:Type="String">The Church wants a new cathedral however a neighborhood has to be destroyed to create the cathedral. Do you give permission to destroy the neighborhood.&#10;</Data>
     </Cell>
     <Cell><Data ss:Type="String">yes/no request</Data>
     </Cell>
@@ -209,7 +254,7 @@
     <Cell><Data ss:Type="String">Church</Data>
     </Cell>
    </Row>
-   <Row ss:Index="9" ss:Height="19.2">
+   <Row ss:Index="11" ss:Height="19.2">
     <Cell><Data ss:Type="String">Church</Data>
     </Cell>
     <Cell><Data ss:Type="String">The Church want a new monastery however a neighborhood has to be destroyed to create the monastery. Do you give permission to destroy the neighborhood.&#10;</Data>
@@ -231,7 +276,7 @@
     <Cell><Data ss:Type="String">Church</Data>
     </Cell>
    </Row>
-   <Row ss:Index="10" ss:Height="19.2">
+   <Row ss:Index="12" ss:Height="19.2">
     <Cell><Data ss:Type="String">Merchants</Data>
     </Cell>
     <Cell><Data ss:Type="String">The Merchants want taxes to lessened on their class. However, the people will have to be taxed more. do you lessen merchant's taxes?&#10;</Data>
@@ -253,7 +298,7 @@
     <Cell><Data ss:Type="String">Merchants</Data>
     </Cell>
    </Row>
-   <Row ss:Index="11" ss:Height="19.2">
+   <Row ss:Index="13" ss:Height="19.2">
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
     <Cell><Data ss:Type="String">The people want taxes to lessened on their class. However, the mages will have to be taxed more. do you lessen people's taxes?&#10;</Data>
@@ -275,7 +320,7 @@
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
    </Row>
-   <Row ss:Index="12" ss:Height="19.2">
+   <Row ss:Index="14" ss:Height="19.2">
     <Cell><Data ss:Type="String">Army</Data>
     </Cell>
     <Cell><Data ss:Type="String">The army academy wants permission to increase its budget. This will cost gold. Do you give permission?&#10;</Data>
@@ -297,7 +342,7 @@
     <Cell><Data ss:Type="String">Army</Data>
     </Cell>
    </Row>
-   <Row ss:Index="13" ss:Height="19.2">
+   <Row ss:Index="15" ss:Height="19.2">
     <Cell><Data ss:Type="String">Army</Data>
     </Cell>
     <Cell><Data ss:Type="String">The army armory wants permission to increase its budget. This will cost gold. Do you give permission?&#10;</Data>
@@ -319,7 +364,7 @@
     <Cell><Data ss:Type="String">Army</Data>
     </Cell>
    </Row>
-   <Row ss:Index="14" ss:Height="19.2">
+   <Row ss:Index="16" ss:Height="19.2">
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
     <Cell><Data ss:Type="String">The people want more bathhouses, but bathhouses cost gold. Do you spend or not?&#10;</Data>
@@ -341,7 +386,7 @@
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
    </Row>
-   <Row ss:Index="15" ss:Height="19.2">
+   <Row ss:Index="17" ss:Height="19.2">
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
     <Cell><Data ss:Type="String">The people want more sidewalks, but sidewalks cost gold. Do you spend or not?&#10;</Data>
@@ -363,7 +408,7 @@
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
    </Row>
-   <Row ss:Index="16" ss:Height="19.2">
+   <Row ss:Index="18" ss:Height="19.2">
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
     <Cell><Data ss:Type="String">The people want more theaters, but theaters cost gold. Do you spend or not?&#10;</Data>
@@ -385,7 +430,29 @@
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
    </Row>
-   <Row ss:Index="17" ss:Height="19.2">
+   <Row ss:Index="19" ss:Height="19.2">
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The people want more taverns, but taverns cost gold. Do you spend or not?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">NOTHING</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="20" ss:Height="19.2">
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
     <Cell><Data ss:Type="String">The people want more homes, but homes cost gold. Do you spend or not?&#10;</Data>
@@ -407,7 +474,7 @@
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
    </Row>
-   <Row ss:Index="18" ss:Height="19.2">
+   <Row ss:Index="21" ss:Height="19.2">
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
     <Cell><Data ss:Type="String">The people want more libraries, but libraries cost gold. Do you spend or not?&#10;</Data>
@@ -429,7 +496,7 @@
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
    </Row>
-   <Row ss:Index="19" ss:Height="19.2">
+   <Row ss:Index="22" ss:Height="19.2">
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
     <Cell><Data ss:Type="String">The people want more farms, but farms cost gold. Do you spend or not?&#10;</Data>
@@ -451,7 +518,7 @@
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
    </Row>
-   <Row ss:Index="20" ss:Height="19.2">
+   <Row ss:Index="23" ss:Height="19.2">
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
     <Cell><Data ss:Type="String">The mages want more cauldrons, but cauldrons cost gold. Do you spend or not?&#10;</Data>
@@ -473,7 +540,7 @@
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
    </Row>
-   <Row ss:Index="21" ss:Height="19.2">
+   <Row ss:Index="24" ss:Height="19.2">
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
     <Cell><Data ss:Type="String">The mages want more potion bottles, but potion bottles cost gold. Do you spend or not?&#10;</Data>
@@ -495,7 +562,7 @@
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
    </Row>
-   <Row ss:Index="22" ss:Height="19.2">
+   <Row ss:Index="25" ss:Height="19.2">
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
     <Cell><Data ss:Type="String">The mage academy wants permission to increase its budget. This will cost gold. Do you give permission?&#10;</Data>
@@ -517,7 +584,29 @@
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
    </Row>
-   <Row ss:Index="23" ss:Height="19.2">
+   <Row ss:Index="26" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The dark arts academy wants permission to increase its budget. This will cost gold. Do you give permission?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">NOTHING</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="27" ss:Height="19.2">
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
     <Cell><Data ss:Type="String">The mage bookstore wants more money to increase its size. This will cost gold. Do you spend or not?&#10;</Data>
@@ -539,7 +628,7 @@
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
    </Row>
-   <Row ss:Index="24" ss:Height="19.2">
+   <Row ss:Index="28" ss:Height="19.2">
     <Cell><Data ss:Type="String">Neighbours</Data>
     </Cell>
     <Cell><Data ss:Type="String">Barbarians from the west are pillaging a neighboring kingdom. It cost gold to send soldiers to the neighboring kingdom. However, the people will not like a new war. Do you send troops to help?&#10;</Data>
@@ -561,7 +650,29 @@
     <Cell><Data ss:Type="String">Neighbours</Data>
     </Cell>
    </Row>
-   <Row ss:Index="25" ss:Height="19.2">
+   <Row ss:Index="29" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">A king from a neighboring kingdom wants your cousin as his wife. However, he is way too old for her and she refused. Would you force her to accept the marriage?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Neighbours, money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family, Neighbours</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="30" ss:Height="19.2">
     <Cell><Data ss:Type="String">Family</Data>
     </Cell>
     <Cell><Data ss:Type="String">Your uncle wants you to pay for a huge feast. Do you pay?&#10;</Data>
@@ -583,7 +694,7 @@
     <Cell><Data ss:Type="String">People, Family</Data>
     </Cell>
    </Row>
-   <Row ss:Index="26" ss:Height="19.2">
+   <Row ss:Index="31" ss:Height="19.2">
     <Cell><Data ss:Type="String">Family</Data>
     </Cell>
     <Cell><Data ss:Type="String">Your brother wants you to pay for a huge joust. Do you pay?&#10;</Data>
@@ -602,10 +713,54 @@
     </Cell>
     <Cell><Data ss:Type="String">NOTHING</Data>
     </Cell>
+    <Cell><Data ss:Type="String">Family, People</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="32" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Some royal family members would like more positions of power in the kingdom Do you agree?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People, Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages, People</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="33" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">**Your aunt requests asylum for her friend, who is accused of treason in a neighboring kingdom. Would you accept?**&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
     <Cell><Data ss:Type="String">Family</Data>
     </Cell>
    </Row>
-   <Row ss:Index="27" ss:Height="19.2">
+   <Row ss:Index="34" ss:Height="19.2">
     <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
     <Cell><Data ss:Type="String">The dark guild are running training operations in the kingdom. However the people feel uncomfortable with dark figures moving around town. Do you stop the dark guild?&#10;</Data>
@@ -627,7 +782,7 @@
     <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
    </Row>
-   <Row ss:Index="28" ss:Height="19.2">
+   <Row ss:Index="35" ss:Height="19.2">
     <Cell><Data ss:Type="String">Army</Data>
     </Cell>
     <Cell><Data ss:Type="String">The barbarians are attacking. Do we pay them off or send out the army?&#10;</Data>
@@ -649,7 +804,7 @@
     <Cell><Data ss:Type="String">NOTHING</Data>
     </Cell>
    </Row>
-   <Row ss:Index="29" ss:Height="19.2">
+   <Row ss:Index="36" ss:Height="19.2">
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
     <Cell><Data ss:Type="String">The mages want to cast a weather spell but the people like the weather the way it is. Do you forbid the mages from casting the spell.&#10;</Data>
@@ -671,7 +826,7 @@
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
    </Row>
-   <Row ss:Index="30" ss:Height="19.2">
+   <Row ss:Index="37" ss:Height="19.2">
     <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
     <Cell><Data ss:Type="String">The mages want to cast a spell that turns all animals in the kingdom to frogs but the people like their pet the way they are. Do you forbid the mages from casting the spell.&#10;</Data>
@@ -693,7 +848,7 @@
     <Cell><Data ss:Type="String">People</Data>
     </Cell>
    </Row>
-   <Row ss:Index="31" ss:Height="19.2">
+   <Row ss:Index="38" ss:Height="19.2">
     <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
     <Cell><Data ss:Type="String">The dark guild is accusing the mages guild of forming a secret cult. The mages deny everything. who do you believe&#10;</Data>
@@ -702,20 +857,64 @@
     </Cell>
     <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
     </Cell>
-    <Cell><Data ss:Type="String">Yes</Data>
+    <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
-    <Cell><Data ss:Type="String">NOTHING</Data>
+    <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
-    <Cell><Data ss:Type="String">NOTHING</Data>
+    <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
-    <Cell><Data ss:Type="String">No</Data>
+    <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
-    <Cell><Data ss:Type="String">NOTHING</Data>
+    <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
-    <Cell><Data ss:Type="String">NOTHING</Data>
+    <Cell><Data ss:Type="String">Mages</Data>
     </Cell>
    </Row>
-   <Row ss:Index="32" ss:Height="19.2">
+   <Row ss:Index="39" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The dark guild is accusing your cousin of plotting against you. Your cousin denies everything. who do you believe?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">more complex request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Cousin</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="40" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The dark guild is accusing the Merchant guild of forming a secret cult. The merchants deny everything. who do you believe?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">more complex request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="41" ss:Height="19.2">
     <Cell><Data ss:Type="String">Merchants</Data>
     </Cell>
     <Cell><Data ss:Type="String">We have found an area which is rich in valuable resources. We urge you to exploit it for economic gain but the church considers this ground as sacred. Should we start to dig?&#10;</Data>
@@ -737,7 +936,73 @@
     <Cell><Data ss:Type="String">Merchants</Data>
     </Cell>
    </Row>
-   <Row ss:Index="33" ss:Height="19.2">
+   <Row ss:Index="42" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">We have found an area which is rich in silver. We urge you to exploit it for economic gain but the Mages considers this ground hallow. Should we start to dig?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants, money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="43" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">We have found an area which is rich in timber. We urge you to exploit it for economic gain but the people consider this place cursed. Should we set up a logging camp?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants, money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="44" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">We have found an area which is rich in iron. We urge you to exploit it for economic gain but the army uses it as a training ground. Should we set up a mine?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants, money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Army</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Army</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="45" ss:Height="19.2">
     <Cell><Data ss:Type="String">Neighbours</Data>
     </Cell>
     <Cell><Data ss:Type="String"> A neighboring kingdom would like you to sell them some military secrets to strengthen their defenses. Would you accept?&#10;</Data>
@@ -759,7 +1024,51 @@
     <Cell><Data ss:Type="String">Neighbours</Data>
     </Cell>
    </Row>
-   <Row ss:Index="34" ss:Height="19.2">
+   <Row ss:Index="46" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
+    <Cell><Data ss:Type="String"> A neighboring kingdom is in dire need of funds and begs you to give them enough gold to last a month. Will you accept?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">NOTHING</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="47" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Refugees fleeing persecution from a neighboring kingdom would like to receive political asylum in your kingdom. Will you accept?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">money, Neighbours</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="48" ss:Height="19.2">
     <Cell><Data ss:Type="String">Merchants</Data>
     </Cell>
     <Cell><Data ss:Type="String">Some merchants would like to be able to buy nobility titles in your kingdom. Would you allow it? &#10;</Data>
@@ -781,7 +1090,29 @@
     <Cell><Data ss:Type="String">Merchants</Data>
     </Cell>
    </Row>
-   <Row ss:Index="35" ss:Height="19.2">
+   <Row ss:Index="49" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Some merchants would like to be able to buy church offices in your kingdom. Would you allow it? &#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants, money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People, Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People, Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="50" ss:Height="19.2">
     <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
     <Cell><Data ss:Type="String">The Dark guild proposes that a certain number of illicit substances become licit. Would you accept? &#10;</Data>
@@ -803,7 +1134,7 @@
     <Cell><Data ss:Type="String">Merchants, Dark</Data>
     </Cell>
    </Row>
-   <Row ss:Index="36" ss:Height="19.2">
+   <Row ss:Index="51" ss:Height="19.2">
     <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
     <Cell><Data ss:Type="String">**The Dark Guild tells you that there is an opportunity to assassinate a key political figure in a rival kingdom. Would you accept?**&#10;</Data>
@@ -825,7 +1156,7 @@
     <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
    </Row>
-   <Row ss:Index="37" ss:Height="19.2">
+   <Row ss:Index="52" ss:Height="19.2">
     <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
     <Cell><Data ss:Type="String">**The Dark Guild suggests that your army should be infiltrated in case a military coup was being prepared. Would you accept?**&#10;</Data>
@@ -847,7 +1178,51 @@
     <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
    </Row>
-   <Row ss:Index="38" ss:Height="19.2">
+   <Row ss:Index="53" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">**The Dark Guild suggests that the Mages Guild should be infiltrated in case a rebellion was being prepared. Would you accept?**&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="54" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">**The Dark Guild suggests that the Neighboring kingdom should be infiltrated in case an invasion was being prepared. Would you accept?**&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Neighbours</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="55" ss:Height="19.2">
     <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
     <Cell><Data ss:Type="String">**The Dark guild proposes you to closely monitor the activities of royal family members in case they had bad intentions regarding the king. Would you accept?**&#10;</Data>
@@ -869,7 +1244,7 @@
     <Cell><Data ss:Type="String">Dark</Data>
     </Cell>
    </Row>
-   <Row ss:Index="39" ss:Height="19.2">
+   <Row ss:Index="56" ss:Height="19.2">
     <Cell><Data ss:Type="String">Army</Data>
     </Cell>
     <Cell><Data ss:Type="String">**The Army recommends increasing the border patrol to control immigration and potential threats. Should it be done?**&#10;</Data>
@@ -891,14 +1266,358 @@
     <Cell><Data ss:Type="String">Army</Data>
     </Cell>
    </Row>
-   <Row ss:Index="40" ss:Height="19.2" />
-   <Row ss:Index="41" ss:Height="19.2" />
-   <Row ss:Index="42" ss:Height="19.2" />
-   <Row ss:Index="43" ss:Height="19.2" />
-   <Row ss:Index="44" ss:Height="19.2" />
-   <Row ss:Index="45" ss:Height="19.2" />
-   <Row ss:Index="46" ss:Height="19.2" />
-   <Row ss:Index="47" ss:Height="19.2" />
+   <Row ss:Index="57" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">**The Church proposes a crackdown on heretical practices within the kingdom. Will you authorize it?**&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People, Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People, Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="58" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">**The Church proposes a ban on the use of magical artifacts, deeming them as unholy. Will you support this prohibition of magical items within the kingdom?**&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages, Merchants, People, Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages, People, Merchants, Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="59" ss:Height="19.2">
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The people are converting to a strange new religion in droves. The church wants to put a stop to it.&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">more complex request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Allow the new religion</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Support the church in cracking down</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="60" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The mages are converting to a strange new religion in droves. The church wants to put a stop to it.&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">more complex request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Allow the new religion</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Support the church in cracking down</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="61" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The Merchant guild would like to open up a new trade route, However it cost a lot of gold. Will you fund it?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants, money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">NOTHING</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="62" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The Dark guild suspects a Mage of trying to bring back the dead. The church wants this stopped at all costs. Do you arrest the mage or let him bring back the dead?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">more complex request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Arrest the Mage</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark, Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Let him raise the dead</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Dark, Church</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="63" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The Dark guild is proposing a team up with the mages to create a dark magic academy. However the church and the people are against it believing that it is too dangerous. Do you give your blessing to the proposal?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages, Dark</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church, People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church, People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages, Dark</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="64" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">A Merchant claimed that your mother was a hamster and your father smelled of elderberries. Do you execute him?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="65" ss:Height="19.2">
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">A bandit who robbed your sister has been caught. The local people see him as a hero for redistributing wealth. Do you sentence him to death.&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="66" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">A group of mages are distributing unflattering photos of the head of the merchant guild. We would like for you to deal with this. You will be richly rewarded&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">more complex request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Sure</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants, money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages, People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No thanks</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages, People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="67" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Your pious mum wants you to make a donation to the church however you were planning to spend on the army. What do you choose?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">more complex request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Make the donation</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family, Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Spend on the army</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Army</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">money, Family, Church</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="68" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The church would like to execute a witch however the witch is under the protection of the Mages Guild. Do you give the church permission to execute the witch or forbid them from attacking?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">more complex request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Execute the witch</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Forbid the attack</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Church</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="69" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The Mages want to hold a gathering in the forest however the people are planning to have a picnic there at the same time. Do you give the forest to the mages or the people?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">more complex request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">People</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="70" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The Mages sense a dark lord rising to the east. They want you to fund their trip to slay him. do you give them the funds to go slay him?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">money</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">NOTHING</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="71" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The merchants want to make wands for sale but the mages don't want to give up the secret to making wands. Do you force the Mages to give up their secrets?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">yes/no request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Yes</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">No</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Merchants</Data>
+    </Cell>
+   </Row>
+   <Row ss:Index="72" ss:Height="19.2">
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The Mages have discovered a powerful magical artifact. Your brother wants it, but the head of Mages guild wants it as well. To whom do you give the artifact?&#10;</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">more complex request</Data>
+    </Cell>
+    <Cell ss:StyleID="S21"><Data ss:Type="Number">2</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Your Brother</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">The head of the mages guild</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Mages</Data>
+    </Cell>
+    <Cell><Data ss:Type="String">Family</Data>
+    </Cell>
+   </Row>
   </ss:Table>
   <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
    <PageSetup />

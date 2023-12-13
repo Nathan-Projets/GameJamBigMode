@@ -11,11 +11,10 @@ func init():
 	if data_xml == null:
 		print("No data to initialize, please parse xml before anything.")
 		return
-	
 	var header = data_xml[0].map(func(obj): return obj.data)
 	var objects = []
 	
-	for idx in range(2, len(data_xml) - 1):
+	for idx in range(1, len(data_xml)):
 		var object = {}
 		var data_array = data_xml[idx]
 		

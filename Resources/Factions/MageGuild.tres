@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="Faction" load_steps=3 format=3 uid="uid://gsqfj0lvxfvu"]
+[gd_resource type="Resource" script_class="Faction" load_steps=4 format=3 uid="uid://gsqfj0lvxfvu"]
 
 [ext_resource type="Script" path="res://Resources/Factions/Faction.gd" id="1_2d4u6"]
 [ext_resource type="Resource" uid="uid://bn3yvfmt02v46" path="res://Resources/Events/MagesPuppetEvent.tres" id="1_eenkt"]
+[ext_resource type="Resource" uid="uid://bjhgec1xfgv7l" path="res://Resources/Protections/MagesAgainstAssassins.tres" id="2_tjmkg"]
 
 [resource]
 script = ExtResource("1_2d4u6")
 name = "Mages"
 events = Array[Resource("res://Resources/Events/Event.gd")]([ExtResource("1_eenkt")])
-protections = Array[Resource("res://Resources/Protections/Protection.gd")]([])
+protections = Array[Resource("res://Resources/Protections/Protection.gd")]([ExtResource("2_tjmkg")])

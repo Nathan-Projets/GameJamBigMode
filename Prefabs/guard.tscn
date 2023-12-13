@@ -121,7 +121,7 @@ bones/32/position = Vector3(7.62938e-06, 102.342, 2.86104e-06)
 visible = false
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visuals/cat+anims/Armature_walking_skin/Skeleton3D" index="8"]
-transform = Transform3D(0.998933, 0.0100567, -0.0450847, 0.04509, -0.00029172, 0.998983, 0.0100333, -0.999949, -0.000744849, -14.5833, 65.2029, -1187.01)
+transform = Transform3D(0.998933, 0.0100568, -0.0450847, 0.0450899, -0.000291735, 0.998983, 0.0100334, -0.999949, -0.000744879, -14.5833, 65.2029, -1187.01)
 bone_name = "mixamorig_Head"
 bone_idx = 5
 

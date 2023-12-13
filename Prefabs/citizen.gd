@@ -14,7 +14,8 @@ enum STATE {
 	ANGRY
 }
 
-@export var speed_move: float = 30
+@export var speed_move: float = 30.0
+@onready var walking_speed: float = speed_move / 3.0
 @export var state: STATE = STATE.WAIT
 @export var target: PathFollow3D
 
@@ -62,8 +63,8 @@ func move_freely(_delta):
 		return
 	
 	if dir:
-		velocity.x = dir.x * speed_move
-		velocity.z = dir.z * speed_move
+		velocity.x = dir.x * walking_speed
+		velocity.z = dir.z * walking_speed
 	
 	move_and_slide()
 

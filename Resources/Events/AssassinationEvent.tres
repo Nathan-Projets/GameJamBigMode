@@ -9,3 +9,4 @@ uid = "assassination"
 name = "ASSASSINATION"
 description = "You have just been assassinated... Do I really have to go further in explanation?"
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_pn5rb")])
+condition_comparator = 1

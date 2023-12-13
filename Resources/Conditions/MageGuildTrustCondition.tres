@@ -7,4 +7,4 @@
 script = ExtResource("1_4222v")
 indicator = ExtResource("1_pwsup")
 type = 0
-threshold = 20.0
+threshold = 10.0

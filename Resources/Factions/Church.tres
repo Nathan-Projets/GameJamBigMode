@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="Faction" load_steps=2 format=3 uid="uid://dshh5j2okd4nd"]
+[gd_resource type="Resource" script_class="Faction" load_steps=4 format=3 uid="uid://dshh5j2okd4nd"]
 
 [ext_resource type="Script" path="res://Resources/Factions/Faction.gd" id="1_20umh"]
+[ext_resource type="Resource" uid="uid://cnx22kxtjhmj6" path="res://Resources/Events/ChurchHeresy.tres" id="1_38s5r"]
+[ext_resource type="Resource" uid="uid://c0cdv577ktsuc" path="res://Resources/Protections/ChurchAgainstMagesAnger.tres" id="2_0jt8u"]
 
 [resource]
 script = ExtResource("1_20umh")
 name = "Church"
-events = Array[Resource("res://Resources/Events/Event.gd")]([])
-protections = Array[Resource("res://Resources/Protections/Protection.gd")]([])
+events = Array[Resource("res://Resources/Events/Event.gd")]([ExtResource("1_38s5r")])
+protections = Array[Resource("res://Resources/Protections/Protection.gd")]([ExtResource("2_0jt8u")])

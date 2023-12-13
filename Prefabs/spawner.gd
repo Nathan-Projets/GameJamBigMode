@@ -101,7 +101,7 @@ func spawn_citizen():
 
 func choose_random_faction() -> Faction:
 	var random_faction_idx = randi() % factions.factions.size()
-	if (random_faction_idx == null):
+	if (random_faction_idx == null): # it would never fire, not sure why I put this, I must have been on autopilot mode
 		print("No faction found.")
 		return
 	var faction = factions.factions[random_faction_idx]
@@ -110,7 +110,7 @@ func choose_random_faction() -> Faction:
 func choose_random_quest(faction: Faction) -> Quest:
 	var quests = get_faction_quests(faction)
 	if (quests == null):
-		print("No quests found for this faction.")
+		print("No quests found for this faction: ", faction.name)
 		return
 	var random_quest_idx = randi() % quests.quests.size()
 	var quest = quests.quests[random_quest_idx]
@@ -118,7 +118,7 @@ func choose_random_quest(faction: Faction) -> Quest:
 
 func get_faction_quests(faction: Faction) -> Quests:
 	for quests_category in quests_categories:
-		if (quests_category.faction.name == faction.name):
+		if quests_category.faction.name == faction.name:
 			return quests_category
 	return null
 

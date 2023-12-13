@@ -1,11 +1,14 @@
-[gd_resource type="Resource" script_class="Faction" load_steps=4 format=3 uid="uid://cl7y75jsgfb76"]
+[gd_resource type="Resource" script_class="Faction" load_steps=7 format=3 uid="uid://cl7y75jsgfb76"]
 
 [ext_resource type="Resource" uid="uid://dnngd62nuof8o" path="res://Resources/Protections/ArmyProtectsKingREVOLT.tres" id="1_8yrlr"]
 [ext_resource type="Resource" uid="uid://bd6qf80mv1ehv" path="res://Resources/Events/ArmyCoupEvent.tres" id="1_joxwb"]
 [ext_resource type="Script" path="res://Resources/Factions/Faction.gd" id="1_q5wmm"]
+[ext_resource type="Resource" uid="uid://diuscrxle3lga" path="res://Resources/Protections/ArmyProtectsAgainstHERESY.tres" id="3_sa0om"]
+[ext_resource type="Resource" uid="uid://dy035mpci7hye" path="res://Resources/Protections/ArmyProtectsAgainstAssassins.tres" id="4_lgw62"]
+[ext_resource type="Resource" uid="uid://4buq512aoqb5" path="res://Resources/Protections/ArmyAgainstNeighboursInvasion.tres" id="5_eyr2d"]
 
 [resource]
 script = ExtResource("1_q5wmm")
 name = "Army"
 events = Array[Resource("res://Resources/Events/Event.gd")]([ExtResource("1_joxwb")])
-protections = Array[Resource("res://Resources/Protections/Protection.gd")]([ExtResource("1_8yrlr")])
+protections = Array[Resource("res://Resources/Protections/Protection.gd")]([ExtResource("1_8yrlr"), ExtResource("3_sa0om"), ExtResource("4_lgw62"), ExtResource("5_eyr2d")])

@@ -9,3 +9,4 @@ uid = "mages_puppet"
 name = "MAGE ANGER"
 description = "You annoyed the wrong person, the mages have transformed you into their puppet..."
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_vov6d")])
+condition_comparator = 1

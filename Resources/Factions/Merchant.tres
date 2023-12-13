@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="Faction" load_steps=3 format=3 uid="uid://cwt8ihmi4mg5g"]
+[gd_resource type="Resource" script_class="Faction" load_steps=4 format=3 uid="uid://cwt8ihmi4mg5g"]
 
 [ext_resource type="Script" path="res://Resources/Factions/Faction.gd" id="1_7tepk"]
 [ext_resource type="Resource" uid="uid://kpe7l30n6n6p" path="res://Resources/Events/BankruptEvent.tres" id="1_kmtws"]
+[ext_resource type="Resource" uid="uid://byky8djh1ja5s" path="res://Resources/Protections/MerchantsAgainstBankrupt.tres" id="2_wnthi"]
 
 [resource]
 script = ExtResource("1_7tepk")
 name = "Merchants"
 events = Array[Resource("res://Resources/Events/Event.gd")]([ExtResource("1_kmtws")])
-protections = Array[Resource("res://Resources/Protections/Protection.gd")]([])
+protections = Array[Resource("res://Resources/Protections/Protection.gd")]([ExtResource("2_wnthi")])

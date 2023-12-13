@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Protection" load_steps=4 format=3 uid="uid://c0cdv577ktsuc"]
+
+[ext_resource type="Script" path="res://Resources/Protections/Protection.gd" id="1_wj63m"]
+[ext_resource type="Resource" uid="uid://bn3yvfmt02v46" path="res://Resources/Events/MagesPuppetEvent.tres" id="2_27esj"]
+[ext_resource type="Resource" uid="uid://dynm0a83xl77q" path="res://Resources/Protections/Conditions/ChurchPositive.tres" id="2_cq3rp"]
+
+[resource]
+script = ExtResource("1_wj63m")
+event = ExtResource("2_27esj")
+description = "Wizards are starting to feel misunderstood in this country. Fortunately, the church saved you because of your undying faith."
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("2_cq3rp")])
+condition_comparator = 1
+cooldown_requests = 3

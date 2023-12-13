@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Condition" load_steps=3 format=3 uid="uid://bm2nal3vealte"]
+
+[ext_resource type="Script" path="res://Resources/Conditions/Condition.gd" id="1_fvrsd"]
+[ext_resource type="Resource" uid="uid://ddit60d10sqml" path="res://Resources/Indicators/CitizenTrust.tres" id="1_r1lr8"]
+
+[resource]
+script = ExtResource("1_fvrsd")
+indicator = ExtResource("1_r1lr8")
+type = 2
+threshold = 70.0

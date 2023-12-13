@@ -1,10 +1,15 @@
 extends Node3D
 
+@export var locked: bool = false
+
 @onready var pivot_camera = $Head
 @onready var animation_player = $AnimationPlayer
+@onready var camera_3d = $Head/Camera3D
+@onready var gpu_particles_3d = $GPUParticles3D
 
 var sens: float = 0.2
-@export var locked: bool = false
+
+var tween: Tween
 
 func _ready():
 	Messenger.PLAY_NOD_ANIM.connect(play_nod_animation)
@@ -35,3 +40,9 @@ func play_nod_animation(yesOrNo):
 	else:
 		if !animation_player.is_playing():
 			animation_player.play("No_nod_2")
+
+func transform_into_puppet():
+	tween = create_tween()
+	tween.parallel().tween_property(self, "scale", Vector3(0.05, 0.05, 0.05), 0.5)
+	tween.parallel().tween_property(camera_3d, "fov", 100, 0.5)
+	gpu_particles_3d.emitting = true

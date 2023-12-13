@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Protection" load_steps=4 format=3 uid="uid://dy035mpci7hye"]
+
+[ext_resource type="Script" path="res://Resources/Protections/Protection.gd" id="1_h5mw2"]
+[ext_resource type="Resource" uid="uid://0wfpw8v1ex1i" path="res://Resources/Protections/Conditions/ArmyPositive.tres" id="2_cit0d"]
+[ext_resource type="Resource" uid="uid://pv8gextokfuc" path="res://Resources/Events/AssassinationEvent.tres" id="3_n0vh2"]
+
+[resource]
+script = ExtResource("1_h5mw2")
+event = ExtResource("3_n0vh2")
+description = "A snoopy assassin has infiltrated behind your throne. Just a few meters from your death, a guard protected you. You should be careful about your relationship with the Dark Guild."
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("2_cit0d")])
+condition_comparator = 1
+cooldown_requests = 3

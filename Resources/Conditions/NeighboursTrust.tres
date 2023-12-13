@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Condition" load_steps=3 format=3 uid="uid://8v0dmedfv5ej"]
+
+[ext_resource type="Script" path="res://Resources/Conditions/Condition.gd" id="1_76pt4"]
+[ext_resource type="Resource" uid="uid://cwsm41xc4suug" path="res://Resources/Indicators/NeighboursTrust.tres" id="1_otb5v"]
+
+[resource]
+script = ExtResource("1_76pt4")
+indicator = ExtResource("1_otb5v")
+type = 0
+threshold = 10.0

@@ -13,4 +13,4 @@
 
 [resource]
 script = ExtResource("1_8n0dl")
-indicators = Array[Resource("res://Resources/Indicators/Indicator.gd")]([ExtResource("2_iikr0"), ExtResource("1_ynsk8"), ExtResource("4_ha0ut"), ExtResource("4_k8yvw"), ExtResource("5_4j6kb"), ExtResource("3_dmjqn"), ExtResource("7_uw0ob"), ExtResource("8_n2o0p"), ExtResource("9_2c8h0")])
+indicators = Array[Resource("res://Resources/Indicators/Indicator.gd")]([ExtResource("4_k8yvw"), ExtResource("2_iikr0"), ExtResource("5_4j6kb"), ExtResource("1_ynsk8"), ExtResource("4_ha0ut"), ExtResource("7_uw0ob"), ExtResource("8_n2o0p"), ExtResource("9_2c8h0"), ExtResource("3_dmjqn")])

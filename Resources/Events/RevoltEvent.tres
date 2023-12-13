@@ -9,3 +9,4 @@ uid = "revolt"
 name = "REVOLT"
 description = "People are not happy, not at all, a revolt occured..."
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_d7nom")])
+condition_comparator = 1

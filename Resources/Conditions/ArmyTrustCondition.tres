@@ -7,4 +7,4 @@
 script = ExtResource("1_4hyns")
 indicator = ExtResource("1_dai11")
 type = 0
-threshold = 20.0
+threshold = 10.0

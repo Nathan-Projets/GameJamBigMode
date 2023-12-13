@@ -8,5 +8,5 @@ script = ExtResource("1_l8am7")
 uid = "Merchants"
 name = "Merchants"
 type = 0
-value = 50.0
+value = 40.0
 icon = ExtResource("1_jhmgw")

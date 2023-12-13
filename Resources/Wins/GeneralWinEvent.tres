@@ -1,15 +1,14 @@
-[gd_resource type="Resource" script_class="WinEvent" load_steps=7 format=3 uid="uid://cm48vodiqjlmv"]
+[gd_resource type="Resource" script_class="WinEvent" load_steps=6 format=3 uid="uid://cm48vodiqjlmv"]
 
 [ext_resource type="Script" path="res://Resources/Wins/WinEvent.gd" id="1_6y13u"]
 [ext_resource type="Resource" uid="uid://dqwrm5ybyf5ly" path="res://Resources/Wins/Conditions/ArmyTrustCondition.tres" id="1_grnvo"]
 [ext_resource type="Resource" uid="uid://f0quh1cvcsg3" path="res://Resources/Wins/Conditions/ChurchTrustCondition.tres" id="2_vv8nc"]
 [ext_resource type="Resource" uid="uid://orpy1blaatp4" path="res://Resources/Wins/Conditions/CitizenTrustCondition.tres" id="3_moqva"]
-[ext_resource type="Resource" uid="uid://c7yb1rsy37bjm" path="res://Resources/Wins/Conditions/DarkGuildTrustCondition.tres" id="4_51tdt"]
 [ext_resource type="Resource" uid="uid://tsbduowl1jd2" path="res://Resources/Wins/Conditions/MageTrustCondition.tres" id="5_kygkp"]
 
 [resource]
 script = ExtResource("1_6y13u")
 uid = "WinGeneral"
 name = "Win"
-description = "Your kingdom is at peace, and so do you. Congratulation on having achieved stability among factions."
-conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_grnvo"), ExtResource("2_vv8nc"), ExtResource("3_moqva"), ExtResource("4_51tdt"), ExtResource("5_kygkp")])
+description = "Your kingdom is at peace, and so do you. Congratulation on having achieved stability among factions. You truly are a king."
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_grnvo"), ExtResource("2_vv8nc"), ExtResource("3_moqva"), ExtResource("5_kygkp")])

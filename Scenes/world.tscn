@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://q23ig1jti2gr"]
+[gd_scene load_steps=46 format=3 uid="uid://q23ig1jti2gr"]
 
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
 [ext_resource type="PackedScene" uid="uid://cqsqpjqvf6cxi" path="res://Prefabs/player.tscn" id="2_0ikhw"]
@@ -28,6 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://nnspxg3n1scc" path="res://UI/hud_pause_menu.tscn" id="23_hibk8"]
 [ext_resource type="Script" path="res://Scenes/ArmyCoup.gd" id="25_8ynic"]
 [ext_resource type="AudioStream" uid="uid://cv33vit8hnxjf" path="res://Assets/Audio/Music/Castle_Game_Over.mp3" id="25_hbcow"]
+[ext_resource type="Script" path="res://Scenes/MagePuppet.gd" id="26_xmng3"]
 
 [sub_resource type="Gradient" id="Gradient_kfge6"]
 offsets = PackedFloat32Array(0, 0.226721, 0.744939, 1)
@@ -36,10 +37,19 @@ colors = PackedColorArray(0, 0, 0, 1, 0.214575, 0.214575, 0.214575, 1, 0.776174,
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_nfyg3"]
 gradient = SubResource("Gradient_kfge6")
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hgshk"]
+sky_top_color = Color(0.478431, 0.54902, 0.639216, 1)
+sky_curve = 0.0100479
+
+[sub_resource type="Sky" id="Sky_uq3s0"]
+sky_material = SubResource("ProceduralSkyMaterial_hgshk")
+
 [sub_resource type="Environment" id="Environment_7tcmt"]
-background_mode = 1
+background_mode = 2
+background_color = Color(0.788235, 1, 1, 1)
+sky = SubResource("Sky_uq3s0")
 ambient_light_source = 2
-ambient_light_color = Color(0.415686, 0.415686, 0.415686, 1)
+ambient_light_color = Color(0.313726, 0.313726, 0.313726, 1)
 tonemap_mode = 2
 ssao_intensity = 2.38
 ssao_light_affect = 1.0
@@ -99,7 +109,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_kkm41"]
 resource_name = "army_coup"
-length = 15.0
+length = 10.0
 
 [sub_resource type="Animation" id="Animation_ey0tb"]
 resource_name = "assassination"
@@ -153,13 +163,15 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_kek14"]
 resource_name = "bankrupt"
+length = 5.0
 
 [sub_resource type="Animation" id="Animation_l5s4q"]
 resource_name = "mages_puppet"
+length = 10.0
 
 [sub_resource type="Animation" id="Animation_nkxas"]
 resource_name = "revolt"
-length = 2.0
+length = 10.0
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -207,16 +219,39 @@ factions = ExtResource("8_jnbga")
 indicators = ExtResource("3_7kwhe")
 win_events = ExtResource("4_mwptn")
 
-[node name="Lights" type="Node3D" parent="."]
-transform = Transform3D(-0.961742, 0.249292, -0.113609, 0, 0.414693, 0.909962, 0.273959, 0.875147, -0.398828, 0, 0, 0)
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights"]
-transform = Transform3D(0.991504, 0, 0.130076, 0, 1, 0, -0.130076, 0, 0.991504, 739.994, 530.895, 464.057)
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Lights"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_7tcmt")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Lights"]
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="PlayerLight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.394, 4.875, -25)
+light_color = Color(1, 0.933333, 0.85098, 1)
+omni_range = 16.0
+
+[node name="MainLight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.285, 0)
+light_color = Color(1, 0.847059, 0.65098, 1)
+light_energy = 3.0
+omni_range = 47.994
+omni_attenuation = 0.659756
+
+[node name="OutsideLight" type="SpotLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.737277, 0.67559, 0, -0.67559, 0.737277, 0, 32.385, 75.088)
+light_color = Color(1, 1, 0.878431, 1)
+light_energy = 3.205
+spot_range = 84.627
+spot_attenuation = 0.517634
+spot_angle = 27.71
+
+[node name="LightsOld" type="Node3D" parent="."]
+process_mode = 4
+visible = false
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="LightsOld"]
+transform = Transform3D(0.991504, 0, 0.130076, 0, 1, 0, -0.130076, 0, 0.991504, 739.994, 530.895, 464.057)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="LightsOld"]
 transform = Transform3D(0.0503959, -0.730874, 0.680649, 0.023935, 0.682204, 0.73077, -0.998442, -0.0205365, 0.0518737, 122.987, 38.3257, -8.1896)
 light_energy = 100.0
 light_volumetric_fog_energy = 2.195
@@ -267,6 +302,12 @@ shape = SubResource("CylinderShape3D_aapqp")
 [node name="Player" parent="." instance=ExtResource("2_0ikhw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.018, -25.893)
 
+[node name="Camera3D" parent="Player/Head" index="0"]
+transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, 0, 2.53518e-06, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" parent="Player" index="2"]
+blend_times = [&"No_nod", &"No_nod", 0.1, &"No_nod", &"Yes_nod", 0.1]
+
 [node name="Guards" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.103778, 0.480653, -2.07364)
 
@@ -291,7 +332,7 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4, 0, -17.418)
 [node name="Spawner" parent="." instance=ExtResource("9_npscp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.249, 0)
 curve = ExtResource("5_c5vy5")
-quests_categories = Array[Resource("res://Resources/Quests/Quests.gd")]([ExtResource("9_lh44q"), ExtResource("10_v52ph"), ExtResource("11_mqibd"), ExtResource("12_2h8hf"), ExtResource("13_u5syn"), ExtResource("14_d5en4"), ExtResource("15_e5tpc")])
+quests_categories = Array[Resource("res://Resources/Quests/Quests.gd")]([ExtResource("9_lh44q"), ExtResource("10_v52ph"), ExtResource("11_mqibd"), ExtResource("12_2h8hf"), ExtResource("13_u5syn"), ExtResource("14_d5en4"), ExtResource("15_e5tpc"), ExtResource("22_buyu5")])
 factions = ExtResource("8_jnbga")
 number_of_citizens = 2
 
@@ -322,14 +363,20 @@ factions = ExtResource("8_jnbga")
 [node name="ArmyCoup" type="Node" parent="EventManager"]
 script = ExtResource("25_8ynic")
 
+[node name="MagePuppet" type="Node" parent="EventManager"]
+script = ExtResource("26_xmng3")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 "": SubResource("AnimationLibrary_dujw4")
 }
 
 [node name="Assassin" parent="." instance=ExtResource("22_v2ave")]
-transform = Transform3D(-6.55671e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.55671e-08, 2.52064, 1.74806, -25.3042)
+transform = Transform3D(-6.55671e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.55671e-08, 1.62358, 1.74806, -25.4272)
 visible = false
+
+[node name="Hand" parent="Assassin/Visuals" index="2"]
+transform = Transform3D(0.3, 0, 0, 0, 0.0148578, -0.299632, 0, 0.299632, 0.0148578, 0.742502, 0.977552, 0.306828)
 
 [node name="Skeleton3D" parent="Assassin/cat+anims/Armature_walking_skin" index="0"]
 bones/0/position = Vector3(30.2192, -37.7892, -575.485)
@@ -392,7 +439,7 @@ bones/31/position = Vector3(-1.69326e-05, 230.654, -3.14828e-06)
 bones/31/rotation = Quaternion(0.229133, 0.114132, -0.027063, 0.966302)
 bones/32/position = Vector3(-2.80144e-06, 102.342, 5.96033e-07)
 
-[node name="AssassinEventDebug" type="Timer" parent="."]
+[node name="EventDebugTimer" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
 
@@ -407,9 +454,18 @@ bus = &"Music"
 stream = ExtResource("25_hbcow")
 bus = &"Music"
 
+[node name="RightWingMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.8602, 0.911489, 0)
+
+[node name="CenterWingMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.26117, 0)
+
+[node name="LeftWingMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.86, 0.911, 0)
+
 [connection signal="citizen_arrived_parlor" from="Spawner" to="." method="_on_citizen_citizen_arrived_parlor"]
 [connection signal="choice_decided" from="HUD_Quests" to="." method="_on_hud_quests_choice_decided"]
-[connection signal="timeout" from="AssassinEventDebug" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="EventDebugTimer" to="." method="_on_timer_timeout"]
 
 [editable path="Player"]
 [editable path="Assassin"]
