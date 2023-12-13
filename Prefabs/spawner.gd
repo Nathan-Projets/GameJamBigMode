@@ -90,6 +90,7 @@ func spawn_citizen():
 		print("Skip spawning this citizen.")
 		citizen.queue_free()
 		return
+	
 	citizen.problem = problem
 	citizen.target = path_follow
 	citizen.target_wait = 0.1 + 0.1 * (number_of_citizens - citizens.size())
@@ -123,7 +124,8 @@ func get_faction_quests(faction: Faction) -> Quests:
 	return null
 
 func _on_citizen_citizen_arrived_parlor(citizen_quest: Quest):
-	emit_signal("citizen_arrived_parlor", citizen_quest)
+	if !stop:
+		emit_signal("citizen_arrived_parlor", citizen_quest)
 
 func _on_citizen_exited():
 	emit_signal("citizen_exited")
