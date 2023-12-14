@@ -78,6 +78,7 @@ func spawn_citizen_revolt(number: int):
 		add_child(citizen)
 		citizen.global_transform.origin = curve.get_point_position(0)
 		citizen.revolt()
+		await get_tree().create_timer(0.1).timeout
 
 func spawn_citizen():
 	var path_follow = PathFollow3D.new()

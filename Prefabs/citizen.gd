@@ -15,7 +15,7 @@ enum STATE {
 }
 
 @export var speed_move: float = 30.0
-@onready var walking_speed: float = speed_move / 3.0
+@onready var walking_speed: float = 6.0
 @export var state: STATE = STATE.WAIT
 @export var target: PathFollow3D
 
@@ -68,6 +68,10 @@ func move_freely(_delta):
 	if dir:
 		velocity.x = dir.x * walking_speed
 		velocity.z = dir.z * walking_speed
+	
+	if velocity != Vector3.ZERO:
+		if not animation_player.is_playing():
+			play_event("walking")
 	
 	move_and_slide()
 
