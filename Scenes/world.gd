@@ -33,6 +33,7 @@ func _ready():
 	StateGame.PAUSE.connect(pause)
 	StateGame.SETTINGS.connect(setting)
 	Messenger.WIN.connect(win)
+	Messenger.EVENT_START.connect(_on_event_started)
 
 func _process(_delta):
 	if !game_ended:
@@ -63,12 +64,16 @@ func resume():
 	if is_resolving_quest:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+func _on_event_started(_event: Event):
+	game_ended = true
+
 func _on_citizen_citizen_arrived_parlor(citizen_quest: Quest):
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	is_resolving_quest = true
-	player.lock()
-	hud_quests.add_quest(citizen_quest)
-	hud_quests.show()
+	if !game_ended:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		is_resolving_quest = true
+		player.lock()
+		hud_quests.add_quest(citizen_quest)
+		hud_quests.show()
 
 func _on_hud_quests_choice_decided(choice: Choice):
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -85,7 +90,7 @@ func _on_hud_quests_choice_decided(choice: Choice):
 	handle_aftermath()
 	handle_win()
 	var citizen = spawner.get_actual_citizen()
-	if citizen:
+	if citizen and !game_ended:
 		spawner.get_actual_citizen().kick_out()
 	player.unlock()
 	Messenger.REQUEST_RESOLVED.emit()

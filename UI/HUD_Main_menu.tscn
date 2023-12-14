@@ -1,9 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://ckmkc1a25gw12"]
+[gd_scene load_steps=11 format=3 uid="uid://ckmkc1a25gw12"]
 
 [ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="1_kkhxc"]
-[ext_resource type="Texture2D" uid="uid://bsrcwbds5a5c" path="res://Assets/Sprites/ingame_screenshot_gray.PNG" id="1_lbyl7"]
 [ext_resource type="Script" path="res://UI/HUD_Main_menu.gd" id="1_twvuc"]
+[ext_resource type="PackedScene" uid="uid://d0ukty11bxo3m" path="res://Prefabs/throneroom.tscn" id="2_38xwt"]
 [ext_resource type="PackedScene" uid="uid://bk5jy3oi2kylh" path="res://UI/hud_component_button.tscn" id="2_62bbp"]
+[ext_resource type="Shader" path="res://UI/HUD_Main_menu.gdshader" id="4_18hvf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6og20"]
+shader = ExtResource("4_18hvf")
 
 [sub_resource type="Gradient" id="Gradient_w3nw7"]
 offsets = PackedFloat32Array(0, 0.245823, 1)
@@ -26,14 +30,23 @@ loop = true
 [node name="Main menu" type="CanvasLayer"]
 script = ExtResource("1_twvuc")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="Env" type="Node3D" parent="."]
+
+[node name="throneroom" parent="Env" instance=ExtResource("2_38xwt")]
+
+[node name="Camera3D" type="Camera3D" parent="Env/throneroom"]
+transform = Transform3D(1, 0, 0, 0, 0.981627, -0.190809, 0, 0.190809, 0.981627, 0, -0.682, -12.396)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Env/throneroom/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.16, -0.685)
+
+[node name="GrayscaleOverlay" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_6og20")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_lbyl7")
-expand_mode = 2
 
 [node name="Gradient" type="TextureRect" parent="."]
 anchors_preset = 15

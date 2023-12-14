@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bish16lif8lg2"]
+[gd_scene load_steps=7 format=3 uid="uid://bish16lif8lg2"]
 
 [ext_resource type="Script" path="res://UI/hud_component_indicator.gd" id="1_amy0d"]
 [ext_resource type="Texture2D" uid="uid://dfi221pxdbrg1" path="res://Assets/Sprites/UI/indicators/gold_coin.png" id="1_ve2nq"]
@@ -7,7 +7,14 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_uvoh8"]
 font = ExtResource("2_ypslw")
-outline_size = 7
+font_size = 18
+outline_size = 8
+outline_color = Color(0.168627, 0.168627, 0.168627, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2qm2u"]
+font = ExtResource("2_ypslw")
+font_size = 18
+outline_size = 8
 outline_color = Color(0.168627, 0.168627, 0.168627, 1)
 
 [node name="HUD_Component_Indicator" type="Control"]
@@ -41,5 +48,5 @@ horizontal_alignment = 1
 [node name="IndicatorLabel" type="Label" parent="VBoxContainer/HBoxContainer"]
 layout_mode = 2
 text = "Gold"
-label_settings = SubResource("LabelSettings_uvoh8")
+label_settings = SubResource("LabelSettings_2qm2u")
 horizontal_alignment = 1

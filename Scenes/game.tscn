@@ -1,11 +1,30 @@
-[gd_scene load_steps=4 format=3 uid="uid://bf42f6nujlkyr"]
+[gd_scene load_steps=8 format=3 uid="uid://bf42f6nujlkyr"]
 
 [ext_resource type="Script" path="res://Scenes/game.gd" id="1_g27sa"]
 [ext_resource type="Resource" uid="uid://cp3sy0orkcvi2" path="res://Resources/Indicators/Indicators.tres" id="2_8776m"]
 [ext_resource type="PackedScene" uid="uid://ckmkc1a25gw12" path="res://UI/HUD_Main_menu.tscn" id="2_nhw47"]
+[ext_resource type="Script" path="res://Scenes/SFXManager.gd" id="4_gbc1o"]
+[ext_resource type="AudioStream" uid="uid://oha2plttqh4f" path="res://Assets/Audio/SFX/quest_resolved.mp3" id="5_m8wkl"]
+[ext_resource type="AudioStream" uid="uid://igjbie2drrua" path="res://Assets/Audio/SFX/notif.mp3" id="6_4fj3j"]
+[ext_resource type="AudioStream" uid="uid://d3lbq40tnatxj" path="res://Assets/Audio/SFX/notif2.mp3" id="7_o4h87"]
 
 [node name="Game" type="Node"]
 script = ExtResource("1_g27sa")
 indicators = ExtResource("2_8776m")
 
 [node name="Main menu" parent="." instance=ExtResource("2_nhw47")]
+
+[node name="SFXManager" type="Node" parent="."]
+script = ExtResource("4_gbc1o")
+
+[node name="SFX_RequestResolved" type="AudioStreamPlayer" parent="SFXManager"]
+stream = ExtResource("5_m8wkl")
+bus = &"Sounds"
+
+[node name="SFX_ProtectionNotif" type="AudioStreamPlayer" parent="SFXManager"]
+stream = ExtResource("6_4fj3j")
+bus = &"Sounds"
+
+[node name="SFX_ButtonClicked" type="AudioStreamPlayer" parent="SFXManager"]
+stream = ExtResource("7_o4h87")
+bus = &"Sounds"

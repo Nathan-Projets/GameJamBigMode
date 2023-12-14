@@ -19,6 +19,8 @@ func _ready():
 	Messenger.EVENT_BANKRUPT.connect(bankrupt_handler)
 	Messenger.EVENT_MAGES_PUPPET.connect(puppet_handler)
 	Messenger.EVENT_ARMY_COUP.connect(coup_handler)
+	Messenger.EVENT_CHURCH_HERESY.connect(church_handler)
+	Messenger.EVENT_NEIGHBOURS_INVASION.connect(neighbours_handler)
 
 func update_protections_cooldown():
 	for protection in protections_in_cooldown:
@@ -47,10 +49,23 @@ func event_hud_handler(event: Event):
 	event_hud.description_text = event.description
 	add_child(event_hud)
 
+func church_handler(event: Event, emitter: Faction):
+	var protection_used = check_protection(event, emitter)
+	if protection_used:
+		return
+	event_hud_handler(event)
+	start(event)
+
+func neighbours_handler(event: Event, emitter: Faction):
+	var protection_used = check_protection(event, emitter)
+	if protection_used:
+		return
+	event_hud_handler(event)
+	start(event)
+
 func revolt_handler(event: Event, emitter: Faction):
 	var protection_used = check_protection(event, emitter)
 	if protection_used:
-		print("REVOLT SHOULD HAVE HAPPENED BUT ALAS, A FACTION PROTECTED YOU...")
 		return
 	event_hud_handler(event)
 	start(event)
@@ -58,7 +73,6 @@ func revolt_handler(event: Event, emitter: Faction):
 func assassin_handler(event: Event, emitter: Faction):
 	var protection_used = check_protection(event, emitter)
 	if protection_used:
-		print("ASSASSINS HAVE BEEN KILLED, YOU ARE A LUCKY ONE AREN'T YOU ??")
 		return
 	event_hud_handler(event)
 	start(event)
@@ -66,7 +80,6 @@ func assassin_handler(event: Event, emitter: Faction):
 func bankrupt_handler(event: Event, emitter: Faction):
 	var protection_used = check_protection(event, emitter)
 	if protection_used:
-		print("NO MONEY ?? IT SHOULD HAVE BEEN THE END BUT A KIND FACTION GAVE YOU SOME CHANGE..")
 		return
 	event_hud_handler(event)
 	start(event)
@@ -74,7 +87,6 @@ func bankrupt_handler(event: Event, emitter: Faction):
 func puppet_handler(event: Event, emitter: Faction):
 	var protection_used = check_protection(event, emitter)
 	if protection_used:
-		print("ANGRY MAGES ALMOST TRANSFORMED YOU INTO THEIR PUPPET, YOU WERE SAVED...")
 		return
 	event_hud_handler(event)
 	start(event)
@@ -82,7 +94,6 @@ func puppet_handler(event: Event, emitter: Faction):
 func coup_handler(event: Event, emitter: Faction):
 	var protection_used = check_protection(event, emitter)
 	if protection_used:
-		print("THE ARMY LED A COUP AGAINST YOU, FORTUNATELY THEY HAVE BEEN REPELLED...")
 		return
 	event_hud_handler(event)
 	start(event)
@@ -90,6 +101,7 @@ func coup_handler(event: Event, emitter: Faction):
 func start(event: Event):
 	music_gameplay.stop()
 	music_game_over.play()
+	Messenger.EVENT_START.emit(event)
 	if events.has_animation(event.uid):
 		events.play(event.uid)
 		await events.animation_finished

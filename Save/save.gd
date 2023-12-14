@@ -16,7 +16,7 @@ func load_data():
 			"master_volume": 0.5,
 			"music_volume": 1.0,
 			"sound_volume": 1.0,
-			"fullscreen": true
+			"fullscreen": false
 		}
 		save_data()
 	print("Settings loaded.")

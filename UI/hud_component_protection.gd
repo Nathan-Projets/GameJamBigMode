@@ -12,9 +12,7 @@ var final_pos_y: float = 61.0
 var tween: Tween
 
 func _ready():
-	description_label.text = description_text
-	# this line is because the size is not calculated right
-	await get_tree().create_timer(0.01).timeout
+	change_warning(description_text)
 	_update_container()
 	position.y = start_pos_y
 	animate_arrival_and_departure()
@@ -30,7 +28,10 @@ func animate_arrival_and_departure():
 
 func change_warning(warning: String):
 	description_label.text = warning
-	_update_container()
 
 func _update_container():
-	description_container.size.y = v_box_container.size.y + 38 * 2
+	if description_container != null and v_box_container != null:
+		description_container.size.y = v_box_container.size.y + 38 * 2
+
+func _on_v_box_container_resized():
+	_update_container()

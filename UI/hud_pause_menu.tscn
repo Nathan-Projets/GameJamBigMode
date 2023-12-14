@@ -17,26 +17,26 @@ font_size = 22
 process_mode = 2
 script = ExtResource("1_xgfhi")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="VBoxContainer2" type="VBoxContainer" parent="."]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -264.0
-offset_top = -158.0
+offset_top = -30.0
 offset_right = 264.0
-offset_bottom = 158.0
+offset_bottom = 30.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme_override_constants/separation = 55
 
-[node name="Title" type="Panel" parent="VBoxContainer"]
+[node name="Title" type="Panel" parent="VBoxContainer2"]
 custom_minimum_size = Vector2(528, 60)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_r08yg")
 
-[node name="Label" type="Label" parent="VBoxContainer/Title"]
+[node name="Label" type="Label" parent="VBoxContainer2/Title"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -53,31 +53,35 @@ text = "PAUSE"
 label_settings = SubResource("LabelSettings_0gng4")
 horizontal_alignment = 1
 
-[node name="ResumeButton" parent="VBoxContainer" instance=ExtResource("3_mm1sk")]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ResumeButton" parent="VBoxContainer2/VBoxContainer" instance=ExtResource("3_mm1sk")]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Resume"
 size_button = Vector2(300, 60)
 
-[node name="RestartButton" parent="VBoxContainer" instance=ExtResource("3_mm1sk")]
+[node name="RestartButton" parent="VBoxContainer2/VBoxContainer" instance=ExtResource("3_mm1sk")]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Restart"
 size_button = Vector2(300, 60)
 
-[node name="SettingsButton" parent="VBoxContainer" instance=ExtResource("3_mm1sk")]
+[node name="SettingsButton" parent="VBoxContainer2/VBoxContainer" instance=ExtResource("3_mm1sk")]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Settings"
 size_button = Vector2(300, 60)
 
-[node name="MainMenuButton" parent="VBoxContainer" instance=ExtResource("3_mm1sk")]
+[node name="MainMenuButton" parent="VBoxContainer2/VBoxContainer" instance=ExtResource("3_mm1sk")]
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Main menu"
 size_button = Vector2(300, 60)
 
-[connection signal="pressed" from="VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="VBoxContainer2/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="VBoxContainer2/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="VBoxContainer2/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="VBoxContainer2/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

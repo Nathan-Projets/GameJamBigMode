@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_ppkt6")
 event = ExtResource("2_tuli3")
-description = "Revolt should have happened but alas, a faction protected you..."
+description = "Revolt should have happened but alas, your army protected you..."
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("2_sbmlp")])
 condition_comparator = 1
 cooldown_requests = 3

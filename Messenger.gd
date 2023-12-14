@@ -8,6 +8,7 @@ signal CHOICE_CHOSEN
 signal REQUEST_RESOLVED
 
 signal EVENT(event)
+signal EVENT_START(event: Event)
 signal EVENT_FINISHED(game_over_reason)
 
 signal EVENT_REVOLT(event: Event, faction_emitter: Faction)
@@ -28,3 +29,6 @@ signal WIN_HUD
 
 signal GUARD_ARRIVED
 signal MAGE_CASTING_FINISHED
+
+# UI signals
+signal BUTTON_CLICKED

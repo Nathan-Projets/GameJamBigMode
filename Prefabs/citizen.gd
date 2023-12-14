@@ -15,7 +15,7 @@ enum STATE {
 }
 
 @export var speed_move: float = 30.0
-@onready var walking_speed: float = speed_move / 3.0
+@onready var walking_speed: float = 6.0
 @export var state: STATE = STATE.WAIT
 @export var target: PathFollow3D
 
@@ -31,6 +31,9 @@ var processed: bool = false
 # private
 @onready var faction: Faction = null
 @export var problem: Quest
+
+func _ready():
+	Messenger.EVENT_START.connect(_on_event_started)
 
 func _physics_process(delta):
 	if not is_on_floor():
@@ -65,6 +68,10 @@ func move_freely(_delta):
 	if dir:
 		velocity.x = dir.x * walking_speed
 		velocity.z = dir.z * walking_speed
+	
+	if velocity != Vector3.ZERO:
+		if not animation_player.is_playing():
+			play_event("walking")
 	
 	move_and_slide()
 
@@ -143,3 +150,6 @@ func jump():
 	if is_on_floor():
 		velocity.y = 2
 	move_and_slide()
+
+func _on_event_started(_event: Event):
+	kill()

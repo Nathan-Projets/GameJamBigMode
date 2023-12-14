@@ -1,13 +1,40 @@
-[gd_scene load_steps=12 format=3 uid="uid://d3rfshqu4s6hn"]
+[gd_scene load_steps=15 format=3 uid="uid://d3rfshqu4s6hn"]
 
 [ext_resource type="Script" path="res://UI/hud_component_faction.gd" id="1_3jhjr"]
 [ext_resource type="Texture2D" uid="uid://b4erru4bb84rh" path="res://Assets/Sprites/UI/indicators/mage-white.png" id="2_x7mkn"]
 [ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="3_755rl"]
+[ext_resource type="Shader" path="res://UI/hud_component_faction.gdshader" id="4_hemep"]
 [ext_resource type="Texture2D" uid="uid://bclhsdh57sce6" path="res://Assets/Sprites/UI/elements/background_progress.png" id="4_t7rir"]
 [ext_resource type="Texture2D" uid="uid://bl5cfknme3avx" path="res://Assets/Sprites/UI/elements/fill_progress.png" id="5_2n373"]
+[ext_resource type="Texture2D" uid="uid://dhv2wpjyc0jtv" path="res://Assets/Sprites/angry_cloud.png" id="7_nthip"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wrywn"]
+resource_local_to_scene = true
+shader = ExtResource("4_hemep")
+shader_parameter/strengh_param = 0.0
+
+[sub_resource type="Curve" id="Curve_2kqi2"]
+_data = [Vector2(0, 0), 0.0, 2.67877, 0, 0, Vector2(1, 1), -0.0714994, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_spihe"]
+curve = SubResource("Curve_2kqi2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2pmbn"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 35.0
+initial_velocity_max = 35.0
+orbit_velocity_min = 0.0
+orbit_velocity_max = 0.0
+scale_min = 0.02
+scale_max = 0.05
+scale_curve = SubResource("CurveTexture_spihe")
 
 [sub_resource type="LabelSettings" id="LabelSettings_0me64"]
 font = ExtResource("3_755rl")
+font_size = 18
 outline_size = 7
 outline_color = Color(0.168627, 0.168627, 0.168627, 1)
 
@@ -35,26 +62,6 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
-
-[sub_resource type="Curve" id="Curve_t4vot"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.994444, 0.347368), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_g0abs"]
-curve = SubResource("Curve_t4vot")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ykrjo"]
-particle_flag_disable_z = true
-direction = Vector3(0, -1, 0)
-gravity = Vector3(0, 0, 0)
-initial_velocity_min = 39.61
-initial_velocity_max = 39.61
-orbit_velocity_min = 0.0
-orbit_velocity_max = 0.0
-scale_min = 4.0
-scale_max = 4.0
-scale_curve = SubResource("CurveTexture_g0abs")
-color = Color(0.772549, 0.768627, 0.74902, 1)
 
 [node name="HUD_Component_Faction" type="Control"]
 custom_minimum_size = Vector2(104.895, 108)
@@ -87,10 +94,21 @@ theme_override_constants/separation = 10
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer"]
+material = SubResource("ShaderMaterial_wrywn")
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 texture = ExtResource("2_x7mkn")
 expand_mode = 2
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="HBoxContainer/VBoxContainer/TextureRect"]
+show_behind_parent = true
+position = Vector2(40, 40)
+emitting = false
+amount = 2
+process_material = SubResource("ParticleProcessMaterial_2pmbn")
+texture = ExtResource("7_nthip")
+lifetime = 1.5
+explosiveness = 0.71
 
 [node name="Label" type="Label" parent="HBoxContainer/VBoxContainer"]
 layout_mode = 2
@@ -106,13 +124,3 @@ theme_override_styles/background = SubResource("StyleBoxFlat_djo3q")
 theme_override_styles/fill = SubResource("StyleBoxFlat_346kb")
 fill_mode = 3
 show_percentage = false
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="HBoxContainer/ProgressBar"]
-visible = false
-position = Vector2(4, 4)
-emitting = false
-amount = 4
-process_material = SubResource("ParticleProcessMaterial_ykrjo")
-lifetime = 0.3
-one_shot = true
-explosiveness = 0.8

@@ -1,15 +1,18 @@
 extends Node
 
+@export var event_export: Event
+
 @onready var guards = $"../../Guards"
 @onready var player = $"../../Player"
 @onready var spawner = $"../../Spawner"
 
 func _ready():
-	Messenger.EVENT_ARMY_COUP.connect(start_event)
+	Messenger.EVENT_START.connect(start_event)
 	Messenger.GUARD_ARRIVED.connect(guards_look)
 
-func start_event(_event: Event, _faction_emitter: Faction):
-	spawner.spawn_guards()
+func start_event(event: Event):
+	if event.uid == event_export.uid:
+		spawner.spawn_guards()
 
 func guards_look():
 	for guard in guards.get_children():

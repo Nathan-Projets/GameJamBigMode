@@ -18,15 +18,21 @@ var stop: bool = false
 
 func _ready():
 	randomize()
+	Messenger.EVENT_START.connect(_on_event_started)
 	Messenger.GAME_OVER.connect(game_over)
 	Messenger.WIN.connect(win)
 
 func _process(_delta):
 	if !stop:
-		if citizens.size() > 0 :
-			if !citizens[0].processed:
-				citizens[0].go_to_parlor()
-			update_citizen_waiting()
+		if citizens.size() > 0:
+			if citizens[0] != null: #ugly way to fix a bug but I don't have a time to think of something better
+				if !citizens[0].is_queued_for_deletion():
+					if !citizens[0].processed:
+						citizens[0].go_to_parlor()
+					update_citizen_waiting()
+
+func _on_event_started(_event: Event):
+	stop_spawn()
 
 func win(_event: WinEvent):
 	stop_spawn()
@@ -37,9 +43,9 @@ func game_over(_reason: String):
 func stop_spawn():
 	stop = true
 	for citizen in citizens:
-		citizen.get_parent().queue_free()
-		citizen.queue_free()
-	citizens.clear()
+		if citizen != null:
+			citizen.kill()
+	spawn_timer.stop()
 
 func spawn():
 	if !stop:
@@ -47,9 +53,7 @@ func spawn():
 			spawn_citizen()
 
 func spawn_guards():
-	for citizen in citizens:
-		citizen.kill()
-	spawn_timer.stop()
+	stop_spawn()
 	
 	var origin = curve.get_point_position(0)
 	
@@ -67,16 +71,14 @@ func spawn_guards():
 
 # Called by world animation player
 func spawn_citizen_revolt(number: int):
-	for citizen in citizens:
-		citizen.kill()
+	stop_spawn()
 	
 	for i in number:
 		var citizen = citizen_component.instantiate()
 		add_child(citizen)
 		citizen.global_transform.origin = curve.get_point_position(0)
 		citizen.revolt()
-	
-	spawn_timer.stop()
+		await get_tree().create_timer(0.1).timeout
 
 func spawn_citizen():
 	var path_follow = PathFollow3D.new()

@@ -11,7 +11,7 @@ var tween : Tween
 func update_loading(value: float):
 	label_percentage.text = str(value, "%")
 	tween = create_tween()
-	tween.tween_property(progress_bar, "value", value, 0.2).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_IN)
+	tween.tween_property(progress_bar, "value", value, 0.1)
 
 func update_loading_label():
 	var dots_string := ""

@@ -24,7 +24,7 @@ border_color = Color(1, 1, 1, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_rcoww"]
 line_spacing = 6.0
 font = ExtResource("3_3roc5")
-font_size = 18
+font_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_n887e"]
 font = ExtResource("2_77j5l")
@@ -38,7 +38,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 666.0
 script = ExtResource("1_x064t")
-description_text = "Lorem ipsum dolor sit amet consectetur. Tortor posuere eu tellus vulputate enim amet amet est lectus. Faucibus nibh nulla facilisis purus. At gravida mattis platea habitant dolor porta odio velit pulvinar. "
+description_text = "Lorem ipsum dolor sit amet consectetur. Tortor posuere eu tellus vulputate enim amet amet est lectus. Faucibus nibh nulla facilisis purus. At gravida mattis platea habitant dolor porta odio velit pulvinar. Lorem ipsum dolor sit amet consectetur. Tortor posuere eu tellus vulputate enim amet amet est lectus. Faucibus nibh nulla facilisis purus. At gravida mattis platea habitant dolor porta odio velit pulvinar. Lorem ipsum dolor sit amet consectetur. Tortor posuere eu tellus vulputate enim amet amet est lectus. Faucibus nibh nulla facilisis purus. At gravida mattis platea habitant dolor porta odio velit pulvinar. "
 
 [node name="Title" type="Panel" parent="."]
 custom_minimum_size = Vector2(528, 60)
@@ -91,7 +91,7 @@ alignment = 1
 
 [node name="Label" type="Label" parent="Title/Description/VBoxContainer"]
 layout_mode = 2
-text = "Lorem ipsum dolor sit amet consectetur. Tortor posuere eu tellus vulputate enim amet amet est lectus. Faucibus nibh nulla facilisis purus. At gravida mattis platea habitant dolor porta odio velit pulvinar. "
+text = "Lorem ipsum dolor sit amet consectetur. Tortor posuere eu tellus vulputate enim amet amet est lectus. Faucibus nibh nulla facilisis purus. At gravida mattis platea habitant dolor porta odio velit pulvinar."
 label_settings = SubResource("LabelSettings_rcoww")
 horizontal_alignment = 1
 autowrap_mode = 2
@@ -113,3 +113,5 @@ text = "?"
 label_settings = SubResource("LabelSettings_n887e")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="resized" from="Title/Description/VBoxContainer" to="." method="_on_v_box_container_resized"]

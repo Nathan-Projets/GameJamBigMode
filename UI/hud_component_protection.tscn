@@ -24,12 +24,12 @@ border_color = Color(1, 1, 1, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_rcoww"]
 line_spacing = 6.0
 font = ExtResource("4_626s4")
-font_size = 18
+font_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_3fhy8"]
 line_spacing = 6.0
 font = ExtResource("4_626s4")
-font_size = 18
+font_size = 20
 font_color = Color(1, 0.470588, 0.470588, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_n887e"]
@@ -132,3 +132,5 @@ text = "!"
 label_settings = SubResource("LabelSettings_n887e")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="resized" from="Title/Description/VBoxContainer" to="." method="_on_v_box_container_resized"]

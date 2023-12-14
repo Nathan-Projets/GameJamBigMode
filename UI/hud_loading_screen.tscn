@@ -1,8 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://ce7dta64xmbam"]
+[gd_scene load_steps=12 format=3 uid="uid://ce7dta64xmbam"]
 
-[ext_resource type="Texture2D" uid="uid://bsrcwbds5a5c" path="res://Assets/Sprites/ingame_screenshot_gray.PNG" id="1_aahc2"]
 [ext_resource type="Script" path="res://UI/hud_loading_screen.gd" id="1_mss66"]
+[ext_resource type="PackedScene" uid="uid://d0ukty11bxo3m" path="res://Prefabs/throneroom.tscn" id="2_wbrtv"]
 [ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="2_x7ayg"]
+[ext_resource type="Shader" path="res://UI/HUD_Main_menu.gdshader" id="3_wr6oq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vahfo"]
+shader = ExtResource("3_wr6oq")
 
 [sub_resource type="Gradient" id="Gradient_32kn7"]
 offsets = PackedFloat32Array(0, 0.245823, 1)
@@ -36,14 +40,23 @@ bg_color = Color(1, 1, 1, 1)
 [node name="Loading screen" type="CanvasLayer"]
 script = ExtResource("1_mss66")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="Env" type="Node3D" parent="."]
+
+[node name="throneroom" parent="Env" instance=ExtResource("2_wbrtv")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Env/throneroom"]
+transform = Transform3D(1, 0, 0, 0, 0.981627, -0.190809, 0, 0.190809, 0.981627, 0, 1.56902, -12.6563)
+
+[node name="Camera3D" type="Camera3D" parent="Env/throneroom"]
+transform = Transform3D(0.95882, -0.0638895, -0.276736, 0, 0.97437, -0.224951, 0.284015, 0.215687, 0.934245, -1.584, -0.472, -9.044)
+
+[node name="GrayscaleOverlay" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_vahfo")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_aahc2")
-expand_mode = 2
 
 [node name="Gradient" type="TextureRect" parent="."]
 anchors_preset = 15

@@ -1,34 +1,32 @@
 extends Node
 
 @onready var loading_scene: PackedScene = preload("res://UI/hud_loading_screen.tscn")
+var loading_scene_instance
 
-# TODO: Need for the animation to work if the resource has already been loaded (0% to 100%)
+var loading: bool = false
+var progress := []
+var scene_to_load: String = ""
+var scene_load_status = 0
+
+func _process(_delta):
+	if loading:
+		scene_load_status = ResourceLoader.load_threaded_get_status(scene_to_load, progress)
+		loading_scene_instance.update_loading(floor(progress[0] * 100.0))
+		if scene_load_status == ResourceLoader.THREAD_LOAD_LOADED:
+			var new_scene = ResourceLoader.load_threaded_get(scene_to_load)
+			var scene_instance = new_scene.instantiate()
+			get_tree().get_root().call_deferred("add_child", scene_instance)
+			
+			loading_scene_instance.queue_free()
+			loading = false
+			scene_to_load = ""
+
 func load_scene(current_scene, next_scene):
-	var loading_scene_instance = loading_scene.instantiate()
-	get_tree().get_root().call_deferred("add_child", loading_scene_instance)
+	loading = true
+	scene_to_load = next_scene
+	
+	loading_scene_instance = loading_scene.instantiate()
+	get_tree().get_root().add_child(loading_scene_instance)
+	current_scene.queue_free()
 	
 	ResourceLoader.load_threaded_request(next_scene)
-	
-	current_scene.queue_free()
-
-	await get_tree().create_timer(0.5).timeout
-	
-	var progress_percentage: Array = []
-	while true:
-		var loading_status = ResourceLoader.load_threaded_get_status(next_scene, progress_percentage)
-		
-		if loading_status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			loading_scene_instance.update_loading(progress_percentage[0] * 100)
-		elif loading_status == ResourceLoader.THREAD_LOAD_LOADED:
-			# add transition time to see the loading progress bar when it is really fast
-			await get_tree().create_timer(0.5).timeout
-			var scene = ResourceLoader.load_threaded_get(next_scene).instantiate()
-			get_tree().get_root().call_deferred("add_child", scene)
-			loading_scene_instance.queue_free()
-			return
-		elif loading_status == ResourceLoader.THREAD_LOAD_FAILED:
-			print("An error happened while loading the scene")
-			return
-		elif loading_status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			print("The resource is invalid, or has not been loaded with load_threaded_request.")
-			return

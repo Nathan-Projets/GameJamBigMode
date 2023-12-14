@@ -1,4 +1,4 @@
-[gd_scene load_steps=80 format=3 uid="uid://q23ig1jti2gr"]
+[gd_scene load_steps=84 format=3 uid="uid://q23ig1jti2gr"]
 
 [ext_resource type="Script" path="res://Scenes/world.gd" id="1_yelt7"]
 [ext_resource type="Resource" uid="uid://cp3sy0orkcvi2" path="res://Resources/Indicators/Indicators.tres" id="3_7kwhe"]
@@ -28,7 +28,9 @@
 [ext_resource type="PackedScene" uid="uid://nnspxg3n1scc" path="res://UI/hud_pause_menu.tscn" id="23_hibk8"]
 [ext_resource type="Script" path="res://Scenes/ArmyCoup.gd" id="25_8ynic"]
 [ext_resource type="AudioStream" uid="uid://cv33vit8hnxjf" path="res://Assets/Audio/Music/Castle_Game_Over.mp3" id="25_hbcow"]
+[ext_resource type="Resource" uid="uid://bd6qf80mv1ehv" path="res://Resources/Events/ArmyCoupEvent.tres" id="26_bahw2"]
 [ext_resource type="Script" path="res://Scenes/MagePuppet.gd" id="26_xmng3"]
+[ext_resource type="Resource" uid="uid://bn3yvfmt02v46" path="res://Resources/Events/MagesPuppetEvent.tres" id="28_a3dtq"]
 
 [sub_resource type="Gradient" id="Gradient_kfge6"]
 offsets = PackedFloat32Array(0, 0.226721, 0.744939, 1)
@@ -94,18 +96,6 @@ radius = 2.0
 
 [sub_resource type="Animation" id="Animation_rqhfh"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("HUD_GameOver:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
 
 [sub_resource type="Animation" id="Animation_kkm41"]
 resource_name = "army_coup"
@@ -155,9 +145,17 @@ tracks/2/keys = {
 resource_name = "bankrupt"
 length = 5.0
 
+[sub_resource type="Animation" id="Animation_jtpdx"]
+resource_name = "church_heresy"
+length = 5.0
+
 [sub_resource type="Animation" id="Animation_l5s4q"]
 resource_name = "mages_puppet"
 length = 10.0
+
+[sub_resource type="Animation" id="Animation_6cpwb"]
+resource_name = "neighbours_invasion"
+length = 5.0
 
 [sub_resource type="Animation" id="Animation_nkxas"]
 resource_name = "revolt"
@@ -169,24 +167,12 @@ tracks/0/path = NodePath("Spawner")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
+"times": PackedFloat32Array(0.3),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [50],
 "method": &"spawn_citizen_revolt"
 }]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("HUD_GameOver:visible")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(1.9),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dujw4"]
@@ -195,7 +181,9 @@ _data = {
 "army_coup": SubResource("Animation_kkm41"),
 "assassination": SubResource("Animation_ey0tb"),
 "bankrupt": SubResource("Animation_kek14"),
+"church_heresy": SubResource("Animation_jtpdx"),
 "mages_puppet": SubResource("Animation_l5s4q"),
+"neighbours_invasion": SubResource("Animation_6cpwb"),
 "revolt": SubResource("Animation_nkxas")
 }
 
@@ -7576,9 +7564,11 @@ factions = ExtResource("8_jnbga")
 
 [node name="ArmyCoup" type="Node" parent="EventManager"]
 script = ExtResource("25_8ynic")
+event_export = ExtResource("26_bahw2")
 
 [node name="MagePuppet" type="Node" parent="EventManager"]
 script = ExtResource("26_xmng3")
+event_export = ExtResource("28_a3dtq")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -7587,7 +7577,6 @@ libraries = {
 
 [node name="Assassin" parent="." instance=ExtResource("22_v2ave")]
 transform = Transform3D(-6.55671e-08, 0, -1.5, 0, 1.5, 0, 1.5, 0, -6.55671e-08, 1.62358, 1.74806, -25.4272)
-visible = false
 
 [node name="Hand" parent="Assassin/Visuals" index="2"]
 transform = Transform3D(0.3, 0, 0, 0, 0.0148578, -0.299632, 0, 0.299632, 0.0148578, 0.742502, 0.977552, 0.306828)
@@ -7767,7 +7756,6 @@ libraries = {
 [node name="EventDebugTimer" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
-autostart = true
 
 [node name="HUD_Pause_Menu" parent="." instance=ExtResource("23_hibk8")]
 

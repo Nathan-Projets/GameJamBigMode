@@ -15,6 +15,7 @@ var tween: Tween
 func _ready():
 	StateGame.RESUME.connect(resume)
 	StateGame.PAUSE.connect(pause)
+	Messenger.GAME_OVER.connect(_on_game_over)
 	
 	var influences_x = -custom_offset.x
 	var currencies_x = margin_container.size.x + custom_offset.x
@@ -29,6 +30,9 @@ func pause():
 
 func resume():
 	show_hud()
+
+func _on_game_over(_reason: String):
+	hide_hud()
 
 func init_hud(indicators: Indicators):
 	for indicator in indicators.indicators:

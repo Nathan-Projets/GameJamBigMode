@@ -21,6 +21,7 @@ font_size = 32
 
 [node name="HUD_Settings" type="CanvasLayer"]
 process_mode = 3
+layer = 5
 script = ExtResource("1_1iing")
 metadata/_edit_vertical_guides_ = []
 
