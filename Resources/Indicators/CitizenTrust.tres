@@ -8,5 +8,5 @@ script = ExtResource("1_fiuyr")
 uid = "People"
 name = "Citizens"
 type = 1
-value = 10.0
+value = 50.0
 icon = ExtResource("1_ck3au")

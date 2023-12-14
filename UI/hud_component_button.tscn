@@ -36,5 +36,3 @@ text = "Text"
 script = ExtResource("2_fb74h")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]
-
-[connection signal="pressed" from="." to="." method="_on_pressed"]
