@@ -40,6 +40,7 @@ layout_mode = 2
 alignment = 1
 
 [node name="AmountLabel" type="Label" parent="VBoxContainer/HBoxContainer"]
+self_modulate = Color(0.772549, 0.768627, 0.74902, 1)
 layout_mode = 2
 text = "1000"
 label_settings = SubResource("LabelSettings_uvoh8")
