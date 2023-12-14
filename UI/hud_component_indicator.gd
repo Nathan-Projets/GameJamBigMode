@@ -10,6 +10,7 @@ var tween : Tween
 
 var color_red: Color = Color("D32F2F")
 var color_green: Color = Color("3CD32F")
+var color_grey: Color = Color("c5c4bf")
 
 func _ready():
 	texture_rect.texture = indicator.icon
@@ -20,13 +21,12 @@ func _ready():
 func update_labels():
 	if indicator.value == float(amount_label.text):
 		return
-		
+	
+	var color = color_green if indicator.value > float(amount_label.text) else color_red
+	
 	amount_label.text = str(indicator.value)
 	
 	tween = create_tween()
-
-	var color = color_green if indicator.value > float(amount_label.text) else color_red
-	
 	tween.parallel().tween_property(amount_label, "modulate", color, 0.25).set_delay(0.1).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(amount_label, "modulate", Color.WHITE, 0.2).set_delay(0.4).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(amount_label, "modulate", color_grey, 0.2).set_delay(0.4).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 

@@ -27,10 +27,12 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 mouse_default_cursor_shape = 2
 theme_override_fonts/font = ExtResource("1_7tgtl")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBoxFlat_44xqs")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8dhr3")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_8dhr3")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_tcbhy")
 text = "Text"
 script = ExtResource("2_fb74h")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

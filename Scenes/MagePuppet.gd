@@ -2,6 +2,8 @@ extends Node
 
 var mage_component: PackedScene = load("res://Prefabs/mage.tscn")
 
+@export var event_export: Event
+
 @onready var world = $"../.."
 @onready var player = $"../../Player"
 
@@ -13,10 +15,13 @@ var number_mages: int = 2
 var number_mages_arrived: int = 0
 
 func _ready():
-	Messenger.EVENT_MAGES_PUPPET.connect(spawn_mages)
+	Messenger.EVENT_START.connect(spawn_mages)
 	Messenger.MAGE_CASTING_FINISHED.connect(_on_mage_casting_spell)
 
-func spawn_mages(_event: Event, _emitter: Faction):
+func spawn_mages(event: Event):
+	if event.uid != event_export.uid:
+		return
+	
 	for i in number_mages:
 		var mage = mage_component.instantiate()
 		mage.scale = Vector3(1.5, 1.5, 1.5)

@@ -7,4 +7,4 @@ func _ready():
 
 
 func _on_pressed():
-	pass # Replace with function body.
+	Messenger.BUTTON_CLICKED.emit()

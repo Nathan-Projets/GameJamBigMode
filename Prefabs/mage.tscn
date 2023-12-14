@@ -250,7 +250,7 @@ bones/31/rotation = Quaternion(0.502905, 0.0375305, 0.0308492, 0.862973)
 bones/32/position = Vector3(-2.99811e-05, 102.342, -4.76875e-07)
 
 [node name="HeadBone" type="BoneAttachment3D" parent="Visuals/cat+anims/Armature_walking_skin/Skeleton3D" index="8"]
-transform = Transform3D(0.999264, 0.0340372, 0.0176633, -0.0235077, 0.179802, 0.983422, 0.030297, -0.983114, 0.18047, 5.97917, 456.658, -970.514)
+transform = Transform3D(0.999264, 0.0340367, 0.017663, -0.0235073, 0.179802, 0.983422, 0.0302966, -0.983114, 0.18047, 5.97917, 456.658, -970.513)
 bone_name = "mixamorig_Head"
 bone_idx = 5
 
@@ -266,7 +266,7 @@ transform = Transform3D(2, -6.51926e-09, -1.49012e-08, 7.68341e-09, 2, 1.49012e-
 mesh = SubResource("CylinderMesh_6ryhn")
 
 [node name="HandBone" type="BoneAttachment3D" parent="Visuals/cat+anims/Armature_walking_skin/Skeleton3D" index="9"]
-transform = Transform3D(0.909387, 0.412769, -0.0513554, -0.308898, 0.752856, 0.581196, 0.278563, -0.512668, 0.812141, -55.9328, 814.678, -829.363)
+transform = Transform3D(0.909386, 0.41277, -0.0513568, -0.308899, 0.752856, 0.581196, 0.278565, -0.512668, 0.812141, -55.9328, 814.678, -829.361)
 bone_name = "mixamorig_RightHand"
 bone_idx = 18
 

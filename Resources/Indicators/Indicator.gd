@@ -11,7 +11,7 @@ enum INDICATOR {
 @export var uid: String
 @export var name: String
 @export var type: INDICATOR
-@export var value: float
+@export var value: float = 50.0
 @export var icon: Texture2D
 
 var _default_value: float = -10.0

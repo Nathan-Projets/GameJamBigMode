@@ -32,6 +32,9 @@ var processed: bool = false
 @onready var faction: Faction = null
 @export var problem: Quest
 
+func _ready():
+	Messenger.EVENT_START.connect(_on_event_started)
+
 func _physics_process(delta):
 	if not is_on_floor():
 		velocity.y -= gravity * delta
@@ -143,3 +146,6 @@ func jump():
 	if is_on_floor():
 		velocity.y = 2
 	move_and_slide()
+
+func _on_event_started(_event: Event):
+	kill()

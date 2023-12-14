@@ -11,6 +11,10 @@ var choice_component = preload("res://UI/HUD_Component_Choice.tscn")
 func _ready():
 	StateGame.RESUME.connect(resume)
 	StateGame.PAUSE.connect(pause)
+	Messenger.EVENT_START.connect(_on_event_started)
+
+func _on_event_started(_event: Event):
+	hide()
 
 func pause():
 	hide()
