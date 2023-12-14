@@ -24,9 +24,6 @@ func update_labels():
 	
 	var color = color_green if indicator.value > float(amount_label.text) else color_red
 	
-	
-	var color = color_green if indicator.value > float(amount_label.text) else color_red
-	
 	amount_label.text = str(indicator.value)
 	
 	tween = create_tween()
