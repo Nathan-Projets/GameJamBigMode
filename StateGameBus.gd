@@ -7,4 +7,6 @@ signal RESTART
 signal PAUSE
 signal RESUME
 signal SETTINGS
+signal CREDITS
+signal TUTORIAL
 signal EXIT

@@ -11,7 +11,7 @@ enum COMPARAISON {
 @export_group("Properties")
 @export var indicator: Indicator
 @export var type: COMPARAISON 
-@export_range(0, 100) var threshold: float
+@export var threshold: float
 
 func _fulfilled() -> bool:
 	match type:

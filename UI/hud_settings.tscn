@@ -140,14 +140,15 @@ layout_mode = 2
 [node name="ButtonsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 60
+alignment = 1
 
 [node name="CancelButton" parent="MarginContainer/VBoxContainer/ButtonsContainer" instance=ExtResource("2_k261x")]
 layout_mode = 2
-text = "Exit"
+text = "Cancel"
 
 [node name="ConfirmButton" parent="MarginContainer/VBoxContainer/ButtonsContainer" instance=ExtResource("2_k261x")]
 layout_mode = 2
-text = "Save & Exit"
+text = "Confirm"
 
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/OptionsContainer/MasterVolume/HSlider" to="." method="_on_master_value_changed"]
 [connection signal="value_changed" from="MarginContainer/VBoxContainer/OptionsContainer/MusicVolume/HSlider" to="." method="_on_music_value_changed"]

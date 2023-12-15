@@ -1,11 +1,9 @@
-[gd_scene load_steps=15 format=3 uid="uid://d3rfshqu4s6hn"]
+[gd_scene load_steps=13 format=3 uid="uid://d3rfshqu4s6hn"]
 
 [ext_resource type="Script" path="res://UI/hud_component_faction.gd" id="1_3jhjr"]
 [ext_resource type="Texture2D" uid="uid://b4erru4bb84rh" path="res://Assets/Sprites/UI/indicators/mage-white.png" id="2_x7mkn"]
 [ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="3_755rl"]
 [ext_resource type="Shader" path="res://UI/hud_component_faction.gdshader" id="4_hemep"]
-[ext_resource type="Texture2D" uid="uid://bclhsdh57sce6" path="res://Assets/Sprites/UI/elements/background_progress.png" id="4_t7rir"]
-[ext_resource type="Texture2D" uid="uid://bl5cfknme3avx" path="res://Assets/Sprites/UI/elements/fill_progress.png" id="5_2n373"]
 [ext_resource type="Texture2D" uid="uid://dhv2wpjyc0jtv" path="res://Assets/Sprites/angry_cloud.png" id="7_nthip"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wrywn"]
@@ -71,18 +69,6 @@ offset_right = 98.0
 offset_bottom = 108.0
 size_flags_horizontal = 4
 script = ExtResource("1_3jhjr")
-
-[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
-visible = false
-layout_mode = 0
-offset_left = 83.0
-offset_top = 95.0
-offset_right = 170.0
-offset_bottom = 135.0
-rotation = -1.57135
-value = 50.0
-texture_under = ExtResource("4_t7rir")
-texture_progress = ExtResource("5_2n373")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 0

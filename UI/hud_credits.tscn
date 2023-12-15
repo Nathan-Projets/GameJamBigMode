@@ -1,0 +1,315 @@
+[gd_scene load_steps=18 format=3 uid="uid://b48jquhtf173a"]
+
+[ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="1_cbrys"]
+[ext_resource type="Script" path="res://UI/hud_credits.gd" id="1_j1doa"]
+[ext_resource type="PackedScene" uid="uid://bk5jy3oi2kylh" path="res://UI/hud_component_button.tscn" id="2_l5dxe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_88u5l"]
+bg_color = Color(0.1, 0.1, 0.1, 0.74)
+
+[sub_resource type="LabelSettings" id="LabelSettings_36p3b"]
+font = ExtResource("1_cbrys")
+font_size = 96
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tqoxx"]
+font = ExtResource("1_cbrys")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_4t3my"]
+font = ExtResource("1_cbrys")
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_873kg"]
+font = ExtResource("1_cbrys")
+font_size = 32
+font_color = Color(0.788235, 0.788235, 0.788235, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5jl6g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q8qxo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5b3gg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a6tng"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e4jrv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l6ga4"]
+font = ExtResource("1_cbrys")
+font_size = 32
+font_color = Color(0.788235, 0.788235, 0.788235, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_iknml"]
+font = ExtResource("1_cbrys")
+font_size = 32
+font_color = Color(0.788235, 0.788235, 0.788235, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fxkl6"]
+font = ExtResource("1_cbrys")
+font_size = 32
+font_color = Color(0.788235, 0.788235, 0.788235, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vffh5"]
+font = ExtResource("1_cbrys")
+font_size = 32
+font_color = Color(0.788235, 0.788235, 0.788235, 1)
+
+[node name="HUD_Credits" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_j1doa")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_88u5l")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Credits"
+label_settings = SubResource("LabelSettings_36p3b")
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(600, 500)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Musics" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 283
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Musics"
+label_settings = SubResource("LabelSettings_tqoxx")
+
+[node name="Group1" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1"]
+layout_mode = 2
+text = "Kris Cato"
+label_settings = SubResource("LabelSettings_4t3my")
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1"]
+layout_mode = 2
+text = "kris.cato.music@gmail.com"
+label_settings = SubResource("LabelSettings_873kg")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cbrys")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5jl6g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
+text = "kriscato.bandcamp.com soundcloud.com/kriscato"
+flat = true
+alignment = 0
+
+[node name="Models" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 283
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Models"
+label_settings = SubResource("LabelSettings_tqoxx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Group1" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1"]
+layout_mode = 2
+text = "Zakajus YT"
+label_settings = SubResource("LabelSettings_4t3my")
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1"]
+layout_mode = 2
+text = "zakajusyt@gmail.com"
+label_settings = SubResource("LabelSettings_l6ga4")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cbrys")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5jl6g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
+text = "twitter.com/ZakaDev_"
+flat = true
+alignment = 0
+
+[node name="Group2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group2"]
+layout_mode = 2
+text = "Czinczar"
+label_settings = SubResource("LabelSettings_4t3my")
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group2"]
+layout_mode = 2
+text = "@czinczar
+"
+label_settings = SubResource("LabelSettings_iknml")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group2"]
+visible = false
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cbrys")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5jl6g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
+disabled = true
+flat = true
+alignment = 0
+
+[node name="Group3" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3"]
+layout_mode = 2
+text = "Precious Ayano"
+label_settings = SubResource("LabelSettings_4t3my")
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3"]
+layout_mode = 2
+text = "preciouslygames@outlook.com
+"
+label_settings = SubResource("LabelSettings_fxkl6")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cbrys")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5jl6g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
+text = "programmerpython.itch.io"
+flat = true
+alignment = 0
+
+[node name="Programmation" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 190
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Programmation"
+label_settings = SubResource("LabelSettings_tqoxx")
+
+[node name="Group1" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1"]
+layout_mode = 2
+text = "Nathan Guilloux"
+label_settings = SubResource("LabelSettings_4t3my")
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1"]
+layout_mode = 2
+text = "guillouxnathan22@gmail.com"
+label_settings = SubResource("LabelSettings_vffh5")
+
+[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cbrys")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5jl6g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
+text = "guillouxnathan.com"
+flat = true
+alignment = 0
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="CancelButton" parent="MarginContainer/VBoxContainer/ButtonsContainer" instance=ExtResource("2_l5dxe")]
+layout_mode = 2
+text = "Exit"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1/Button" to="." method="_on_button_pressed" binds= ["https://kriscato.bandcamp.com soundcloud.com/kriscato"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1/Button" to="." method="_on_button_pressed" binds= ["https://twitter.com/ZakaDev_"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3/Button" to="." method="_on_button_pressed" binds= ["https://programmerpython.itch.io"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1/Button" to="." method="_on_button_pressed" binds= ["https://guillouxnathan.com"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/CancelButton" to="." method="_on_cancel_button_pressed"]

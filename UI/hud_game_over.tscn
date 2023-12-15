@@ -41,7 +41,7 @@ theme_override_constants/separation = 80
 
 [node name="Label" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "GAME OVER"
+text = "CHAOS ENDING"
 label_settings = SubResource("LabelSettings_yv4cd")
 horizontal_alignment = 1
 vertical_alignment = 1

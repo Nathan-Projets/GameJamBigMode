@@ -16,6 +16,7 @@ extends Node3D
 
 @onready var music_gameplay = $MusicGameplay
 
+var tutorial_component: PackedScene = load("res://UI/hud_tutorial.tscn")
 var settings_component: PackedScene = load("res://UI/hud_settings.tscn")
 var settings
 
@@ -31,14 +32,21 @@ func _ready():
 	StateGame.RESTART.connect(restart)
 	StateGame.RESUME.connect(resume)
 	StateGame.PAUSE.connect(pause)
+	StateGame.TUTORIAL.connect(tutorial)
 	StateGame.SETTINGS.connect(setting)
 	Messenger.WIN.connect(win)
 	Messenger.EVENT_START.connect(_on_event_started)
+	check_first_game()
 
 func _process(_delta):
 	if !game_ended:
 		if (Input.is_action_just_pressed("ui_cancel")):
 			StateGame.PAUSE.emit()
+
+func tutorial():
+	if !(get_tree().paused):
+		get_tree().paused = true
+	add_child(tutorial_component.instantiate())
 
 func setting():
 	settings = settings_component.instantiate()
@@ -55,6 +63,17 @@ func win(event: WinEvent):
 	await child_win.tree_exited
 	game_ended = true
 	Messenger.WIN_HUD.emit()
+
+func check_first_game():
+	if Save.data.has("firstgame"):
+		if Save.data.firstgame:
+			StateGame.TUTORIAL.emit()
+			Save.data.firstgame = false
+			Save.save_data()
+	else:
+		StateGame.TUTORIAL.emit()
+		Save.data.firstgame = false
+		Save.save_data()
 
 func pause():
 	get_tree().paused = true
@@ -108,17 +127,17 @@ func _on_timer_timeout():
 #	var event = load("res://Resources/Events/ArmyCoupEvent.tres")
 #	var faction = load("res://Resources/Factions/Military.tres")
 
-#	var event = load("res://Resources/Events/AssassinationEvent.tres")
-#	var faction = load("res://Resources/Factions/DarkGuild.tres")
+	var event = load("res://Resources/Events/AssassinationEvent.tres")
+	var faction = load("res://Resources/Factions/DarkGuild.tres")
 
 #	var event = load("res://Resources/Events/RevoltEvent.tres")
 #	var faction = load("res://Resources/Factions/Citizen.tres")
-	
-	var event = load("res://Resources/Events/MagesPuppetEvent.tres")      
-	var faction = load("res://Resources/Factions/MageGuild.tres")
+#
+#	var event = load("res://Resources/Events/MagesPuppetEvent.tres")      
+#	var faction = load("res://Resources/Factions/MageGuild.tres")
 	
 	$HUD_Indicators.hide()
 	$HUD_Quests.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	Messenger.EVENT.emit(event)
-	Messenger.EVENT_MAGES_PUPPET.emit(event, faction)
+	Messenger.EVENT_ASSASSINATION.emit(event, faction)

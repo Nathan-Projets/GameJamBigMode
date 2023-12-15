@@ -1,5 +1,6 @@
 extends CanvasLayer
 
+var credits_component: PackedScene = preload("res://UI/hud_credits.tscn")
 var settings_component: PackedScene = preload("res://UI/hud_settings.tscn")
 var settings
 
@@ -8,6 +9,10 @@ var settings
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	StateGame.SETTINGS.connect(setting)
+	StateGame.CREDITS.connect(credits)
+
+func credits():
+	add_child(credits_component.instantiate())
 
 func setting():
 	settings = settings_component.instantiate()
@@ -24,3 +29,6 @@ func _on_settings_button_pressed():
 func _on_exit_button_pressed():
 	get_tree().root.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
 	get_tree().quit()
+
+func _on_credits_button_pressed():
+	StateGame.CREDITS.emit()

@@ -6,6 +6,7 @@ var data = {}
 
 func _ready():
 	load_data()
+	data.firstgame = true
 
 func load_data():
 	if FileAccess.file_exists(SAVE_FILE):
@@ -16,7 +17,8 @@ func load_data():
 			"master_volume": 0.5,
 			"music_volume": 1.0,
 			"sound_volume": 1.0,
-			"fullscreen": false
+			"fullscreen": false,
+			"firstgame": true
 		}
 		save_data()
 	print("Settings loaded.")

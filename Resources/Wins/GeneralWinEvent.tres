@@ -9,6 +9,6 @@
 [resource]
 script = ExtResource("1_6y13u")
 uid = "WinGeneral"
-name = "Win"
+name = "Peace Ending"
 description = "Your kingdom is at peace, and so do you. Congratulation on having achieved stability among factions. You truly are a king."
 conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_grnvo"), ExtResource("2_vv8nc"), ExtResource("3_moqva"), ExtResource("5_kygkp")])

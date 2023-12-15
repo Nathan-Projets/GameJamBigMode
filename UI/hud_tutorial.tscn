@@ -1,0 +1,133 @@
+[gd_scene load_steps=12 format=3 uid="uid://cq31e4sse3all"]
+
+[ext_resource type="Script" path="res://UI/hud_tutorial.gd" id="1_07eca"]
+[ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="1_vuwce"]
+[ext_resource type="PackedScene" uid="uid://bk5jy3oi2kylh" path="res://UI/hud_component_button.tscn" id="2_lv5v5"]
+[ext_resource type="PackedScene" uid="uid://d3rfshqu4s6hn" path="res://UI/hud_component_faction.tscn" id="2_y83ng"]
+[ext_resource type="Texture2D" uid="uid://b4erru4bb84rh" path="res://Assets/Sprites/UI/indicators/mage-white.png" id="3_6ljug"]
+[ext_resource type="Script" path="res://Resources/Indicators/Indicator.gd" id="4_e8tcx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u85gd"]
+bg_color = Color(0.1, 0.1, 0.1, 0.74)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g4fdp"]
+font = ExtResource("1_vuwce")
+font_size = 96
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_xfowf"]
+font = ExtResource("1_vuwce")
+font_size = 29
+
+[sub_resource type="Resource" id="Resource_ahjtt"]
+script = ExtResource("4_e8tcx")
+uid = "test_tutorial"
+name = "Mage Guild"
+type = 1
+value = 50.0
+icon = ExtResource("3_6ljug")
+
+[sub_resource type="Resource" id="Resource_7q1wf"]
+script = ExtResource("4_e8tcx")
+uid = "test_tutorial2"
+name = "Mage Guild"
+type = 1
+value = 10.0
+icon = ExtResource("3_6ljug")
+
+[node name="HUD_Tutorial" type="CanvasLayer"]
+process_mode = 2
+script = ExtResource("1_07eca")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u85gd")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 90
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "How to play ?"
+label_settings = SubResource("LabelSettings_g4fdp")
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1200, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1200, 0)
+layout_mode = 2
+text = "Several factions coming with different demands will come to you. Your decision on each issue will have consequences on their trust in you as king."
+label_settings = SubResource("LabelSettings_xfowf")
+autowrap_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 110
+
+[node name="IndicatorExample" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer" instance=ExtResource("2_y83ng")]
+layout_mode = 2
+indicator = SubResource("Resource_ahjtt")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Each faction has an indicator on how much they trust you."
+label_settings = SubResource("LabelSettings_xfowf")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 110
+
+[node name="IndicatorExample" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2" instance=ExtResource("2_y83ng")]
+layout_mode = 2
+indicator = SubResource("Resource_7q1wf")
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+text = "Be careful !
+If their confidence gets too low, something terrible could happen."
+label_settings = SubResource("LabelSettings_xfowf")
+
+[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer"]
+custom_minimum_size = Vector2(1200, 0)
+layout_mode = 2
+text = "Your goal is to either gain their trust to bring prosperity, or lose it to spread chaos everywhere. You choose your reign."
+label_settings = SubResource("LabelSettings_xfowf")
+autowrap_mode = 2
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="CancelButton" parent="MarginContainer/VBoxContainer/ButtonsContainer" instance=ExtResource("2_lv5v5")]
+layout_mode = 2
+text = "Understood"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/CancelButton" to="." method="_on_cancel_button_pressed"]

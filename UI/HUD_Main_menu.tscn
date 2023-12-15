@@ -89,6 +89,10 @@ size_button = Vector2(300, 80)
 layout_mode = 2
 text = "Settings"
 
+[node name="CreditsButton" parent="MarginContainer/VBoxContainer" instance=ExtResource("2_62bbp")]
+layout_mode = 2
+text = "Credits"
+
 [node name="ExitButton" parent="MarginContainer/VBoxContainer" instance=ExtResource("2_62bbp")]
 layout_mode = 2
 text = "Exit"
@@ -100,4 +104,5 @@ bus = &"Music"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

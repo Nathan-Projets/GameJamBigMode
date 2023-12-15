@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WinEvent" load_steps=4 format=3 uid="uid://br3yxkcs13g4h"]
+
+[ext_resource type="Script" path="res://Resources/Wins/WinEvent.gd" id="1_nn8sq"]
+[ext_resource type="Resource" uid="uid://c7yb1rsy37bjm" path="res://Resources/Wins/Conditions/DarkGuildTrustCondition.tres" id="1_tw4yy"]
+[ext_resource type="Resource" uid="uid://tsbduowl1jd2" path="res://Resources/Wins/Conditions/MageTrustCondition.tres" id="2_wqbt8"]
+
+[resource]
+script = ExtResource("1_nn8sq")
+uid = "ImpossibleWin"
+name = "Impossible Cohabitation Ending"
+description = "How did you manage to get these two factions together ? You managed the impossible, congratulation!"
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_tw4yy"), ExtResource("2_wqbt8")])

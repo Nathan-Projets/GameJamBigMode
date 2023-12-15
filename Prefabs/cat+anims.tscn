@@ -1,68 +1,247 @@
-[gd_scene load_steps=2 format=3 uid="uid://cv6oc02lrha4k"]
+[gd_scene load_steps=9 format=3 uid="uid://cv6oc02lrha4k"]
 
 [ext_resource type="PackedScene" uid="uid://crh6kc3xt4xne" path="res://Assets/Meshes/cat+anims.glb" id="1_dhaxb"]
+[ext_resource type="Texture2D" uid="uid://c1a4g3j4bsomh" path="res://Assets/Meshes/catttt2_eye2.png" id="2_iwq08"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sqwy5"]
+resource_name = "Material.001"
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_suyw0"]
+resource_name = "cat+anims_Plane_001"
+_surfaces = [{
+"aabb": AABB(0.640618, 12.2708, -0.777406, 0.358079, 0.476574, 1.55481),
+"attribute_data": PackedByteArray(220, 186, 63, 61, 80, 110, 27, 62, 172, 115, 63, 61, 204, 248, 232, 62, 4, 6, 250, 62, 216, 122, 65, 62, 192, 218, 249, 62, 132, 253, 251, 62, 220, 186, 63, 61, 80, 110, 27, 62, 172, 115, 63, 61, 204, 248, 232, 62, 4, 6, 250, 62, 216, 122, 65, 62, 192, 218, 249, 62, 132, 253, 251, 62),
+"bone_aabbs": [AABB(0, 0, 0, -1, -1, -1), AABB(0, 0, 0, -1, -1, -1), AABB(0, 0, 0, -1, -1, -1), AABB(0, 0, 0, -1, -1, -1), AABB(0.640618, 12.2708, -0.777406, 0.358079, 0.476574, 1.55481), AABB(0.640618, 12.2708, -0.777406, 0.358079, 0.476574, 1.55481)],
+"format": 7191,
+"index_count": 12,
+"index_data": PackedByteArray(0, 0, 3, 0, 1, 0, 0, 0, 2, 0, 3, 0, 4, 0, 7, 0, 6, 0, 4, 0, 5, 0, 7, 0),
+"material": SubResource("StandardMaterial3D_sqwy5"),
+"name": "Material.001",
+"primitive": 3,
+"skin_data": PackedByteArray(5, 0, 4, 0, 0, 0, 0, 0, 206, 246, 48, 9, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 63, 228, 191, 27, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 139, 239, 115, 16, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 93, 206, 161, 49, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 21, 248, 233, 7, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 217, 227, 37, 28, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 227, 245, 27, 10, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 35, 242, 219, 13, 0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray(232, 162, 107, 63, 54, 245, 75, 65, 59, 20, 184, 189, 81, 241, 64, 176, 0, 0, 246, 146, 159, 170, 127, 63, 57, 42, 69, 65, 231, 220, 183, 189, 81, 241, 64, 176, 0, 0, 8, 237, 139, 255, 35, 63, 32, 32, 75, 65, 25, 4, 71, 191, 81, 241, 64, 176, 0, 0, 246, 146, 255, 12, 56, 63, 52, 85, 68, 65, 105, 226, 70, 191, 81, 241, 64, 176, 0, 0, 246, 146, 232, 162, 107, 63, 54, 245, 75, 65, 29, 21, 184, 61, 189, 207, 173, 142, 18, 90, 255, 63, 160, 170, 127, 63, 57, 42, 69, 65, 185, 221, 183, 61, 189, 207, 173, 142, 18, 90, 255, 63, 143, 255, 35, 63, 32, 32, 75, 65, 55, 4, 71, 63, 189, 207, 173, 142, 18, 90, 255, 63, 4, 13, 56, 63, 52, 85, 68, 65, 133, 226, 70, 63, 189, 207, 173, 142, 18, 90, 255, 63)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pti7k"]
+resource_name = "Material.001"
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_iwq08")
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ixeqy"]
+_surfaces = [{
+"aabb": AABB(0.328033, -0.927249, -0.777407, 0.477084, 0.35904, 1.55481),
+"format": 4097,
+"index_count": 12,
+"index_data": PackedByteArray(0, 0, 3, 0, 1, 0, 0, 0, 2, 0, 3, 0, 4, 0, 7, 0, 6, 0, 4, 0, 5, 0, 7, 0),
+"name": "Material.001",
+"primitive": 3,
+"vertex_count": 8,
+"vertex_data": PackedByteArray(231, 243, 167, 62, 175, 197, 37, 191, 172, 20, 184, 189, 112, 156, 64, 63, 28, 118, 17, 191, 80, 221, 183, 189, 102, 245, 194, 62, 44, 96, 109, 191, 40, 4, 71, 191, 27, 28, 78, 63, 221, 10, 89, 191, 119, 226, 70, 191, 231, 243, 167, 62, 175, 197, 37, 191, 172, 20, 184, 61, 112, 156, 64, 63, 28, 118, 17, 191, 80, 221, 183, 61, 102, 245, 194, 62, 44, 96, 109, 191, 40, 4, 71, 63, 27, 28, 78, 63, 221, 10, 89, 191, 119, 226, 70, 63)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_vs4ds"]
+resource_name = "cat+anims_Plane_001"
+_surfaces = [{
+"aabb": AABB(0.640618, 12.2708, -0.777406, 0.358079, 0.476574, 1.55481),
+"attribute_data": PackedByteArray(220, 186, 63, 61, 80, 110, 27, 62, 172, 115, 63, 61, 204, 248, 232, 62, 4, 6, 250, 62, 216, 122, 65, 62, 192, 218, 249, 62, 132, 253, 251, 62, 220, 186, 63, 61, 80, 110, 27, 62, 172, 115, 63, 61, 204, 248, 232, 62, 4, 6, 250, 62, 216, 122, 65, 62, 192, 218, 249, 62, 132, 253, 251, 62),
+"bone_aabbs": [AABB(0, 0, 0, -1, -1, -1), AABB(0, 0, 0, -1, -1, -1), AABB(0, 0, 0, -1, -1, -1), AABB(0, 0, 0, -1, -1, -1), AABB(0.640618, 12.2708, -0.777406, 0.358079, 0.476574, 1.55481), AABB(0.640618, 12.2708, -0.777406, 0.358079, 0.476574, 1.55481)],
+"format": 7191,
+"index_count": 12,
+"index_data": PackedByteArray(0, 0, 3, 0, 1, 0, 0, 0, 2, 0, 3, 0, 4, 0, 7, 0, 6, 0, 4, 0, 5, 0, 7, 0),
+"material": SubResource("StandardMaterial3D_pti7k"),
+"name": "Material.001",
+"primitive": 3,
+"skin_data": PackedByteArray(5, 0, 4, 0, 0, 0, 0, 0, 206, 246, 48, 9, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 63, 228, 191, 27, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 139, 239, 115, 16, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 93, 206, 161, 49, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 21, 248, 233, 7, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 217, 227, 37, 28, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 227, 245, 27, 10, 0, 0, 0, 0, 5, 0, 4, 0, 0, 0, 0, 0, 35, 242, 219, 13, 0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray(232, 162, 107, 63, 54, 245, 75, 65, 59, 20, 184, 189, 81, 241, 64, 176, 0, 0, 246, 146, 159, 170, 127, 63, 57, 42, 69, 65, 231, 220, 183, 189, 81, 241, 64, 176, 0, 0, 8, 237, 139, 255, 35, 63, 32, 32, 75, 65, 25, 4, 71, 191, 81, 241, 64, 176, 0, 0, 246, 146, 255, 12, 56, 63, 52, 85, 68, 65, 105, 226, 70, 191, 81, 241, 64, 176, 0, 0, 246, 146, 232, 162, 107, 63, 54, 245, 75, 65, 29, 21, 184, 61, 189, 207, 173, 142, 18, 90, 255, 63, 160, 170, 127, 63, 57, 42, 69, 65, 185, 221, 183, 61, 189, 207, 173, 142, 18, 90, 255, 63, 143, 255, 35, 63, 32, 32, 75, 65, 55, 4, 71, 63, 189, 207, 173, 142, 18, 90, 255, 63, 4, 13, 56, 63, 52, 85, 68, 65, 133, 226, 70, 63, 189, 207, 173, 142, 18, 90, 255, 63)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_ixeqy")
+
+[sub_resource type="Skin" id="Skin_wup0q"]
+resource_name = "Skin"
+bind_count = 33
+bind/0/name = &"mixamorig_Hips"
+bind/0/bone = -1
+bind/0/pose = Transform3D(-4.37114e-06, -7.54979e-06, -100, 0, 100, -7.54979e-06, 100, -3.30012e-13, -4.37114e-06, -1.34932, -596.329, 24.7548)
+bind/1/name = &"mixamorig_Spine"
+bind/1/bone = -1
+bind/1/pose = Transform3D(-4.37046e-06, -7.47264e-06, -100, 1.76506, 99.9844, -7.54861e-06, 99.9844, -1.76506, -4.23788e-06, -1.34932, -694.362, 35.2765)
+bind/2/name = &"mixamorig_Spine1"
+bind/2/bone = -1
+bind/2/pose = Transform3D(-4.37046e-06, -7.47264e-06, -100, 1.76506, 99.9844, -7.54861e-06, 99.9844, -1.76506, -4.23788e-06, -1.34932, -809.352, 35.2765)
+bind/3/name = &"mixamorig_Spine2"
+bind/3/bone = -1
+bind/3/pose = Transform3D(-4.37046e-06, -7.47264e-06, -100, 1.76506, 99.9844, -7.54861e-06, 99.9844, -1.76506, -4.23788e-06, -1.34932, -940.77, 35.2765)
+bind/4/name = &"mixamorig_Neck"
+bind/4/bone = -1
+bind/4/pose = Transform3D(-4.37114e-06, -7.54979e-06, -100, -3.72529e-07, 100, -7.54979e-06, 100, 1.86264e-07, -4.37114e-06, -1.34932, -1089.07, 16.0563)
+bind/5/name = &"mixamorig_Head"
+bind/5/bone = -1
+bind/5/pose = Transform3D(-4.37114e-06, -7.54979e-06, -100, -3.72529e-07, 100, -7.54979e-06, 100, 1.86264e-07, -4.37114e-06, -1.34932, -1178.65, 3.39618)
+bind/6/name = &"mixamorig_HeadTop_End"
+bind/6/bone = -1
+bind/6/pose = Transform3D(-4.37114e-06, -7.54979e-06, -100, -3.72529e-07, 100, -7.54979e-06, 100, 1.86264e-07, -4.37114e-06, -1.34932, -1326.9, -17.5564)
+bind/7/name = &"mixamorig_LeftShoulder"
+bind/7/bone = -1
+bind/7/pose = Transform3D(-99.9822, 1.76211, -0.67687, -0.337426, -51.9656, -85.4369, -1.85723, -85.4194, 51.9623, -35.2575, 496.221, 930.902)
+bind/8/name = &"mixamorig_LeftArm"
+bind/8/bone = -1
+bind/8/pose = Transform3D(-99.8584, -1.00644, -5.22358, 4.52744, -67.6354, -73.5184, -2.79308, -73.6508, 67.5852, -16.0927, 534.977, 842.805)
+bind/9/name = &"mixamorig_LeftForeArm"
+bind/9/bone = -1
+bind/9/pose = Transform3D(-99.9607, 2.23511, -1.69532, 0.0545091, -58.8742, -80.8321, -2.8048, -80.8012, 58.8498, -34.2895, 281.588, 880.151)
+bind/10/name = &"mixamorig_LeftHand"
+bind/10/bone = -1
+bind/10/pose = Transform3D(-99.9281, 3.76979, 0.413365, -3.25213, -79.5757, -60.4742, -1.95082, -60.4442, 79.6411, -36.1709, 322.12, 822.217)
+bind/11/name = &"mixamorig_LeftHandIndex1"
+bind/11/bone = -1
+bind/11/pose = Transform3D(-99.1631, -8.99813, -9.25821, 12.9089, -70.2266, -70.0113, -0.202023, -70.6205, 70.8004, 12.2229, 187.485, 855.547)
+bind/12/name = &"mixamorig_LeftHandIndex2"
+bind/12/bone = -1
+bind/12/pose = Transform3D(-99.1631, -8.99813, -9.25822, 12.9089, -70.2265, -70.0114, -0.20202, -70.6206, 70.8004, 12.2229, 154.751, 855.547)
+bind/13/name = &"mixamorig_LeftHandIndex3"
+bind/13/bone = -1
+bind/13/pose = Transform3D(-99.1631, -8.99811, -9.25825, 12.909, -70.2266, -70.0114, -0.202059, -70.6206, 70.8004, -3.36388, 110.197, 858.667)
+bind/14/name = &"mixamorig_LeftHandIndex4"
+bind/14/bone = -1
+bind/14/pose = Transform3D(-99.1631, -8.99811, -9.25825, 12.909, -70.2266, -70.0113, -0.20206, -70.6206, 70.8004, -12.0656, 77.0464, 862.438)
+bind/15/name = &"mixamorig_RightShoulder"
+bind/15/bone = -1
+bind/15/pose = Transform3D(99.9737, -1.76153, -1.4663, 0.337445, -51.9656, 85.4369, -2.26697, -85.4194, -51.946, 35.2215, 498.636, 929.434)
+bind/16/name = &"mixamorig_RightArm"
+bind/16/bone = -1
+bind/16/pose = Transform3D(99.9033, 0.0229681, -4.39762, 3.25335, -67.6689, 73.5549, -2.95893, -73.6268, -67.6042, 22.7933, 536.968, 840.793)
+bind/17/name = &"mixamorig_RightForeArm"
+bind/17/bone = -1
+bind/17/pose = Transform3D(99.9548, -2.53947, -1.60917, -0.194467, -58.8741, 80.8319, -3.00009, -80.7923, -58.8524, 37.2523, 283.743, 878.455)
+bind/18/name = &"mixamorig_RightHand"
+bind/18/bone = -1
+bind/18/pose = Transform3D(99.7029, -6.59769, 3.97484, -7.29287, -64.2544, 76.277, -2.47851, -76.3403, -64.5447, 42.323, 135.41, 870.936)
+bind/19/name = &"mixamorig_RightHandIndex1"
+bind/19/bone = -1
+bind/19/pose = Transform3D(99.5938, 3.70493, -8.20654, 8.41278, -70.7728, 70.1458, -3.20915, -70.5513, -70.7971, 23.8479, 192.067, 857.662)
+bind/20/name = &"mixamorig_RightHandIndex2"
+bind/20/bone = -1
+bind/20/pose = Transform3D(99.5938, 3.70497, -8.20644, 8.41276, -70.7727, 70.1459, -3.20903, -70.5514, -70.7969, 23.8471, 161.307, 857.662)
+bind/21/name = &"mixamorig_RightHandIndex3"
+bind/21/bone = -1
+bind/21/pose = Transform3D(99.5938, 3.70493, -8.20651, 8.41277, -70.7729, 70.1458, -3.20913, -70.5512, -70.7971, 35.4501, 116.138, 862.793)
+bind/22/name = &"mixamorig_RightHandIndex4"
+bind/22/bone = -1
+bind/22/pose = Transform3D(99.5938, 3.70493, -8.20651, 8.41277, -70.7729, 70.1458, -3.20913, -70.5512, -70.7971, 36.0861, 86.0771, 870.214)
+bind/23/name = &"mixamorig_LeftUpLeg"
+bind/23/bone = -1
+bind/23/pose = Transform3D(0.0355276, -6.06882, 99.8153, 0.582752, -99.814, -6.06892, 99.9983, 0.583836, -0.000163421, 121.603, 535.351, 12.5678)
+bind/24/name = &"mixamorig_LeftLeg"
+bind/24/bone = -1
+bind/24/pose = Transform3D(0.0177002, -2.95663, 99.9559, 6.17028, -99.7658, -2.9521, 99.8095, 6.1681, 0.164706, 113.904, 249.225, -1.36072)
+bind/25/name = &"mixamorig_LeftFoot"
+bind/25/bone = -1
+bind/25/pose = Transform3D(7.94918, -2.45708, 99.6529, 89.8583, -43.1015, -8.23062, 43.1543, 90.201, -1.21834, 113.436, 4.77949, -29.8845)
+bind/26/name = &"mixamorig_LeftToeBase"
+bind/26/bone = -1
+bind/26/pose = Transform3D(17.7526, 18.5555, 96.6461, 98.3139, 1.03118, -18.2569, -4.38427, 98.258, -18.0595, 103.396, -227.179, 51.8748)
+bind/27/name = &"mixamorig_LeftToe_End"
+bind/27/bone = -1
+bind/27/pose = Transform3D(17.7527, 18.5555, 96.6461, 98.3139, 1.03118, -18.2569, -4.38425, 98.258, -18.0595, 103.396, -329.905, 51.8749)
+bind/28/name = &"mixamorig_RightUpLeg"
+bind/28/bone = -1
+bind/28/pose = Transform3D(-0.0503157, 6.06863, 99.8153, 0.825468, -99.8123, 6.06883, 99.9966, 0.827003, 0.000220061, -118.91, 535.55, 11.9942)
+bind/29/name = &"mixamorig_RightLeg"
+bind/29/bone = -1
+bind/29/pose = Transform3D(-0.0246438, 2.95625, 99.9559, 5.97079, -99.7779, 2.95247, 99.8216, 5.96891, -0.15183, -111.207, 249.309, -0.835036)
+bind/30/name = &"mixamorig_RightFoot"
+bind/30/bone = -1
+bind/30/pose = Transform3D(-7.96185, 2.47225, 99.6515, 89.8143, -43.1899, 8.24742, 43.2435, 90.1583, 1.2183, -110.788, 5.44368, -29.6292)
+bind/31/name = &"mixamorig_RightToeBase"
+bind/31/bone = -1
+bind/31/pose = Transform3D(-17.8173, -18.6004, 96.6256, 98.3011, 1.03424, 18.3254, -4.40793, 98.2495, 18.1, -100.837, -225.759, 52.3105)
+bind/32/name = &"mixamorig_RightToe_End"
+bind/32/bone = -1
+bind/32/pose = Transform3D(-17.8173, -18.6002, 96.6256, 98.3011, 1.03421, 18.3253, -4.40787, 98.2495, 18.0999, -100.837, -328.101, 52.3105)
 
 [node name="cat+anims" instance=ExtResource("1_dhaxb")]
 
 [node name="Skeleton3D" parent="Armature_walking_skin" index="0"]
-bones/0/position = Vector3(-57.0598, 862.738, -96.5499)
-bones/0/rotation = Quaternion(-0.0849325, -0.0172105, 0.0661548, -0.994039)
+bones/0/position = Vector3(-55.7148, 863.31, -99.6351)
+bones/0/rotation = Quaternion(-0.0855706, -0.0136437, 0.0645344, -0.994145)
 bones/1/position = Vector3(-2.86828e-06, 98.5476, 1.7397)
-bones/1/rotation = Quaternion(0.0330722, -0.00242925, 0.0224202, 0.999198)
+bones/1/rotation = Quaternion(0.0333151, -0.00193601, 0.0222251, 0.999196)
 bones/2/position = Vector3(1.18436e-06, 114.99, -1.49614e-05)
-bones/2/rotation = Quaternion(-0.0218622, 0.0004436, 0.0364398, 0.999097)
+bones/2/rotation = Quaternion(-0.0213234, 0.000931387, 0.0362579, 0.999114)
 bones/3/position = Vector3(1.51318e-05, 131.417, -3.61806e-05)
-bones/3/rotation = Quaternion(-0.0216461, -0.000679637, 0.0364613, 0.9991)
+bones/3/rotation = Quaternion(-0.0211092, -0.000152606, 0.0362623, 0.999119)
 bones/4/position = Vector3(-7.63713e-06, 147.845, -4.80216e-05)
-bones/4/rotation = Quaternion(-0.160364, 0.275482, 0.17159, 0.932175)
+bones/4/rotation = Quaternion(-0.160264, 0.276796, 0.174604, 0.931241)
 bones/5/position = Vector3(-2.72697e-05, 89.5802, 12.6601)
-bones/5/rotation = Quaternion(0.0717273, 0.353627, -0.0608645, 0.930644)
+bones/5/rotation = Quaternion(0.0712032, 0.355265, -0.0613537, 0.930028)
 bones/6/position = Vector3(-1.04234e-05, 148.256, 20.9526)
 bones/7/position = Vector3(58.6509, 112.435, 0.393664)
-bones/7/rotation = Quaternion(0.635423, 0.309204, -0.531006, 0.467614)
+bones/7/rotation = Quaternion(0.63593, 0.308257, -0.531678, 0.466786)
 bones/8/position = Vector3(3.63825e-05, 137.113, 8.91405e-05)
-bones/8/rotation = Quaternion(-0.0756661, 0.565871, -0.113703, 0.813103)
+bones/8/rotation = Quaternion(-0.0750046, 0.566434, -0.113707, 0.812771)
 bones/9/position = Vector3(-1.6846e-06, 154.776, 1.69157e-05)
-bones/9/rotation = Quaternion(0.0880068, 0.0449083, 0.636583, 0.764853)
+bones/9/rotation = Quaternion(0.0821046, 0.0491482, 0.637545, 0.764447)
 bones/10/position = Vector3(2.56064e-05, 208.999, -5.88591e-05)
-bones/10/rotation = Quaternion(-0.0383204, -0.0800928, -0.167321, 0.981896)
+bones/10/rotation = Quaternion(-0.0357211, -0.0876395, -0.169813, 0.980922)
 bones/11/position = Vector3(8.0786e-06, 22.2666, 8.32207e-05)
-bones/11/rotation = Quaternion(-0.12331, 0.108669, 0.0205747, 0.986186)
+bones/11/rotation = Quaternion(-0.131471, 0.108457, 0.0213236, 0.985139)
 bones/12/position = Vector3(6.67571e-06, 32.7332, -5.59577e-05)
-bones/12/rotation = Quaternion(0.266023, -0.0416879, 0.163686, 0.949053)
+bones/12/rotation = Quaternion(0.258172, -0.0403377, 0.163885, 0.951242)
 bones/13/position = Vector3(15.5865, 44.5547, -3.11949)
-bones/13/rotation = Quaternion(0.254937, -0.0832269, -0.0347737, 0.962742)
+bones/13/rotation = Quaternion(0.247305, -0.0809325, -0.0350493, 0.964915)
 bones/14/position = Vector3(8.70176, 33.1505, -3.77125)
 bones/15/position = Vector3(-58.651, 112.443, 0.856277)
-bones/15/rotation = Quaternion(0.676372, -0.274158, 0.481886, 0.484917)
+bones/15/rotation = Quaternion(0.676631, -0.274119, 0.481577, 0.484885)
 bones/16/position = Vector3(4.04349e-05, 137.113, 6.14151e-05)
-bones/16/rotation = Quaternion(0.0179942, -0.336597, 0.131614, 0.932232)
+bones/16/rotation = Quaternion(0.0170094, -0.33638, 0.127404, 0.932913)
 bones/17/position = Vector3(1.86816e-05, 154.7, 0.000114755)
-bones/17/rotation = Quaternion(0.0792533, -0.362366, -0.339144, 0.864518)
+bones/17/rotation = Quaternion(0.0800083, -0.359263, -0.333661, 0.86787)
 bones/18/position = Vector3(7.6644e-05, 208.999, 1.89102e-05)
-bones/18/rotation = Quaternion(0.0196673, 0.126114, 0.119476, 0.984598)
+bones/18/rotation = Quaternion(0.0161134, 0.125925, 0.11865, 0.984787)
 bones/19/position = Vector3(8.46877e-05, 22.6223, -3.98046e-05)
-bones/19/rotation = Quaternion(-0.108626, -0.158234, -0.112626, 0.974925)
+bones/19/rotation = Quaternion(-0.109683, -0.158107, -0.112759, 0.974811)
 bones/20/position = Vector3(3.43322e-05, 30.7583, -7.45275e-07)
-bones/20/rotation = Quaternion(0.202251, 0.0199213, -0.126075, 0.97098)
+bones/20/rotation = Quaternion(0.201202, 0.0197884, -0.126058, 0.971203)
 bones/21/position = Vector3(-11.6024, 45.1708, -5.13118)
-bones/21/rotation = Quaternion(0.253417, 0.0552073, 0.104081, 0.960156)
+bones/21/rotation = Quaternion(0.252383, 0.0550767, 0.104142, 0.960429)
 bones/22/position = Vector3(-0.635971, 30.0609, -7.42107)
 bones/23/position = Vector3(87.5393, -54.6676, 9.0242)
-bones/23/rotation = Quaternion(-0.00431151, 0.193401, 0.97396, -0.118232)
+bones/23/rotation = Quaternion(0.00261916, 0.187121, 0.974865, -0.1209)
 bones/24/position = Vector3(1.30446e-05, 290.108, -2.6364e-05)
-bones/24/rotation = Quaternion(-0.0199957, 0.508939, 0.0332987, 0.859926)
+bones/24/rotation = Quaternion(-0.0159935, 0.458171, 0.0304898, 0.888197)
 bones/25/position = Vector3(8.57766e-06, 220.807, -1.41212e-05)
-bones/25/rotation = Quaternion(0.0775398, -0.299196, -0.374321, 0.874273)
+bones/25/rotation = Quaternion(0.0724676, -0.287837, -0.358812, 0.884959)
 bones/26/position = Vector3(-3.33985e-05, 231.123, -7.08366e-06)
-bones/26/rotation = Quaternion(0.168212, -0.187061, 0.0299059, 0.967377)
+bones/26/rotation = Quaternion(0.123765, -0.167976, 0.02, 0.977786)
 bones/27/position = Vector3(-2.89381e-05, 102.726, -4.29152e-06)
 bones/28/position = Vector3(-87.5392, -54.6676, 8.28029)
-bones/28/rotation = Quaternion(-0.123739, 0.188706, 0.941457, 0.250474)
+bones/28/rotation = Quaternion(-0.121711, 0.183921, 0.942506, 0.251077)
 bones/29/position = Vector3(1.48501e-05, 290.113, -5.07949e-06)
-bones/29/rotation = Quaternion(0.00758758, -0.417859, 0.0165536, 0.908329)
+bones/29/rotation = Quaternion(0.00358646, -0.387326, 0.00889564, 0.921893)
 bones/30/position = Vector3(1.50212e-05, 220.78, 1.63971e-05)
-bones/30/rotation = Quaternion(0.00876975, 0.26616, 0.324748, 0.907535)
+bones/30/rotation = Quaternion(0.0296517, 0.264261, 0.316322, 0.910619)
 bones/31/position = Vector3(1.33801e-05, 230.654, -3.18399e-06)
-bones/31/rotation = Quaternion(0.0869557, 0.162453, -0.0268488, 0.98251)
+bones/31/rotation = Quaternion(0.038509, 0.136305, -0.0369365, 0.989229)
 bones/32/position = Vector3(7.71879e-06, 102.342, -1.19209e-06)
+
+[node name="Plane" parent="Armature_walking_skin/Skeleton3D" index="7"]
+visible = false
+mesh = SubResource("ArrayMesh_suyw0")
+
+[node name="Plane2" type="MeshInstance3D" parent="Armature_walking_skin/Skeleton3D" index="8"]
+mesh = SubResource("ArrayMesh_vs4ds")
+skin = SubResource("Skin_wup0q")

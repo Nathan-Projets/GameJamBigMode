@@ -121,14 +121,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 transform = Transform3D(-1, 0, -2.53518e-06, 0, 1, 0, 2.53518e-06, 0, -1, 0, 0, 0)
 
 [node name="Visuals" type="Node3D" parent="."]
+visible = false
 
 [node name="ArmRight" type="MeshInstance3D" parent="Visuals"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.5, 0.5, 0.548)
+visible = false
 mesh = SubResource("CapsuleMesh_f2usr")
 skeleton = NodePath("../../Head")
 
 [node name="ArmLeft" type="MeshInstance3D" parent="Visuals"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.5, 0.5, 0.548)
+visible = false
 mesh = SubResource("CapsuleMesh_f2usr")
 skeleton = NodePath("../../Head")
 
@@ -137,7 +140,7 @@ root_node = NodePath("../Head/Camera3D")
 libraries = {
 "": SubResource("AnimationLibrary_y0ngs")
 }
-blend_times = [&"No_nod", &"Yes_nod", 0.1, &"No_nod", &"No_nod", 0.1]
+blend_times = [&"No_nod", &"No_nod", 0.1, &"No_nod", &"Yes_nod", 0.1]
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WinEvent" load_steps=4 format=3 uid="uid://dmqgbllxhndi8"]
+
+[ext_resource type="Resource" uid="uid://57o0pbj80uhc" path="res://Resources/Wins/Conditions/MerchantRichEndingCondition.tres" id="1_2o8dv"]
+[ext_resource type="Script" path="res://Resources/Wins/WinEvent.gd" id="1_6ve0j"]
+[ext_resource type="Resource" uid="uid://cauvlx6ybwmo3" path="res://Resources/Wins/Conditions/GoldRichEnding.tres" id="2_40d2k"]
+
+[resource]
+script = ExtResource("1_6ve0j")
+uid = "WinRich"
+name = "Rich Ending"
+description = "Your country is rich. You have so much gold that you don't care about other factions. You succeeded in being the first capitalist king."
+conditions = Array[Resource("res://Resources/Conditions/Condition.gd")]([ExtResource("1_2o8dv"), ExtResource("2_40d2k")])

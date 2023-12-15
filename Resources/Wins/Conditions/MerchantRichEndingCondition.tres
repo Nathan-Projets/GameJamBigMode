@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Condition" load_steps=3 format=3 uid="uid://57o0pbj80uhc"]
+
+[ext_resource type="Script" path="res://Resources/Conditions/Condition.gd" id="1_dnbof"]
+[ext_resource type="Resource" uid="uid://bgbq5g1n34jea" path="res://Resources/Indicators/Merchants.tres" id="1_s2hmy"]
+
+[resource]
+script = ExtResource("1_dnbof")
+indicator = ExtResource("1_s2hmy")
+type = 2
+threshold = 70.0

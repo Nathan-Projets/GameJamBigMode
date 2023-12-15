@@ -29,8 +29,11 @@ func _on_settings_button_pressed():
 	StateGame.SETTINGS.emit()
 	hide()
 
-
 func _on_main_menu_button_pressed():
 	var game_instance = get_tree().get_nodes_in_group("game_instance")[0]
 	Load.load_scene(game_instance, "res://UI/HUD_Main_menu.tscn")
 	StateGame.RESUME.emit()
+
+func _on_tutorial_button_pressed():
+	StateGame.TUTORIAL.emit()
+	hide()
