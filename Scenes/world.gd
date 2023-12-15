@@ -18,7 +18,6 @@ extends Node3D
 
 var tutorial_component: PackedScene = load("res://UI/hud_tutorial.tscn")
 var settings_component: PackedScene = load("res://UI/hud_settings.tscn")
-var settings
 
 var win_component: PackedScene = load("res://UI/hud_component_event.tscn")
 
@@ -38,7 +37,7 @@ func _ready():
 	Messenger.EVENT_START.connect(_on_event_started)
 	check_first_game()
 
-func _process(_delta):
+func _input(_event):
 	if !game_ended:
 		if (Input.is_action_just_pressed("ui_cancel")):
 			StateGame.PAUSE.emit()
@@ -49,8 +48,7 @@ func tutorial():
 	add_child(tutorial_component.instantiate())
 
 func setting():
-	settings = settings_component.instantiate()
-	add_child(settings)
+	add_child(settings_component.instantiate())
 
 func restart():
 	Load.load_scene(self, "res://Scenes/world.tscn")
@@ -81,21 +79,21 @@ func pause():
 func resume():
 	get_tree().paused = false
 	if is_resolving_quest:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func _on_event_started(_event: Event):
 	game_ended = true
 
 func _on_citizen_citizen_arrived_parlor(citizen_quest: Quest):
 	if !game_ended:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 		is_resolving_quest = true
 		player.lock()
 		hud_quests.add_quest(citizen_quest)
 		hud_quests.show()
 
 func _on_hud_quests_choice_decided(choice: Choice):
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	is_resolving_quest = false
 	hud_quests.hide()
 	match choice.type:
@@ -138,6 +136,6 @@ func _on_timer_timeout():
 	
 	$HUD_Indicators.hide()
 	$HUD_Quests.hide()
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	Messenger.EVENT.emit(event)
 	Messenger.EVENT_ASSASSINATION.emit(event, faction)

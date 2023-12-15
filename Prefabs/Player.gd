@@ -15,7 +15,6 @@ func _ready():
 	Messenger.PLAY_NOD_ANIM.connect(play_nod_animation)
 	Messenger.GAME_OVER.connect(game_over)
 	Messenger.WIN_HUD.connect(lock)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _input(event):
 	if event is InputEventMouseMotion and not locked:

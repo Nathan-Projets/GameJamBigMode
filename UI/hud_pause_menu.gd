@@ -7,11 +7,11 @@ func _ready():
 	hide()
 
 func show_hud():
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	show()
 
 func hide_hud():
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	hide()
 
 func _on_resume_button_pressed():

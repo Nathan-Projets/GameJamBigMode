@@ -7,7 +7,7 @@ var settings
 @onready var audio_stream_player = $AudioStreamPlayer
 
 func _ready():
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	StateGame.SETTINGS.connect(setting)
 	StateGame.CREDITS.connect(credits)
 

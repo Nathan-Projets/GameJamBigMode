@@ -10,7 +10,7 @@ func _ready():
 
 # TODO: would be nice to have a little animation that push back the title when the menu is shown
 func win():
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	show()
 	await get_tree().create_timer(1).timeout
 	menu_container.show()

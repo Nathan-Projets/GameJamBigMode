@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://b48jquhtf173a"]
+[gd_scene load_steps=13 format=3 uid="uid://b48jquhtf173a"]
 
 [ext_resource type="FontFile" uid="uid://bxhuab7y7nlmv" path="res://Assets/Fonts/Aladin-Regular.ttf" id="1_cbrys"]
 [ext_resource type="Script" path="res://UI/hud_credits.gd" id="1_j1doa"]
@@ -21,11 +21,6 @@ font_size = 32
 font = ExtResource("1_cbrys")
 font_size = 32
 
-[sub_resource type="LabelSettings" id="LabelSettings_873kg"]
-font = ExtResource("1_cbrys")
-font_size = 32
-font_color = Color(0.788235, 0.788235, 0.788235, 1)
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5jl6g"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q8qxo"]
@@ -35,26 +30,6 @@ font_color = Color(0.788235, 0.788235, 0.788235, 1)
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a6tng"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_e4jrv"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_l6ga4"]
-font = ExtResource("1_cbrys")
-font_size = 32
-font_color = Color(0.788235, 0.788235, 0.788235, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_iknml"]
-font = ExtResource("1_cbrys")
-font_size = 32
-font_color = Color(0.788235, 0.788235, 0.788235, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_fxkl6"]
-font = ExtResource("1_cbrys")
-font_size = 32
-font_color = Color(0.788235, 0.788235, 0.788235, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_vffh5"]
-font = ExtResource("1_cbrys")
-font_size = 32
-font_color = Color(0.788235, 0.788235, 0.788235, 1)
 
 [node name="HUD_Credits" type="CanvasLayer"]
 layer = 5
@@ -96,6 +71,7 @@ horizontal_alignment = 1
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(600, 500)
 layout_mode = 2
+scroll_vertical = 315
 horizontal_scroll_mode = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/ScrollContainer"]
@@ -125,12 +101,7 @@ layout_mode = 2
 text = "Kris Cato"
 label_settings = SubResource("LabelSettings_4t3my")
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1"]
-layout_mode = 2
-text = "kris.cato.music@gmail.com"
-label_settings = SubResource("LabelSettings_873kg")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1"]
+[node name="EmailButton" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1"]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
@@ -144,7 +115,43 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
-text = "kriscato.bandcamp.com soundcloud.com/kriscato"
+text = "Email"
+flat = true
+alignment = 0
+
+[node name="BandcampButton" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cbrys")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5jl6g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
+text = "Bandcamp"
+flat = true
+alignment = 0
+
+[node name="SoundcloudButton" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cbrys")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5jl6g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
+text = "Soundcloud"
 flat = true
 alignment = 0
 
@@ -170,12 +177,7 @@ layout_mode = 2
 text = "Zakajus YT"
 label_settings = SubResource("LabelSettings_4t3my")
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1"]
-layout_mode = 2
-text = "zakajusyt@gmail.com"
-label_settings = SubResource("LabelSettings_l6ga4")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1"]
+[node name="EmailButton" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1"]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
@@ -189,7 +191,26 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
-text = "twitter.com/ZakaDev_"
+text = "Email
+"
+flat = true
+alignment = 0
+
+[node name="TwitterButton" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cbrys")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5jl6g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
+text = "Twitter"
 flat = true
 alignment = 0
 
@@ -201,14 +222,7 @@ layout_mode = 2
 text = "Czinczar"
 label_settings = SubResource("LabelSettings_4t3my")
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group2"]
-layout_mode = 2
-text = "@czinczar
-"
-label_settings = SubResource("LabelSettings_iknml")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group2"]
-visible = false
+[node name="DiscordButton" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group2"]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
@@ -222,7 +236,7 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
-disabled = true
+text = "Discord"
 flat = true
 alignment = 0
 
@@ -234,13 +248,7 @@ layout_mode = 2
 text = "Precious Ayano"
 label_settings = SubResource("LabelSettings_4t3my")
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3"]
-layout_mode = 2
-text = "preciouslygames@outlook.com
-"
-label_settings = SubResource("LabelSettings_fxkl6")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3"]
+[node name="EmailButton" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3"]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
@@ -254,7 +262,25 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
-text = "programmerpython.itch.io"
+text = "Email"
+flat = true
+alignment = 0
+
+[node name="ItchioButton" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cbrys")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5jl6g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
+text = "Itch.io"
 flat = true
 alignment = 0
 
@@ -276,12 +302,7 @@ layout_mode = 2
 text = "Nathan Guilloux"
 label_settings = SubResource("LabelSettings_4t3my")
 
-[node name="Label2" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1"]
-layout_mode = 2
-text = "guillouxnathan22@gmail.com"
-label_settings = SubResource("LabelSettings_vffh5")
-
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1"]
+[node name="EmailButton" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1"]
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
@@ -295,7 +316,25 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
-text = "guillouxnathan.com"
+text = "Email"
+flat = true
+alignment = 0
+
+[node name="PortfolioButton" type="Button" parent="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1"]
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.788235, 0.788235, 0.788235, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_cbrys")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5jl6g")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q8qxo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_5b3gg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_a6tng")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_e4jrv")
+text = "Website"
 flat = true
 alignment = 0
 
@@ -308,8 +347,14 @@ alignment = 1
 layout_mode = 2
 text = "Exit"
 
-[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1/Button" to="." method="_on_button_pressed" binds= ["https://kriscato.bandcamp.com soundcloud.com/kriscato"]]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1/Button" to="." method="_on_button_pressed" binds= ["https://twitter.com/ZakaDev_"]]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3/Button" to="." method="_on_button_pressed" binds= ["https://programmerpython.itch.io"]]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1/Button" to="." method="_on_button_pressed" binds= ["https://guillouxnathan.com"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1/EmailButton" to="." method="_on_button_pressed" binds= ["mailto:kris.cato.music@gmail.com"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1/BandcampButton" to="." method="_on_button_pressed" binds= ["https://kriscato.bandcamp.com"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Musics/Group1/SoundcloudButton" to="." method="_on_button_pressed" binds= ["https://soundcloud.com/kriscato"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1/EmailButton" to="." method="_on_button_pressed" binds= ["mailto:zakajusyt@gmail.com"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group1/TwitterButton" to="." method="_on_button_pressed" binds= ["https://twitter.com/ZakaDev_"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group2/DiscordButton" to="." method="_on_button_pressed" binds= ["https://discordapp.com/users/295455401086812160"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3/EmailButton" to="." method="_on_button_pressed" binds= ["mailto:preciouslygames@outlook.com"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Models/VBoxContainer/Group3/ItchioButton" to="." method="_on_button_pressed" binds= ["https://programmerpython.itch.io"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1/EmailButton" to="." method="_on_button_pressed" binds= ["mailto:guillouxnathan22@gmail.com"]]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScrollContainer/MarginContainer/VBoxContainer/Programmation/Group1/PortfolioButton" to="." method="_on_button_pressed" binds= ["https://guillouxnathan.com"]]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsContainer/CancelButton" to="." method="_on_cancel_button_pressed"]
